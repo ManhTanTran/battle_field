@@ -1,0 +1,134 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+python 3.13.16 | CPU: 4
+Writing src/bots.py
+Writing src/fast_env.py
+Writing src/mappo.py
+Writing src/measure.py
+Writing src/official_eval.py
+Writing src/par_env.py
+Writing src/selfplay.py
+Writing src/vdn.py
+Writing tests/bots_vs_base.py
+Writing tests/policy_vs_base.py
+Writing tests/temperature.py
+Writing tests/test_measure.py
+Writing tests/test_parity.py
+  0.6m it 1 steps 2048 | eps 0.748 vdn_loss 0.001 own_loss 0.003 q_max -0.032 q_gap 0.026 | mirror: red win nan kills nan/nan len nan | vs past nan | time env 8% act 71% learn 20%
+  1.1m it 14 steps 28672 | eps 0.288 vdn_loss 0.165 own_loss 0.570 q_max 1.742 q_gap 0.184 | mirror: red win 0.17 kills 0.79/0.96 len 404 | vs past nan | time env 27% act 35% learn 38%
+  1.7m it 31 steps 63488 | eps 0.050 vdn_loss 0.067 own_loss 1.446 q_max 1.523 q_gap 0.236 | mirror: red win 0.40 kills 0.86/0.89 len 408 | vs past nan | time env 31% act 30% learn 38%
+  2.2m it 47 steps 96256 | eps 0.050 vdn_loss 0.101 own_loss 1.079 q_max 1.265 q_gap 0.236 | mirror: red win 0.44 kills 0.87/0.89 len 361 | vs past 0.60 | time env 33% act 30% learn 37%
+  2.7m it 64 steps 131072 | eps 0.050 vdn_loss 0.112 own_loss 0.660 q_max 1.375 q_gap 0.177 | mirror: red win 0.48 kills 0.87/0.89 len 375 | vs past 0.69 | time env 34% act 29% learn 37%
+  3.2m it 80 steps 163840 | eps 0.050 vdn_loss 0.070 own_loss 0.992 q_max 1.383 q_gap 0.204 | mirror: red win 0.50 kills 0.89/0.88 len 404 | vs past 0.80 | time env 35% act 29% learn 36%
+  3.7m it 97 steps 198656 | eps 0.050 vdn_loss 0.057 own_loss 1.442 q_max 1.243 q_gap 0.228 | mirror: red win 0.55 kills 0.90/0.87 len 372 | vs past 0.62 | time env 36% act 28% learn 36%
+  4.3m it 115 steps 235520 | eps 0.050 vdn_loss 0.069 own_loss 0.507 q_max 1.143 q_gap 0.159 | mirror: red win 0.56 kills 0.88/0.86 len 373 | vs past 0.65 | time env 36% act 27% learn 36%
+  4.8m it 132 steps 270336 | eps 0.050 vdn_loss 0.060 own_loss 1.394 q_max 1.190 q_gap 0.234 | mirror: red win 0.49 kills 0.85/0.84 len 339 | vs past 0.80 | time env 37% act 27% learn 36%
+  5.3m it 149 steps 305152 | eps 0.050 vdn_loss 0.033 own_loss 0.728 q_max 1.325 q_gap 0.167 | mirror: red win 0.44 kills 0.82/0.88 len 337 | vs past 0.82 | time env 37% act 26% learn 36%
+  5.8m it 165 steps 337920 | eps 0.050 vdn_loss 0.123 own_loss 1.812 q_max 1.633 q_gap 0.290 | mirror: red win 0.41 kills 0.82/0.88 len 346 | vs past 0.78 | time env 38% act 26% learn 36%
+  6.3m it 182 steps 372736 | eps 0.050 vdn_loss 0.049 own_loss 1.091 q_max 1.281 q_gap 0.193 | mirror: red win 0.45 kills 0.85/0.88 len 347 | vs past 0.62 | time env 38% act 25% learn 37%
+  6.8m it 200 steps 409600 | eps 0.050 vdn_loss 0.058 own_loss 1.132 q_max 1.494 q_gap 0.214 | mirror: red win 0.49 kills 0.85/0.86 len 359 | vs past 0.57 | time env 38% act 25% learn 37%
+  7.4m it 215 steps 440320 | eps 0.050 vdn_loss 0.148 own_loss 1.306 q_max 1.415 q_gap 0.251 | mirror: red win 0.41 kills 0.79/0.84 len 285 | vs past 0.82 | time env 38% act 25% learn 37%
+  7.9m it 231 steps 473088 | eps 0.050 vdn_loss 0.086 own_loss 1.558 q_max 1.236 q_gap 0.233 | mirror: red win 0.41 kills 0.81/0.87 len 314 | vs past 0.65 | time env 39% act 25% learn 37%
+  8.4m it 248 steps 507904 | eps 0.050 vdn_loss 0.059 own_loss 1.310 q_max 1.228 q_gap 0.219 | mirror: red win 0.43 kills 0.84/0.89 len 391 | vs past 0.52 | time env 39% act 25% learn 37%
+  8.9m it 264 steps 540672 | eps 0.050 vdn_loss 0.089 own_loss 1.543 q_max 1.145 q_gap 0.244 | mirror: red win 0.44 kills 0.83/0.85 len 380 | vs past 0.60 | time env 39% act 24% learn 37%
+  9.4m it 280 steps 573440 | eps 0.050 vdn_loss 0.082 own_loss 1.521 q_max 1.334 q_gap 0.230 | mirror: red win 0.49 kills 0.87/0.86 len 370 | vs past 0.32 | time env 39% act 24% learn 37%
+  9.9m it 297 steps 608256 | eps 0.050 vdn_loss 0.065 own_loss 1.037 q_max 1.070 q_gap 0.195 | mirror: red win 0.40 kills 0.82/0.87 len 353 | vs past 0.33 | time env 39% act 24% learn 37%
+ 10.0m it 299 steps 612352 | eps 0.050 vdn_loss 0.070 own_loss 1.486 q_max 1.266 q_gap 0.246 | mirror: red win 0.37 kills 0.81/0.87 len 350 | vs past 0.35 | time env 39% act 24% learn 37%
+saved nomunch.pt {'munchausen': 0}
+[easy] policy   vs random   | as red: win 100.0% kill 100.0% death   0.0% | as blue: win 100.0% kill 100.0% death   0.0% | length 75/92
+[easy] policy   vs rush     | as red: win   0.0% kill  52.8% death  99.6% | as blue: win   0.0% kill  53.1% death  99.2% | length 192/193
+[easy] policy   vs hold3    | as red: win  15.0% kill  74.5% death  88.5% | as blue: win  10.0% kill  70.9% death  91.2% | length 436/421
+[easy] policy   vs retreat  | as red: win   0.0% kill  52.4% death  98.8% | as blue: win   0.0% kill  53.6% death  98.3% | length 266/350
+77 s
+  0.5m it 7 steps 14336 | eps 0.718 vdn_loss 0.037 own_loss 0.087 q_max -3.411 q_gap 0.148 | mirror: red win nan kills nan/nan len nan | vs past nan | time env 34% act 18% learn 47%
+  1.0m it 17 steps 34816 | eps 0.371 vdn_loss 0.060 own_loss 0.103 q_max -3.971 q_gap 0.222 | mirror: red win 0.31 kills 0.02/0.02 len 500 | vs past nan | time env 36% act 16% learn 48%
+  1.6m it 27 steps 55296 | eps 0.050 vdn_loss 0.009 own_loss 0.423 q_max -2.669 q_gap 0.192 | mirror: red win 0.31 kills 0.02/0.02 len 500 | vs past nan | time env 36% act 16% learn 48%
+  2.1m it 39 steps 79872 | eps 0.050 vdn_loss 0.001 own_loss 0.072 q_max -1.502 q_gap 0.519 | mirror: red win 0.40 kills 0.44/0.43 len 498 | vs past 0.56 | time env 36% act 17% learn 46%
+  2.6m it 49 steps 100352 | eps 0.050 vdn_loss 0.001 own_loss 0.030 q_max -0.915 q_gap 0.324 | mirror: red win 0.28 kills 0.42/0.41 len 498 | vs past 0.28 | time env 37% act 17% learn 46%
+  3.1m it 59 steps 120832 | eps 0.050 vdn_loss 0.001 own_loss 0.052 q_max -1.044 q_gap 0.320 | mirror: red win 0.28 kills 0.42/0.41 len 498 | vs past 0.28 | time env 37% act 18% learn 46%
+  3.7m it 73 steps 149504 | eps 0.050 vdn_loss 0.029 own_loss 0.672 q_max -0.536 q_gap 0.391 | mirror: red win 0.21 kills 0.19/0.20 len 486 | vs past 0.35 | time env 36% act 19% learn 45%
+  4.2m it 89 steps 182272 | eps 0.050 vdn_loss 0.308 own_loss 3.801 q_max 1.796 q_gap 0.966 | mirror: red win 0.40 kills 0.86/0.89 len 245 | vs past 1.00 | time env 37% act 20% learn 43%
+  4.7m it 105 steps 215040 | eps 0.050 vdn_loss 0.347 own_loss 1.907 q_max 1.495 q_gap 0.676 | mirror: red win 0.51 kills 0.92/0.92 len 102 | vs past 1.00 | time env 37% act 21% learn 42%
+  5.2m it 121 steps 247808 | eps 0.050 vdn_loss 0.191 own_loss 1.993 q_max 1.210 q_gap 0.612 | mirror: red win 0.53 kills 0.95/0.94 len 168 | vs past 0.98 | time env 37% act 21% learn 41%
+  5.7m it 137 steps 280576 | eps 0.050 vdn_loss 0.206 own_loss 3.342 q_max 1.556 q_gap 0.763 | mirror: red win 0.42 kills 0.83/0.89 len 116 | vs past 0.80 | time env 38% act 21% learn 41%
+  6.2m it 154 steps 315392 | eps 0.050 vdn_loss 0.281 own_loss 0.702 q_max 0.796 q_gap 0.497 | mirror: red win 0.46 kills 0.86/0.88 len 193 | vs past 1.00 | time env 38% act 21% learn 40%
+  6.8m it 173 steps 354304 | eps 0.050 vdn_loss 0.193 own_loss 1.914 q_max 0.256 q_gap 0.603 | mirror: red win 0.52 kills 0.87/0.86 len 185 | vs past 0.97 | time env 39% act 22% learn 40%
+  7.3m it 191 steps 391168 | eps 0.050 vdn_loss 0.371 own_loss 1.829 q_max 0.571 q_gap 0.626 | mirror: red win 0.57 kills 0.87/0.84 len 220 | vs past 0.78 | time env 39% act 22% learn 39%
+  7.8m it 210 steps 430080 | eps 0.050 vdn_loss 0.091 own_loss 3.039 q_max 1.038 q_gap 0.682 | mirror: red win 0.41 kills 0.83/0.89 len 258 | vs past 0.95 | time env 39% act 22% learn 39%
+  8.3m it 229 steps 468992 | eps 0.050 vdn_loss 0.212 own_loss 1.119 q_max 0.843 q_gap 0.505 | mirror: red win 0.43 kills 0.85/0.90 len 248 | vs past 0.88 | time env 39% act 22% learn 38%
+  8.8m it 246 steps 503808 | eps 0.050 vdn_loss 0.231 own_loss 3.205 q_max 1.575 q_gap 0.772 | mirror: red win 0.47 kills 0.88/0.89 len 224 | vs past 1.00 | time env 40% act 22% learn 38%
+  9.3m it 265 steps 542720 | eps 0.050 vdn_loss 0.108 own_loss 2.917 q_max 0.864 q_gap 0.718 | mirror: red win 0.48 kills 0.89/0.88 len 200 | vs past 1.00 | time env 40% act 22% learn 38%
+  9.8m it 283 steps 579584 | eps 0.050 vdn_loss 0.128 own_loss 3.493 q_max 1.133 q_gap 0.777 | mirror: red win 0.47 kills 0.84/0.86 len 141 | vs past 0.98 | time env 40% act 22% learn 38%
+ 10.0m it 288 steps 589824 | eps 0.050 vdn_loss 0.245 own_loss 1.997 q_max 0.791 q_gap 0.618 | mirror: red win 0.44 kills 0.84/0.87 len 149 | vs past 0.97 | time env 40% act 22% learn 38%
+saved cold.pt {'temperature': 0.03}
+[easy] policy   vs random   | as red: win 100.0% kill 100.0% death   0.0% | as blue: win 100.0% kill 100.0% death   0.0% | length 47/49
+[easy] policy   vs rush     | as red: win   0.0% kill  74.0% death  99.1% | as blue: win   5.0% kill  77.9% death  97.8% | length 180/208
+[easy] policy   vs hold3    | as red: win  80.0% kill  90.4% death  78.9% | as blue: win  80.0% kill  89.2% death  77.9% | length 439/483
+[easy] policy   vs retreat  | as red: win   5.0% kill  76.4% death  93.7% | as blue: win  30.0% kill  80.6% death  90.7% | length 398/424
+81 s
+  0.5m it 8 steps 16384 | eps 0.695 vdn_loss 1.267 own_loss 1.552 q_max -7.865 q_gap 0.252 | mirror: red win nan kills nan/nan len nan | vs past nan | time env 34% act 18% learn 49%
+  1.1m it 18 steps 36864 | eps 0.364 vdn_loss 0.118 own_loss 1.907 q_max -12.620 q_gap 0.283 | mirror: red win 0.50 kills 0.10/0.09 len 500 | vs past nan | time env 35% act 17% learn 48%
+  1.6m it 35 steps 71680 | eps 0.050 vdn_loss 0.293 own_loss 0.486 q_max -14.041 q_gap 0.671 | mirror: red win 0.46 kills 0.44/0.45 len 500 | vs past 0.38 | time env 35% act 18% learn 47%
+  2.1m it 45 steps 92160 | eps 0.050 vdn_loss 0.088 own_loss 0.385 q_max -8.031 q_gap 0.924 | mirror: red win 0.46 kills 0.44/0.45 len 500 | vs past 0.38 | time env 36% act 18% learn 46%
+  2.6m it 55 steps 112640 | eps 0.050 vdn_loss 0.151 own_loss 0.355 q_max -4.313 q_gap 0.498 | mirror: red win 0.23 kills 0.38/0.39 len 500 | vs past 0.19 | time env 36% act 18% learn 46%
+  3.2m it 65 steps 133120 | eps 0.050 vdn_loss 0.584 own_loss 0.906 q_max -8.306 q_gap 0.768 | mirror: red win 0.06 kills 0.03/0.03 len 500 | vs past 0.12 | time env 37% act 18% learn 46%
+  3.7m it 75 steps 153600 | eps 0.050 vdn_loss 0.006 own_loss 0.220 q_max -3.331 q_gap 0.829 | mirror: red win 0.06 kills 0.03/0.03 len 500 | vs past 0.12 | time env 37% act 18% learn 45%
+  4.2m it 85 steps 174080 | eps 0.050 vdn_loss 0.006 own_loss 0.303 q_max -3.509 q_gap 1.163 | mirror: red win 0.05 kills 0.00/0.00 len 500 | vs past 0.07 | time env 37% act 18% learn 45%
+  4.7m it 95 steps 194560 | eps 0.050 vdn_loss 0.019 own_loss 0.267 q_max -3.111 q_gap 0.895 | mirror: red win 0.03 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  5.3m it 105 steps 215040 | eps 0.050 vdn_loss 0.007 own_loss 0.268 q_max -2.483 q_gap 1.174 | mirror: red win 0.03 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  5.8m it 115 steps 235520 | eps 0.050 vdn_loss 0.004 own_loss 0.229 q_max -3.259 q_gap 0.948 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  6.3m it 125 steps 256000 | eps 0.050 vdn_loss 0.605 own_loss 0.882 q_max -1.646 q_gap 1.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  6.8m it 135 steps 276480 | eps 0.050 vdn_loss 0.027 own_loss 0.365 q_max -2.999 q_gap 0.701 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  7.3m it 145 steps 296960 | eps 0.050 vdn_loss 0.005 own_loss 0.331 q_max -2.814 q_gap 0.889 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  7.8m it 155 steps 317440 | eps 0.050 vdn_loss 0.143 own_loss 0.405 q_max -3.632 q_gap 0.536 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  8.3m it 165 steps 337920 | eps 0.050 vdn_loss 0.009 own_loss 0.262 q_max -2.290 q_gap 0.840 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  8.9m it 175 steps 358400 | eps 0.050 vdn_loss 0.031 own_loss 0.306 q_max -1.798 q_gap 0.800 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  9.4m it 185 steps 378880 | eps 0.050 vdn_loss 0.007 own_loss 0.234 q_max -2.480 q_gap 0.927 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+  9.9m it 195 steps 399360 | eps 0.050 vdn_loss 0.007 own_loss 0.229 q_max -2.115 q_gap 0.873 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+ 10.0m it 197 steps 403456 | eps 0.050 vdn_loss 0.008 own_loss 0.215 q_max -2.076 q_gap 0.825 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 45%
+saved approach.pt {'approach': 1.0}
+[easy] policy   vs random   | as red: win   0.0% kill   0.0% death   0.1% | as blue: win   0.0% kill   0.0% death   0.1% | length 500/500
+[easy] policy   vs rush     | as red: win   0.0% kill   0.0% death 100.0% | as blue: win   0.0% kill   0.0% death 100.0% | length 53/52
+[easy] policy   vs hold3    | as red: win   0.0% kill   0.0% death 100.0% | as blue: win   0.0% kill   0.0% death 100.0% | length 175/172
+[easy] policy   vs retreat  | as red: win   0.0% kill   0.0% death 100.0% | as blue: win   0.0% kill   0.0% death 100.0% | length 52/53
+64 s
+  0.5m it 8 steps 16384 | eps 0.887 vdn_loss 0.590 own_loss 0.686 q_max -10.481 q_gap 0.165 | mirror: red win nan kills nan/nan len nan | vs past nan | time env 33% act 18% learn 49%
+  1.1m it 18 steps 36864 | eps 0.759 vdn_loss 0.412 own_loss 0.560 q_max -20.925 q_gap 0.142 | mirror: red win 0.31 kills 0.03/0.04 len 500 | vs past nan | time env 34% act 17% learn 49%
+  1.6m it 28 steps 57344 | eps 0.634 vdn_loss 0.243 own_loss 0.287 q_max -11.852 q_gap 0.106 | mirror: red win 0.31 kills 0.03/0.04 len 500 | vs past nan | time env 35% act 16% learn 49%
+  2.1m it 38 steps 77824 | eps 0.510 vdn_loss 0.450 own_loss 0.959 q_max -9.432 q_gap 0.259 | mirror: red win 0.32 kills 0.03/0.03 len 500 | vs past 0.56 | time env 35% act 17% learn 48%
+  2.6m it 49 steps 100352 | eps 0.388 vdn_loss 7.837 own_loss 8.513 q_max -15.557 q_gap 0.751 | mirror: red win 0.35 kills 0.09/0.10 len 500 | vs past 0.78 | time env 36% act 17% learn 47%
+  3.1m it 59 steps 120832 | eps 0.268 vdn_loss 0.184 own_loss 0.255 q_max -11.673 q_gap 0.199 | mirror: red win 0.35 kills 0.09/0.10 len 500 | vs past 0.78 | time env 36% act 17% learn 47%
+  3.7m it 69 steps 141312 | eps 0.145 vdn_loss 0.156 own_loss 0.329 q_max -13.292 q_gap 0.437 | mirror: red win 0.37 kills 0.09/0.09 len 500 | vs past 0.73 | time env 36% act 17% learn 46%
+  4.2m it 79 steps 161792 | eps 0.050 vdn_loss 9.513 own_loss 9.536 q_max -25.326 q_gap 0.323 | mirror: red win 0.21 kills 0.01/0.01 len 500 | vs past 0.55 | time env 36% act 18% learn 46%
+  4.7m it 89 steps 182272 | eps 0.050 vdn_loss 0.245 own_loss 0.307 q_max -8.297 q_gap 0.202 | mirror: red win 0.21 kills 0.01/0.01 len 500 | vs past 0.55 | time env 36% act 18% learn 46%
+  5.2m it 99 steps 202752 | eps 0.050 vdn_loss 0.266 own_loss 0.354 q_max -4.740 q_gap 0.249 | mirror: red win 0.06 kills 0.00/0.00 len 500 | vs past 0.37 | time env 36% act 18% learn 46%
+  5.7m it 109 steps 223232 | eps 0.050 vdn_loss 0.116 own_loss 0.190 q_max -10.571 q_gap 0.208 | mirror: red win 0.06 kills 0.00/0.00 len 500 | vs past 0.37 | time env 36% act 18% learn 46%
+  6.2m it 119 steps 243712 | eps 0.050 vdn_loss 0.141 own_loss 0.365 q_max -6.348 q_gap 1.463 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.12 | time env 37% act 18% learn 46%
+  6.7m it 129 steps 264192 | eps 0.050 vdn_loss 0.003 own_loss 0.171 q_max -2.399 q_gap 0.815 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 46%
+  7.2m it 139 steps 284672 | eps 0.050 vdn_loss 0.526 own_loss 0.708 q_max -5.975 q_gap 0.189 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | time env 37% act 18% learn 46%
+  7.7m it 149 steps 305152 | eps 0.050 vdn_loss 0.169 own_loss 0.814 q_max -9.728 q_gap 0.163 | mirror: red win 0.14 kills 0.01/0.01 len 500 | vs past 0.00 | time env 37% act 18% learn 46%
+  8.3m it 161 steps 329728 | eps 0.050 vdn_loss 0.080 own_loss 1.228 q_max -2.011 q_gap 1.281 | mirror: red win 0.30 kills 0.26/0.27 len 500 | vs past 0.25 | time env 37% act 18% learn 45%
+  8.8m it 177 steps 362496 | eps 0.050 vdn_loss 0.012 own_loss 0.201 q_max -2.046 q_gap 0.853 | mirror: red win 0.36 kills 0.53/0.57 len 500 | vs past 0.52 | time env 37% act 18% learn 45%
+  9.3m it 192 steps 393216 | eps 0.050 vdn_loss 0.016 own_loss 0.220 q_max -1.797 q_gap 0.880 | mirror: red win 0.40 kills 0.55/0.60 len 500 | vs past 0.78 | time env 37% act 19% learn 45%
+  9.8m it 205 steps 419840 | eps 0.050 vdn_loss 0.284 own_loss 1.221 q_max -6.133 q_gap 1.167 | mirror: red win 0.39 kills 0.47/0.50 len 500 | vs past 0.98 | time env 37% act 19% learn 44%
+ 10.0m it 209 steps 428032 | eps 0.050 vdn_loss 0.012 own_loss 0.436 q_max -3.554 q_gap 1.103 | mirror: red win 0.39 kills 0.47/0.50 len 500 | vs past 0.98 | time env 37% act 19% learn 44%
+saved explore.pt {'explore_fraction': 0.4}
+[easy] policy   vs random   | as red: win 100.0% kill  11.2% death   0.0% | as blue: win 100.0% kill  11.1% death   0.1% | length 500/500
+[easy] policy   vs rush     | as red: win   0.0% kill  12.3% death  99.9% | as blue: win   0.0% kill  13.0% death  99.4% | length 87/132
+[easy] policy   vs hold3    | as red: win   0.0% kill   0.2% death 100.0% | as blue: win   0.0% kill   0.3% death 100.0% | length 153/156
+[easy] policy   vs retreat  | as red: win   0.0% kill   7.3% death  99.6% | as blue: win   0.0% kill   7.1% death  99.7% | length 112/108
+71 s
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 102512 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 660889 bytes to __results__.html
