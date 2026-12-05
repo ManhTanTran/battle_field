@@ -22,6 +22,7 @@ Trước giai đoạn 3: thử khoảng 14 biến thể trên CPU và một abla
 | `vdn/giai_doan_3/tau003/` | Liên tục, τ = 0,03 ở cả hai giai đoạn |
 | `vdn/giai_doan_4/hard_35p/` | Hard 35 phút từ đầu, cấu hình cũ (chưa có V toàn bản đồ, chưa có Munchausen) |
 | `vdn/giai_doan_4/easy_20p_tau003/` | Easy 20 phút, τ = 0,03 (cùng file `easy.pt` với `tau003`) |
+| `vdn/giai_doan_4/easy_25p_tau003_seed23/` | Easy 25 phút τ = 0,03, seed 2 (`e2`) và seed 3 (`e3`) |
 | `vdn/giai_doan_4/do_tau/` | Dò τ: Easy 20 phút với τ = 0,01 / 0,02 / 0,05 / 0,07 (`t01`…`t07`), seed 1. `he_so_logits.txt`: dò hệ số nhân logits khi xuất |
 
 `*_avg.pt` là bản trung bình trọng số. `*_10m.pt`, `*_20m.pt`, `*_30m.pt` là bản lưu giữa chừng. `log.txt` là log notebook, gồm cả kết quả đánh giá.
@@ -70,7 +71,7 @@ Bản tắt Munchausen ở Easy, khi lên Hard, thắng cả 3 bot 100% ở cả
 |---|---|---|---|
 | Easy → Easy | `easy_20p_tau003/easy.pt` | **100%** | 8,5% |
 | Hard → Hard | `hard_35p/vdn.pt` | **100%** | 34,0% |
-| Easy → Hard | `easy_20p_tau003/easy.pt` chơi trên Hard | 85% | 28,8% |
+| Easy → Hard | `easy_25p_tau003_seed23/e2.pt` chơi trên Hard | **100%** | 50,3% |
 
 Bản trung bình của Hard 35 phút: thắng base 95%, mất 55,7%.
 
@@ -93,7 +94,20 @@ Chiến thắng TB vs bot = % thắng trung bình trước rush, hold3, retreat,
 - Thắng base không phân biệt được các mức τ: 4/5 mức đều 100%.
 - τ = 0,02 suýt sụp giữa chừng (Q âm, phút 3–6) rồi mới hồi, nên chỉ thắng base 15%.
 - **Đấu vòng tròn trên Easy** (`dau_vong_tron.txt`, 40 trận mỗi cặp, đổi bên): tỉ lệ thắng trung bình τ0,05 85,6 · **τ0,03 76,2** · τ0,01 48,1 · τ0,02 26,2 · τ0,07 10,0. τ0,03 gặp τ0,05 là 45 / 55, gần như hoà. τ0,05 mạnh khi đấu mô hình khác nhưng thua bot rush/retreat, nên tính cả bot và đấu trực tiếp thì τ0,03 vẫn ổn định nhất.
-- **Giới hạn:** mỗi τ chỉ 1 seed. Số của τ = 0,03 lấy từ `easy_20p_tau003/easy.pt` (seed khác, đo trên CPU), các mức còn lại đo trên Kaggle. Quan hệ τ → kết quả không đều đặn, nên phần lớn chênh lệch có thể do may rủi giữa các lần chạy. Còn chờ: τ = 0,03 thêm 2 seed (`easy2`).
+- **Giới hạn:** mỗi τ chỉ 1 seed. Số của τ = 0,03 lấy từ `easy_20p_tau003/easy.pt` (seed khác, đo trên CPU), các mức còn lại đo trên Kaggle. Quan hệ τ → kết quả không đều đặn, nên phần lớn chênh lệch có thể do may rủi giữa các lần chạy. τ = 0,03 thêm 2 seed: xem bảng dưới.
+
+### τ0,03 thêm 2 seed (Easy 25 phút, notebook `easy2`)
+
+| Mô hình | Chiến thắng TB vs bot (Easy) | Chiến thắng TB vs bot (Hard) | Thắng base E→E / H→H / E→H | Mất quân khi gặp base |
+|---|---|---|---|---|
+| Seed cũ, 20 phút | 70,0 | 49,2 | 100 / 90 / 85 | 8,5–49,6% |
+| Seed 2 (`e2.pt`) | 63,3 | **70,8** | **100 / 100 / 100** | 50–53% |
+| Seed 3 (`e3.pt`) | 71,7 | 55,8 | 80 / 75 / 65 | 52–56% |
+
+- Cả 3 seed của τ0,03 đều đạt 63–72 khi gặp bot trên Easy, trong khi các mức τ khác chỉ 12–18. Kết luận chọn τ = 0,03 lặp lại được, không phải may rủi.
+- `e2.pt` là bản Easy tốt nhất hiện có: gặp bot trên Hard 70,8 (rush 35/50, hold3 90/100, retreat 85/65) và lần đầu Easy → Hard thắng base 100%.
+- Nhược điểm: mất khoảng một nửa quân khi gặp base, nhiều hơn bản seed cũ.
+- Thắng base vẫn lệch với thứ tự gặp bot: `e3` mạnh hơn `e2` trên Easy khi gặp bot nhưng chỉ thắng base 80%.
 
 ### Hệ số nhân logits khi xuất (chiến thắng TB vs bot, `he_so_logits.txt`)
 
@@ -109,9 +123,9 @@ Cả 3 đều tốt nhất ở khoảng ×1,5: trên Easy tăng ~10 điểm (ch�
 
 ### Kế hoạch
 
-1. **Easy → Hard còn thiếu (85%).** Train Easy τ = 0,03 thêm 2 seed, 25 phút mỗi seed (đang chờ GPU). Chọn seed bằng bot trên Hard, không dùng base policy.
+1. **Easy → Hard:** đã xong, seed 2 (`e2.pt`) thắng base 100% và mạnh nhất khi gặp bot trên Hard.
 2. Notebook chính thức `A_value_based`, tổng 60 phút:
-   - Easy 25 phút, τ = 0,03 → `vdn_easy.pt`.
+   - Easy 25 phút, τ = 0,03, seed 2 → `vdn_easy.pt`.
    - Hard 35 phút từ đầu, cấu hình cũ → `vdn_hard.pt`.
 3. Chọn bản cuối hay bản trung bình bằng bot và đấu trực tiếp.
 4. Giữ τ = 0,03 khi train. Cân nhắc nhân logits ×1,5 khi xuất, sau khi đo lại trên Hard với nhiều trận hơn.
