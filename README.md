@@ -92,7 +92,8 @@ Chiến thắng TB vs bot = % thắng trung bình trước rush, hold3, retreat,
 - τ = 0,03 hơn hẳn khi gặp bot; các mức khác gần như không thắng được rush và retreat.
 - Thắng base không phân biệt được các mức τ: 4/5 mức đều 100%.
 - τ = 0,02 suýt sụp giữa chừng (Q âm, phút 3–6) rồi mới hồi, nên chỉ thắng base 15%.
-- **Giới hạn:** mỗi τ chỉ 1 seed. Số của τ = 0,03 lấy từ `easy_20p_tau003/easy.pt` (seed khác, đo trên CPU), các mức còn lại đo trên Kaggle. Quan hệ τ → kết quả không đều đặn, nên phần lớn chênh lệch có thể do may rủi giữa các lần chạy. Hai việc kiểm tra còn chạy: đấu vòng tròn giữa các τ trên Easy, và τ = 0,03 thêm 2 seed (`easy2`).
+- **Đấu vòng tròn trên Easy** (`dau_vong_tron.txt`, 40 trận mỗi cặp, đổi bên): tỉ lệ thắng trung bình τ0,05 85,6 · **τ0,03 76,2** · τ0,01 48,1 · τ0,02 26,2 · τ0,07 10,0. τ0,03 gặp τ0,05 là 45 / 55, gần như hoà. τ0,05 mạnh khi đấu mô hình khác nhưng thua bot rush/retreat, nên tính cả bot và đấu trực tiếp thì τ0,03 vẫn ổn định nhất.
+- **Giới hạn:** mỗi τ chỉ 1 seed. Số của τ = 0,03 lấy từ `easy_20p_tau003/easy.pt` (seed khác, đo trên CPU), các mức còn lại đo trên Kaggle. Quan hệ τ → kết quả không đều đặn, nên phần lớn chênh lệch có thể do may rủi giữa các lần chạy. Còn chờ: τ = 0,03 thêm 2 seed (`easy2`).
 
 ### Hệ số nhân logits khi xuất (chiến thắng TB vs bot, `he_so_logits.txt`)
 
