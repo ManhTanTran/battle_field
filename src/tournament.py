@@ -3,6 +3,7 @@
     python src/tournament.py                                   # default candidates in trong_so/
     python src/tournament.py a.pt b.pt --n 50 --base base_policy_hard.pt --out giai_dau.json
     python src/tournament.py --quick                           # 6 matches per pair, smoke test
+    python src/tournament.py trong_so/mappo_chinh_thuc/hard.pt trong_so/vdn_chinh_thuc/hard.pt --heuristics-only
 
 Opponents: the old bots (rush, hold3, retreat), the stronger heuristics of ``heuristics.py``
 (focus, phalanx, kite, ambush, flank), every other candidate, and the base policy if ``--base``
@@ -46,6 +47,8 @@ def main():
     ap.add_argument("--n", type=int, default=50, help="matches per pair (Subtask B uses 50)")
     ap.add_argument("--base", help="path of base_policy_hard.pt (optional, evaluation only)")
     ap.add_argument("--no-cross", action="store_true", help="do not play candidates against each other")
+    ap.add_argument("--heuristics-only", action="store_true",
+                    help="opponents are only the 5 heuristics (no old bots, no other candidates, no base)")
     ap.add_argument("--quick", action="store_true", help="6 matches per pair")
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--out", default="giai_dau.json")
@@ -63,9 +66,11 @@ def main():
     if not paths:
         sys.exit("no candidate .pt found")
     cands = {name_of(p): load_policy(p) for p in paths}
-    opps = dict(make_bots(seed=1))
-    opps.pop("random")
+    opps = {} if a.heuristics_only else dict(make_bots(seed=1))
+    opps.pop("random", None)
     opps.update(make_heuristics(seed=2))
+    if a.heuristics_only:
+        a.no_cross, a.base = True, None
     if a.base:
         opps["base"] = load_policy(a.base)
     print(f"{len(cands)} candidates x {len(opps) + (0 if a.no_cross else len(cands) - 1)} opponents,"

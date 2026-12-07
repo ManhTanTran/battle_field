@@ -56,6 +56,7 @@ Chạy:
 python src/tournament.py --quick                                        # 6 trận mỗi cặp, khoảng 10 phút trên CPU
 python src/tournament.py --n 50 --base /duong/dan/base_policy_hard.pt   # đầy đủ, nên chạy trên GPU
 python src/tournament.py trong_so/mappo_chinh_thuc/hard.pt --no-cross   # một model, chỉ gặp bot và heuristic
+python src/tournament.py trong_so/mappo_chinh_thuc/hard.pt trong_so/vdn_chinh_thuc/hard.pt --heuristics-only  # 2 model nộp, chỉ gặp 5 heuristic
 ```
 Kết quả in bảng xếp hạng (S trung bình, S với heuristic, S thấp nhất và đối thủ khó nhất) và lưu `giai_dau.json`.
 
