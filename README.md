@@ -32,6 +32,33 @@ Policy đề cử cho phần B: **`mappo_hard.pt`** (xem trước S_B với base
 
 Phần B: trong ô cấu hình của notebook, đặt `POLICY_PATHS` và `BASELINE_PATHS` thì notebook bỏ qua train và chỉ chạy đánh giá, ghi `results_B.json`.
 
+## Phần B: kiểm tra với heuristic mạnh (chạy trên máy khác)
+
+Từ 9/12 không được đổi model, nên phần này chỉ để đo và chọn. Kế hoạch đầy đủ: `KE_HOACH_PHAN_B.md`.
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `trong_so/` | 7 model Hard tốt nhất của mình (2 bản chính thức + 5 bản thử nghiệm), xem `trong_so/README.md` |
+| `src/heuristics.py` | 5 heuristic: `focus`, `phalanx`, `kite`, `ambush`, `flank` |
+| `phan_B/giai_dau_quick_7_12.json` | Kết quả chạy nhanh ngày 7/12 (6 trận mỗi cặp); bảng tóm tắt ở mục 8.3 của `KE_HOACH_PHAN_B.md` |
+| `src/tournament.py` | Giải đấu: mỗi model chơi đỏ trên Hard với bot cũ, heuristic, các model khác và base policy (nếu có). Tính điểm theo công thức S_B |
+
+Cài môi trường (Linux hoặc Kaggle, Python 3.10+; trên Windows magent2 khó cài, nên dùng Linux, WSL hoặc Kaggle):
+```bash
+git clone https://github.com/ManhTanTran/battle_field.git && cd battle_field
+pip install magent2==0.3.4 torch numpy
+# battle_zones: thư mục có setup.py trong dataset Kaggle kimanh2002/battle-zones (gói của môn học)
+pip install /duong/dan/toi/battle_zones_package
+```
+
+Chạy:
+```bash
+python src/tournament.py --quick                                        # 6 trận mỗi cặp, khoảng 10 phút trên CPU
+python src/tournament.py --n 50 --base /duong/dan/base_policy_hard.pt   # đầy đủ, nên chạy trên GPU
+python src/tournament.py trong_so/mappo_chinh_thuc/hard.pt --no-cross   # một model, chỉ gặp bot và heuristic
+```
+Kết quả in bảng xếp hạng (S trung bình, S với heuristic, S thấp nhất và đối thủ khó nhất) và lưu `giai_dau.json`.
+
 ## Các nhánh khác
 
 | Nhánh | Nội dung |
