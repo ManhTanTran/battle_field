@@ -1,0 +1,151 @@
+{
+  "matches_per_pair": 50,
+  "seed": 74000000,
+  "setting": "hard",
+  "candidate_side": "red",
+  "opponents": [
+    "focus",
+    "phalanx",
+    "kite",
+    "ambush",
+    "flank"
+  ],
+  "candidates": {
+    "mappo_chinh_thuc/hard": {
+      "mean_S": 0.912320987654321,
+      "min_S": 0.8991358024691358,
+      "worst": "flank",
+      "mean_S_heuristics": 0.912320987654321,
+      "rows": {
+        "focus": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 95.18518518518519,
+          "death_pct": 82.37037037037037,
+          "kd_ratio": 1.1555755395683454,
+          "mean_len": 446.74,
+          "score": 0.9128148148148149
+        },
+        "phalanx": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.98,
+          "draw": 0.02,
+          "loss": 0.0,
+          "kill_pct": 96.44444444444444,
+          "death_pct": 81.01234567901234,
+          "kd_ratio": 1.190490704053642,
+          "mean_len": 338.3,
+          "score": 0.9074320987654322
+        },
+        "kite": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 94.34567901234568,
+          "death_pct": 81.38271604938272,
+          "kd_ratio": 1.1592839805825244,
+          "mean_len": 490.7,
+          "score": 0.912962962962963
+        },
+        "ambush": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 94.32098765432099,
+          "death_pct": 65.06172839506173,
+          "kd_ratio": 1.4497153700189753,
+          "mean_len": 462.66,
+          "score": 0.9292592592592592
+        },
+        "flank": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.98,
+          "draw": 0.0,
+          "loss": 0.02,
+          "kill_pct": 96.22222222222223,
+          "death_pct": 81.08641975308642,
+          "kd_ratio": 1.1866626065773447,
+          "mean_len": 482.74,
+          "score": 0.8991358024691358
+        }
+      }
+    },
+    "vdn_chinh_thuc/hard": {
+      "mean_S": 0.8302962962962963,
+      "min_S": 0.623679012345679,
+      "worst": "flank",
+      "mean_S_heuristics": 0.8302962962962963,
+      "rows": {
+        "focus": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.86,
+          "draw": 0.04,
+          "loss": 0.1,
+          "kill_pct": 95.75308641975309,
+          "death_pct": 83.67901234567901,
+          "kd_ratio": 1.1442903511360283,
+          "mean_len": 338.86,
+          "score": 0.8160740740740742
+        },
+        "phalanx": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 99.35802469135803,
+          "death_pct": 74.44444444444444,
+          "kd_ratio": 1.3346600331674958,
+          "mean_len": 105.62,
+          "score": 0.9249135802469136
+        },
+        "kite": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.92,
+          "draw": 0.02,
+          "loss": 0.06,
+          "kill_pct": 96.61728395061728,
+          "death_pct": 80.29629629629629,
+          "kd_ratio": 1.203259532595326,
+          "mean_len": 299.76,
+          "score": 0.8603209876543211
+        },
+        "ambush": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 96.14814814814815,
+          "death_pct": 69.65432098765432,
+          "kd_ratio": 1.380361573909961,
+          "mean_len": 315.58,
+          "score": 0.9264938271604939
+        },
+        "flank": {
+          "setting": "hard",
+          "episodes": 50,
+          "win": 0.64,
+          "draw": 0.02,
+          "loss": 0.34,
+          "kill_pct": 89.03703703703704,
+          "death_pct": 85.35802469135803,
+          "kd_ratio": 1.0431009545849002,
+          "mean_len": 476.36,
+          "score": 0.623679012345679
+        }
+      }
+    }
+  }
+}

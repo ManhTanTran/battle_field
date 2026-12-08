@@ -1,0 +1,16 @@
+{
+  "id": "v00c_mappo_chain_run2",
+  "algo": "mappo",
+  "parent": null,
+  "summary": "MAPPO liên tục Easy 20 → Hard 30, lần 2 (nhánh MAPPO, mappo/lien_tuc_2)",
+  "changes": [],
+  "commands": [],
+  "train_minutes_total": null,
+  "within_60min": null,
+  "kaggle_slug": null,
+  "weights": "models/v00c_mappo_chain_run2/hard.pt",
+  "results_dir": null,
+  "status": "pool",
+  "verdict": "Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league.",
+  "headline": {}
+}

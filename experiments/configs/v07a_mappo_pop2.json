@@ -1,0 +1,23 @@
+{
+  "id": "v07a_mappo_pop2",
+  "algo": "mappo",
+  "parent": "v01_mappo",
+  "summary": "2 lần train Hard song song × 40 phút (seed 1, 2), chọn bản tốt nhất",
+  "changes": [],
+  "commands": [
+    "(python -m bzrl.methods.mappo hard 40 p1.pt 1 & python -m bzrl.methods.mappo hard 40 p2.pt 2 & wait)"
+  ],
+  "train_minutes_total": 40,
+  "within_60min": true,
+  "kaggle_slug": "bz-step11-pop2",
+  "weights": null,
+  "results_dir": "experiments/results/v07a_mappo_pop2",
+  "status": "rejected",
+  "verdict": "Máy Kaggle 4 CPU: mỗi bản chậm ~1/2 (1.7–2.1M bước); ngang v01, không hơn.",
+  "headline": {
+    "heur_S": 0.917,
+    "base_S": null,
+    "h2h_vs_v01": 0.57,
+    "candidate": "/p1_avg"
+  }
+}

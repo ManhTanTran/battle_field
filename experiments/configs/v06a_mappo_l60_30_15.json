@@ -1,0 +1,27 @@
+{
+  "id": "v06a_mappo_l60_30_15",
+  "algo": "mappo",
+  "parent": "v04b_mappo_league",
+  "summary": "Hard 30 phút từ đầu, rồi 15 phút league chỉ gồm snapshot của chính lần chạy (+ Easy 15 phút)",
+  "changes": [
+    "trong 60 phút",
+    "league = snapshot của chính nó"
+  ],
+  "commands": [
+    "python -m bzrl.methods.mappo hard 30 s1.pt 1",
+    "python -m bzrl.methods.mappo hard 15 hard.pt 1 'init=\"s1.pt\"' 'league=[\"s1.pt\", \"s1_avg.pt\", \"s1_10m.pt\", \"s1_20m.pt\"]' league_prob=0.6 past_fraction=0.4 bot_fraction=0.1 end_bonus=1 'reward_args={\"step_reward\":0,\"dead_penalty\":-1.5,\"attack_penalty\":-0.02}'"
+  ],
+  "train_minutes_total": 60,
+  "within_60min": true,
+  "kaggle_slug": "bz-step10-l60-a",
+  "weights": null,
+  "results_dir": "experiments/results/v06a_mappo_l60_30_15",
+  "status": "rejected",
+  "verdict": "s1 (30 phút) thắng v01 72%; league từ snapshot của chính nó chỉ thêm rất ít (hard_avg thắng s1 58%).",
+  "headline": {
+    "heur_S": 0.894,
+    "base_S": 0.971,
+    "h2h_vs_v01": 0.86,
+    "candidate": "/hard_avg"
+  }
+}

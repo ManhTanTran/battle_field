@@ -1,0 +1,252 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+python 3.13.16 | CPU: 4
+Writing src/bots.py
+Writing src/fast_env.py
+Writing src/heuristics.py
+Writing src/mappo.py
+Writing src/measure.py
+Writing src/official_eval.py
+Writing src/par_env.py
+Writing src/select_ckpt.py
+Writing src/selfplay.py
+Writing src/subtask_a.py
+Writing src/subtask_b.py
+Writing src/tournament.py
+Writing src/vdn.py
+Writing tests/bots_vs_base.py
+Writing tests/policy_vs_base.py
+Writing tests/temperature.py
+Writing tests/test_measure.py
+Writing tests/test_parity.py
+0538ddab3fc25ce33cc64b8dd4c162f8  c.pt
+e9190574c8f0b7f8530d6ba3d04243e9  lb.pt
+  0.6m it 1 steps 2048 | entropy 3.032 value_loss 0.003 kl 0.013 return_std 0.717 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot nan | league  | time env 14% act 64% learn 22%
+  1.1m it 13 steps 26624 | entropy 2.624 value_loss 3.249 kl 0.007 return_std 0.233 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot nan | league  | time env 40% act 28% learn 32%
+  1.6m it 29 steps 59392 | entropy 2.354 value_loss 0.120 kl 0.001 return_std 0.488 | mirror: red win 0.42 kills 0.87/0.90 len 396 | vs past nan | vs bot nan | league  | time env 43% act 26% learn 31%
+  2.1m it 55 steps 112640 | entropy 2.425 value_loss 0.000 kl 0.007 return_std 0.657 | mirror: red win 0.38 kills 0.89/0.92 len 357 | vs past 0.64 | vs bot nan | league  | time env 44% act 29% learn 26%
+  2.6m it 75 steps 153600 | entropy 1.430 value_loss 0.208 kl 0.004 return_std 0.865 | mirror: red win 0.42 kills 0.91/0.92 len 415 | vs past 0.83 | vs bot nan | league  | time env 45% act 31% learn 25%
+  3.1m it 89 steps 182272 | entropy 1.381 value_loss 0.102 kl 0.007 return_std 0.802 | mirror: red win 0.42 kills 0.80/0.82 len 435 | vs past 0.97 | vs bot nan | league  | time env 45% act 30% learn 25%
+  3.7m it 103 steps 210944 | entropy 1.738 value_loss 0.028 kl 0.008 return_std 0.797 | mirror: red win 0.44 kills 0.61/0.60 len 480 | vs past 0.98 | vs bot nan | league  | time env 46% act 29% learn 26%
+  4.2m it 116 steps 237568 | entropy 1.929 value_loss 0.073 kl 0.007 return_std 0.731 | mirror: red win 0.41 kills 0.33/0.32 len 486 | vs past 1.00 | vs bot nan | league  | time env 46% act 28% learn 27%
+  4.7m it 129 steps 264192 | entropy 1.949 value_loss 0.025 kl 0.008 return_std 0.675 | mirror: red win 0.39 kills 0.30/0.30 len 489 | vs past 1.00 | vs bot nan | league  | time env 46% act 27% learn 27%
+  5.2m it 142 steps 290816 | entropy 2.083 value_loss 0.049 kl 0.008 return_std 0.680 | mirror: red win 0.43 kills 0.27/0.27 len 494 | vs past 1.00 | vs bot nan | league  | time env 47% act 26% learn 27%
+  5.7m it 154 steps 315392 | entropy 2.114 value_loss 0.057 kl 0.007 return_std 0.685 | mirror: red win 0.42 kills 0.23/0.24 len 496 | vs past 1.00 | vs bot nan | league  | time env 47% act 26% learn 28%
+  6.3m it 167 steps 342016 | entropy 2.020 value_loss 0.169 kl 0.005 return_std 0.639 | mirror: red win 0.46 kills 0.22/0.22 len 492 | vs past 0.95 | vs bot nan | league  | time env 47% act 25% learn 28%
+  6.8m it 179 steps 366592 | entropy 1.998 value_loss 0.159 kl 0.008 return_std 0.725 | mirror: red win 0.44 kills 0.22/0.22 len 490 | vs past 1.00 | vs bot nan | league  | time env 47% act 24% learn 28%
+  7.3m it 192 steps 393216 | entropy 2.105 value_loss 0.175 kl 0.006 return_std 0.698 | mirror: red win 0.46 kills 0.26/0.26 len 481 | vs past 1.00 | vs bot nan | league  | time env 48% act 24% learn 28%
+  7.8m it 204 steps 417792 | entropy 2.121 value_loss 0.093 kl 0.004 return_std 0.756 | mirror: red win 0.49 kills 0.24/0.24 len 486 | vs past 1.00 | vs bot nan | league  | time env 48% act 24% learn 29%
+  8.4m it 218 steps 446464 | entropy 2.036 value_loss 0.192 kl 0.005 return_std 0.790 | mirror: red win 0.44 kills 0.29/0.29 len 470 | vs past 1.00 | vs bot nan | league  | time env 48% act 23% learn 29%
+  8.9m it 232 steps 475136 | entropy 1.930 value_loss 0.245 kl 0.005 return_std 0.862 | mirror: red win 0.39 kills 0.45/0.44 len 449 | vs past 0.98 | vs bot nan | league  | time env 48% act 23% learn 29%
+  9.4m it 246 steps 503808 | entropy 2.001 value_loss 0.245 kl 0.004 return_std 0.962 | mirror: red win 0.43 kills 0.61/0.61 len 434 | vs past 1.00 | vs bot nan | league  | time env 48% act 23% learn 29%
+  9.9m it 261 steps 534528 | entropy 2.086 value_loss 0.161 kl 0.005 return_std 0.990 | mirror: red win 0.42 kills 0.70/0.72 len 370 | vs past 0.98 | vs bot nan | league  | time env 48% act 23% learn 29%
+ 10.4m it 277 steps 567296 | entropy 1.851 value_loss 0.305 kl 0.004 return_std 1.071 | mirror: red win 0.43 kills 0.74/0.75 len 377 | vs past 0.93 | vs bot nan | league  | time env 48% act 23% learn 29%
+ 11.0m it 299 steps 612352 | entropy 1.631 value_loss 0.312 kl 0.003 return_std 1.314 | mirror: red win 0.56 kills 0.93/0.90 len 307 | vs past 0.83 | vs bot nan | league  | time env 48% act 23% learn 28%
+ 11.5m it 325 steps 665600 | entropy 1.664 value_loss 0.215 kl 0.004 return_std 1.552 | mirror: red win 0.43 kills 0.92/0.94 len 298 | vs past 0.80 | vs bot nan | league  | time env 48% act 24% learn 28%
+ 12.0m it 350 steps 716800 | entropy 1.744 value_loss 0.194 kl 0.004 return_std 1.711 | mirror: red win 0.50 kills 0.94/0.94 len 316 | vs past 0.83 | vs bot nan | league  | time env 49% act 24% learn 27%
+ 12.5m it 373 steps 763904 | entropy 1.447 value_loss 0.268 kl 0.003 return_std 1.775 | mirror: red win 0.44 kills 0.92/0.94 len 271 | vs past 1.00 | vs bot nan | league  | time env 49% act 24% learn 27%
+ 13.0m it 393 steps 804864 | entropy 1.775 value_loss 0.138 kl 0.005 return_std 1.748 | mirror: red win 0.53 kills 0.91/0.91 len 221 | vs past 0.98 | vs bot nan | league  | time env 49% act 24% learn 27%
+ 13.5m it 409 steps 837632 | entropy 1.774 value_loss 0.148 kl 0.004 return_std 1.663 | mirror: red win 0.41 kills 0.86/0.91 len 216 | vs past 1.00 | vs bot nan | league  | time env 49% act 24% learn 27%
+ 14.1m it 425 steps 870400 | entropy 1.952 value_loss 0.082 kl 0.004 return_std 1.551 | mirror: red win 0.47 kills 0.88/0.90 len 261 | vs past 0.90 | vs bot nan | league  | time env 49% act 24% learn 27%
+ 14.6m it 441 steps 903168 | entropy 1.876 value_loss 0.096 kl 0.005 return_std 1.435 | mirror: red win 0.53 kills 0.89/0.88 len 302 | vs past 0.88 | vs bot nan | league  | time env 49% act 24% learn 27%
+ 15.1m it 460 steps 942080 | entropy 1.529 value_loss 0.299 kl 0.003 return_std 1.503 | mirror: red win 0.45 kills 0.87/0.89 len 261 | vs past 0.95 | vs bot nan | league  | time env 49% act 24% learn 27%
+ 15.6m it 479 steps 980992 | entropy 1.721 value_loss 0.163 kl 0.004 return_std 1.479 | mirror: red win 0.50 kills 0.88/0.89 len 295 | vs past 0.98 | vs bot nan | league  | time env 49% act 24% learn 27%
+ 16.1m it 496 steps 1015808 | entropy 1.373 value_loss 0.282 kl 0.003 return_std 1.523 | mirror: red win 0.55 kills 0.90/0.87 len 143 | vs past 0.95 | vs bot nan | league  | time env 49% act 24% learn 27%
+ 16.6m it 512 steps 1048576 | entropy 1.169 value_loss 0.303 kl 0.003 return_std 1.550 | mirror: red win 0.53 kills 0.90/0.87 len 131 | vs past 0.82 | vs bot nan | league  | time env 50% act 24% learn 27%
+ 17.1m it 529 steps 1083392 | entropy 1.309 value_loss 0.246 kl 0.002 return_std 1.619 | mirror: red win 0.47 kills 0.88/0.88 len 154 | vs past 0.67 | vs bot nan | league  | time env 50% act 24% learn 26%
+ 17.6m it 550 steps 1126400 | entropy 1.447 value_loss 0.182 kl 0.003 return_std 1.654 | mirror: red win 0.44 kills 0.90/0.90 len 236 | vs past 0.68 | vs bot nan | league  | time env 50% act 24% learn 26%
+ 18.1m it 570 steps 1167360 | entropy 1.361 value_loss 0.212 kl 0.003 return_std 1.660 | mirror: red win 0.45 kills 0.88/0.90 len 198 | vs past 0.82 | vs bot nan | league  | time env 50% act 24% learn 26%
+ 18.7m it 594 steps 1216512 | entropy 1.140 value_loss 0.252 kl 0.003 return_std 1.572 | mirror: red win 0.46 kills 0.90/0.93 len 327 | vs past 0.80 | vs bot nan | league  | time env 50% act 24% learn 26%
+ 19.2m it 617 steps 1263616 | entropy 1.379 value_loss 0.206 kl 0.002 return_std 1.587 | mirror: red win 0.44 kills 0.90/0.91 len 235 | vs past 0.95 | vs bot nan | league  | time env 50% act 24% learn 26%
+ 19.7m it 640 steps 1310720 | entropy 1.188 value_loss 0.237 kl 0.002 return_std 1.631 | mirror: red win 0.48 kills 0.91/0.94 len 231 | vs past 0.78 | vs bot nan | league  | time env 50% act 24% learn 26%
+ 20.2m it 664 steps 1359872 | entropy 1.202 value_loss 0.249 kl 0.002 return_std 1.685 | mirror: red win 0.50 kills 0.93/0.92 len 271 | vs past 0.83 | vs bot nan | league  | time env 50% act 24% learn 26%
+ 20.7m it 687 steps 1406976 | entropy 1.228 value_loss 0.215 kl 0.003 return_std 1.708 | mirror: red win 0.51 kills 0.93/0.92 len 213 | vs past 0.97 | vs bot nan | league  | time env 50% act 24% learn 26%
+ 21.2m it 708 steps 1449984 | entropy 1.019 value_loss 0.322 kl 0.002 return_std 1.704 | mirror: red win 0.55 kills 0.90/0.88 len 164 | vs past 0.92 | vs bot nan | league  | time env 51% act 24% learn 26%
+ 21.8m it 729 steps 1492992 | entropy 1.104 value_loss 0.250 kl 0.002 return_std 1.729 | mirror: red win 0.51 kills 0.91/0.91 len 203 | vs past 0.90 | vs bot nan | league  | time env 51% act 24% learn 26%
+ 22.3m it 748 steps 1531904 | entropy 1.047 value_loss 0.251 kl 0.002 return_std 1.768 | mirror: red win 0.57 kills 0.92/0.91 len 154 | vs past 0.90 | vs bot nan | league  | time env 51% act 24% learn 26%
+ 22.8m it 768 steps 1572864 | entropy 1.016 value_loss 0.247 kl 0.001 return_std 1.816 | mirror: red win 0.45 kills 0.90/0.92 len 129 | vs past 0.95 | vs bot nan | league  | time env 51% act 24% learn 25%
+ 23.3m it 788 steps 1613824 | entropy 1.069 value_loss 0.225 kl 0.001 return_std 1.849 | mirror: red win 0.51 kills 0.91/0.90 len 158 | vs past 0.98 | vs bot nan | league  | time env 51% act 24% learn 25%
+ 23.8m it 808 steps 1654784 | entropy 0.996 value_loss 0.229 kl 0.002 return_std 1.853 | mirror: red win 0.48 kills 0.91/0.90 len 138 | vs past 0.98 | vs bot nan | league  | time env 51% act 24% learn 25%
+ 24.3m it 828 steps 1695744 | entropy 0.852 value_loss 0.270 kl 0.001 return_std 1.858 | mirror: red win 0.57 kills 0.90/0.89 len 146 | vs past 0.97 | vs bot nan | league  | time env 51% act 24% learn 25%
+ 24.8m it 847 steps 1734656 | entropy 0.957 value_loss 0.231 kl 0.001 return_std 1.878 | mirror: red win 0.49 kills 0.91/0.89 len 159 | vs past 0.97 | vs bot nan | league  | time env 51% act 23% learn 25%
+ 25.0m it 853 steps 1746944 | entropy 0.935 value_loss 0.263 kl 0.001 return_std 1.880 | mirror: red win 0.48 kills 0.90/0.90 len 149 | vs past 0.97 | vs bot nan | league  | time env 51% act 23% learn 25%
+saved s1.pt 
+s1_10m.pt  s1_20m.pt  s1_avg.pt  s1.pt
+  0.5m it 13 steps 26624 | entropy 0.974 value_loss 0.246 kl 0.000 return_std 1.834 | mirror: red win 0.34 kills 0.85/0.93 len 134 | vs past nan | vs bot 1.00 | league s1_10m.pt 0.85 s1.pt 0.70 | time env 40% act 44% learn 16%
+  1.0m it 30 steps 61440 | entropy 0.977 value_loss 0.256 kl 0.002 return_std 1.850 | mirror: red win 0.55 kills 0.90/0.89 len 199 | vs past nan | vs bot 1.00 | league s1_10m.pt 0.85 s1.pt 0.53 s1_20m.pt 0.77 | time env 42% act 42% learn 16%
+  1.6m it 50 steps 102400 | entropy 1.024 value_loss 0.270 kl 0.002 return_std 1.874 | mirror: red win 0.56 kills 0.89/0.89 len 226 | vs past nan | vs bot 1.00 | league s1_10m.pt 0.90 s1.pt 0.53 s1_20m.pt 0.93 | time env 43% act 41% learn 16%
+  2.1m it 68 steps 139264 | entropy 1.148 value_loss 0.191 kl 0.003 return_std 1.847 | mirror: red win 0.50 kills 0.86/0.89 len 323 | vs past 0.53 | vs bot 1.00 | league s1_10m.pt 0.90 s1.pt 0.53 s1_20m.pt 0.73 | time env 43% act 41% learn 15%
+  2.6m it 85 steps 174080 | entropy 0.955 value_loss 0.220 kl 0.003 return_std 1.826 | mirror: red win 0.48 kills 0.86/0.89 len 219 | vs past 0.53 | vs bot 1.00 | league s1_10m.pt 0.90 s1.pt 0.70 s1_20m.pt 0.73 s1_avg.pt 0.77 | time env 44% act 40% learn 16%
+  3.1m it 103 steps 210944 | entropy 1.214 value_loss 0.184 kl 0.003 return_std 1.828 | mirror: red win 0.50 kills 0.87/0.89 len 225 | vs past 0.53 | vs bot 1.00 | league s1_10m.pt 0.90 s1.pt 0.80 s1_20m.pt 0.87 s1_avg.pt 0.77 | time env 45% act 40% learn 16%
+  3.6m it 121 steps 247808 | entropy 1.218 value_loss 0.186 kl 0.003 return_std 1.787 | mirror: red win 0.49 kills 0.89/0.88 len 271 | vs past 0.73 | vs bot 1.00 | league s1_10m.pt 0.90 s1.pt 0.80 s1_20m.pt 0.97 s1_avg.pt 0.77 | time env 45% act 39% learn 16%
+  4.1m it 141 steps 288768 | entropy 1.080 value_loss 0.244 kl 0.001 return_std 1.751 | mirror: red win 0.43 kills 0.88/0.89 len 260 | vs past 0.92 | vs bot 1.00 | league s1_10m.pt 0.90 s1.pt 0.80 s1_20m.pt 0.97 s1_avg.pt 0.83 | time env 45% act 39% learn 16%
+  4.6m it 161 steps 329728 | entropy 1.399 value_loss 0.125 kl 0.002 return_std 1.718 | mirror: red win 0.53 kills 0.91/0.89 len 226 | vs past 0.92 | vs bot 1.00 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.97 s1_avg.pt 0.83 | time env 45% act 38% learn 16%
+  5.1m it 178 steps 364544 | entropy 1.103 value_loss 0.209 kl 0.002 return_std 1.712 | mirror: red win 0.51 kills 0.90/0.89 len 168 | vs past 0.92 | vs bot 1.00 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.97 s1_avg.pt 0.90 | time env 45% act 38% learn 16%
+  5.7m it 196 steps 401408 | entropy 0.912 value_loss 0.290 kl 0.003 return_std 1.740 | mirror: red win 0.51 kills 0.91/0.90 len 201 | vs past 1.00 | vs bot 1.00 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.97 s1_avg.pt 1.00 | time env 46% act 38% learn 17%
+  6.2m it 215 steps 440320 | entropy 1.328 value_loss 0.195 kl 0.003 return_std 1.745 | mirror: red win 0.59 kills 0.92/0.90 len 248 | vs past 0.97 | vs bot 1.00 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.97 s1_avg.pt 1.00 | time env 46% act 38% learn 17%
+  6.7m it 233 steps 477184 | entropy 1.147 value_loss 0.224 kl 0.002 return_std 1.714 | mirror: red win 0.51 kills 0.89/0.92 len 309 | vs past 0.98 | vs bot 0.98 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.90 s1_avg.pt 1.00 | time env 46% act 38% learn 17%
+  7.2m it 252 steps 516096 | entropy 0.970 value_loss 0.246 kl 0.002 return_std 1.714 | mirror: red win 0.46 kills 0.88/0.89 len 287 | vs past 0.80 | vs bot 0.97 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 1.00 | time env 46% act 37% learn 16%
+  7.7m it 271 steps 555008 | entropy 1.319 value_loss 0.156 kl 0.002 return_std 1.648 | mirror: red win 0.46 kills 0.86/0.87 len 292 | vs past 0.83 | vs bot 0.97 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 1.00 | time env 46% act 37% learn 17%
+  8.2m it 289 steps 591872 | entropy 0.967 value_loss 0.252 kl 0.002 return_std 1.694 | mirror: red win 0.43 kills 0.86/0.88 len 296 | vs past 0.97 | vs bot 0.97 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 0.87 | time env 46% act 37% learn 17%
+  8.7m it 307 steps 628736 | entropy 0.859 value_loss 0.257 kl 0.002 return_std 1.695 | mirror: red win 0.45 kills 0.87/0.88 len 200 | vs past 0.83 | vs bot 0.97 | league s1_10m.pt 0.93 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 0.87 | time env 46% act 37% learn 17%
+  9.3m it 325 steps 665600 | entropy 1.028 value_loss 0.227 kl 0.002 return_std 1.723 | mirror: red win 0.49 kills 0.87/0.87 len 162 | vs past 0.73 | vs bot 1.00 | league s1_10m.pt 0.90 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 0.70 | time env 47% act 37% learn 17%
+  9.8m it 343 steps 702464 | entropy 1.082 value_loss 0.229 kl 0.002 return_std 1.749 | mirror: red win 0.48 kills 0.87/0.86 len 255 | vs past 0.73 | vs bot 1.00 | league s1_10m.pt 0.93 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 0.93 | time env 47% act 36% learn 17%
+ 10.3m it 361 steps 739328 | entropy 1.375 value_loss 0.133 kl 0.004 return_std 1.704 | mirror: red win 0.51 kills 0.85/0.83 len 293 | vs past 0.75 | vs bot 0.95 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 0.93 | time env 47% act 36% learn 17%
+ 10.8m it 378 steps 774144 | entropy 1.206 value_loss 0.191 kl 0.002 return_std 1.655 | mirror: red win 0.52 kills 0.85/0.85 len 221 | vs past 0.90 | vs bot 0.93 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 0.93 | time env 47% act 36% learn 17%
+ 11.3m it 395 steps 808960 | entropy 1.134 value_loss 0.210 kl 0.002 return_std 1.658 | mirror: red win 0.45 kills 0.86/0.89 len 160 | vs past 0.92 | vs bot 0.92 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 0.93 | time env 47% act 36% learn 17%
+ 11.8m it 414 steps 847872 | entropy 0.992 value_loss 0.251 kl 0.002 return_std 1.665 | mirror: red win 0.42 kills 0.88/0.89 len 201 | vs past 0.93 | vs bot 0.92 | league s1_10m.pt 0.97 s1.pt 0.80 s1_20m.pt 0.83 s1_avg.pt 0.90 | time env 47% act 36% learn 17%
+ 12.4m it 431 steps 882688 | entropy 1.069 value_loss 0.188 kl 0.002 return_std 1.640 | mirror: red win 0.54 kills 0.88/0.85 len 155 | vs past 0.83 | vs bot 0.92 | league s1_10m.pt 0.97 s1.pt 0.83 s1_20m.pt 0.83 s1_avg.pt 0.90 | time env 47% act 36% learn 17%
+ 12.9m it 447 steps 915456 | entropy 1.137 value_loss 0.169 kl 0.003 return_std 1.614 | mirror: red win 0.57 kills 0.87/0.80 len 137 | vs past 0.83 | vs bot 0.87 | league s1_10m.pt 0.97 s1.pt 0.83 s1_20m.pt 0.83 s1_avg.pt 0.90 | time env 47% act 36% learn 17%
+ 13.4m it 464 steps 950272 | entropy 1.180 value_loss 0.173 kl 0.003 return_std 1.607 | mirror: red win 0.53 kills 0.85/0.84 len 148 | vs past 0.88 | vs bot 0.82 | league s1_10m.pt 0.97 s1.pt 0.83 s1_20m.pt 0.83 s1_avg.pt 0.90 | time env 47% act 35% learn 17%
+ 13.9m it 481 steps 985088 | entropy 1.112 value_loss 0.219 kl 0.002 return_std 1.593 | mirror: red win 0.47 kills 0.86/0.87 len 181 | vs past 0.83 | vs bot 0.75 | league s1_10m.pt 0.97 s1.pt 0.83 s1_20m.pt 0.97 s1_avg.pt 0.90 | time env 47% act 35% learn 18%
+ 14.4m it 497 steps 1017856 | entropy 1.013 value_loss 0.202 kl 0.002 return_std 1.576 | mirror: red win 0.52 kills 0.87/0.84 len 148 | vs past 0.77 | vs bot 0.75 | league s1_10m.pt 0.97 s1.pt 0.90 s1_20m.pt 0.97 s1_avg.pt 0.90 | time env 47% act 35% learn 18%
+ 14.9m it 513 steps 1050624 | entropy 1.069 value_loss 0.229 kl 0.002 return_std 1.605 | mirror: red win 0.47 kills 0.82/0.84 len 118 | vs past 0.68 | vs bot 0.80 | league s1_10m.pt 0.97 s1.pt 0.87 s1_20m.pt 0.97 s1_avg.pt 0.90 | time env 47% act 35% learn 18%
+ 15.4m it 533 steps 1091584 | entropy 1.319 value_loss 0.190 kl 0.001 return_std 1.631 | mirror: red win 0.55 kills 0.88/0.84 len 221 | vs past 0.65 | vs bot 0.82 | league s1_10m.pt 0.90 s1.pt 0.87 s1_20m.pt 0.97 s1_avg.pt 0.83 | time env 47% act 35% learn 18%
+ 16.0m it 550 steps 1126400 | entropy 1.074 value_loss 0.149 kl 0.002 return_std 1.623 | mirror: red win 0.48 kills 0.85/0.87 len 170 | vs past 0.65 | vs bot 0.82 | league s1_10m.pt 0.70 s1.pt 0.87 s1_20m.pt 1.00 s1_avg.pt 0.83 | time env 47% act 35% learn 18%
+ 16.5m it 566 steps 1159168 | entropy 1.008 value_loss 0.185 kl 0.002 return_std 1.621 | mirror: red win 0.41 kills 0.81/0.87 len 139 | vs past 0.67 | vs bot 0.82 | league s1_10m.pt 0.70 s1.pt 0.87 s1_20m.pt 1.00 s1_avg.pt 0.87 | time env 47% act 35% learn 18%
+ 17.0m it 581 steps 1189888 | entropy 1.098 value_loss 0.187 kl 0.002 return_std 1.622 | mirror: red win 0.55 kills 0.85/0.82 len 124 | vs past 0.67 | vs bot 0.85 | league s1_10m.pt 0.70 s1.pt 0.87 s1_20m.pt 1.00 s1_avg.pt 0.83 | time env 47% act 35% learn 18%
+ 17.5m it 597 steps 1222656 | entropy 0.942 value_loss 0.204 kl 0.002 return_std 1.623 | mirror: red win 0.51 kills 0.82/0.82 len 123 | vs past 0.70 | vs bot 0.88 | league s1_10m.pt 0.70 s1.pt 0.87 s1_20m.pt 1.00 s1_avg.pt 0.67 | time env 47% act 35% learn 18%
+ 18.1m it 614 steps 1257472 | entropy 1.005 value_loss 0.204 kl 0.002 return_std 1.648 | mirror: red win 0.50 kills 0.83/0.82 len 131 | vs past 0.75 | vs bot 0.95 | league s1_10m.pt 0.70 s1.pt 0.87 s1_20m.pt 0.97 s1_avg.pt 0.67 | time env 47% act 34% learn 18%
+ 18.6m it 630 steps 1290240 | entropy 1.062 value_loss 0.198 kl 0.001 return_std 1.637 | mirror: red win 0.58 kills 0.84/0.80 len 140 | vs past 0.75 | vs bot 0.97 | league s1_10m.pt 0.70 s1.pt 0.87 s1_20m.pt 0.90 s1_avg.pt 0.67 | time env 47% act 34% learn 18%
+ 19.1m it 647 steps 1325056 | entropy 1.193 value_loss 0.181 kl 0.002 return_std 1.605 | mirror: red win 0.59 kills 0.85/0.80 len 179 | vs past 0.75 | vs bot 0.97 | league s1_10m.pt 0.33 s1.pt 0.73 s1_20m.pt 0.90 s1_avg.pt 0.67 | time env 47% act 34% learn 18%
+ 19.6m it 664 steps 1359872 | entropy 1.115 value_loss 0.158 kl 0.002 return_std 1.575 | mirror: red win 0.54 kills 0.84/0.81 len 196 | vs past 0.75 | vs bot 0.97 | league s1_10m.pt 0.27 s1.pt 0.73 s1_20m.pt 0.83 s1_avg.pt 0.67 | time env 48% act 34% learn 18%
+ 20.0m it 675 steps 1382400 | entropy 1.018 value_loss 0.179 kl 0.002 return_std 1.574 | mirror: red win 0.53 kills 0.83/0.84 len 142 | vs past 0.75 | vs bot 0.97 | league s1_10m.pt 0.27 s1.pt 0.73 s1_20m.pt 0.87 s1_avg.pt 0.70 | time env 48% act 34% learn 18%
+saved hard.pt {'init': 's1.pt', 'league': ['s1.pt', 's1_avg.pt', 's1_10m.pt', 's1_20m.pt'], 'league_prob': 0.6, 'past_fraction': 0.4, 'bot_fraction': 0.1, 'end_bonus': 1, 'reward_args': {'step_reward': 0, 'dead_penalty': -1.5, 'attack_penalty': -0.02}}
+6 candidates x 14 opponents, 50 matches each, hard, candidate plays red
+  /hard                        vs rush                         win  86.0% draw   0.0% kill  81.0% death  74.3% S 0.795  [51s]
+  /hard                        vs hold3                        win 100.0% draw   0.0% kill  64.5% death  43.8% S 0.921  [114s]
+  /hard                        vs retreat                      win  90.0% draw   0.0% kill  75.6% death  67.7% S 0.828  [172s]
+  /hard                        vs focus                        win  94.0% draw   4.0% kill  82.0% death  73.1% S 0.877  [249s]
+  /hard                        vs phalanx                      win 100.0% draw   0.0% kill  77.3% death  64.8% S 0.912  [318s]
+  /hard                        vs kite                         win  90.0% draw   6.0% kill  82.1% death  73.2% S 0.853  [394s]
+  /hard                        vs ambush                       win 100.0% draw   0.0% kill  64.7% death  43.5% S 0.921  [479s]
+  /hard                        vs flank                        win 100.0% draw   0.0% kill  84.0% death  66.8% S 0.917  [560s]
+  /hard                        vs base                         win 100.0% draw   0.0% kill  94.4% death  15.3% S 0.979  [607s]
+  /hard                        vs /hard_avg                    win  10.0% draw   0.0% kill  68.4% death  96.4% S 0.152  [624s]
+  /hard                        vs /s1                          win  14.0% draw   0.0% kill  48.2% death  59.4% S 0.201  [684s]
+  /hard                        vs mappo_chinh_thuc/hard        win  28.0% draw   2.0% kill  75.2% death  85.0% S 0.322  [725s]
+  /hard                        vs /lb                          win  16.0% draw   0.0% kill  75.3% death  95.2% S 0.208  [753s]
+  /hard                        vs /c                           win   2.0% draw   0.0% kill  46.7% death  98.0% S 0.065  [777s]
+  /hard_avg                    vs rush                         win  90.0% draw   4.0% kill  86.2% death  77.9% S 0.844  [831s]
+  /hard_avg                    vs hold3                        win 100.0% draw   0.0% kill  62.0% death  42.4% S 0.920  [888s]
+  /hard_avg                    vs retreat                      win  88.0% draw   6.0% kill  79.0% death  69.9% S 0.837  [942s]
+  /hard_avg                    vs focus                        win 100.0% draw   0.0% kill  87.9% death  75.2% S 0.913  [1010s]
+  /hard_avg                    vs phalanx                      win 100.0% draw   0.0% kill  86.0% death  71.8% S 0.914  [1068s]
+  /hard_avg                    vs kite                         win 100.0% draw   0.0% kill  86.9% death  75.2% S 0.912  [1139s]
+  /hard_avg                    vs ambush                       win 100.0% draw   0.0% kill  86.1% death  65.4% S 0.921  [1212s]
+  /hard_avg                    vs flank                        win 100.0% draw   0.0% kill  87.5% death  69.8% S 0.918  [1278s]
+  /hard_avg                    vs base                         win 100.0% draw   0.0% kill  89.4% death  21.3% S 0.968  [1332s]
+  /hard_avg                    vs /hard                        win  94.0% draw   0.0% kill  98.1% death  67.3% S 0.883  [1347s]
+  /hard_avg                    vs /s1                          win  18.0% draw   4.0% kill  50.9% death  61.8% S 0.249  [1408s]
+  /hard_avg                    vs mappo_chinh_thuc/hard        win  28.0% draw   0.0% kill  72.5% death  85.1% S 0.311  [1453s]
+  /hard_avg                    vs /lb                          win  32.0% draw   2.0% kill  79.4% death  90.3% S 0.353  [1486s]
+  /hard_avg                    vs /c                           win   0.0% draw   0.0% kill  49.8% death  99.7% S 0.050  [1514s]
+  /s1                          vs rush                         win 100.0% draw   0.0% kill  99.9% death  82.9% S 0.917  [1525s]
+  /s1                          vs hold3                        win 100.0% draw   0.0% kill 100.0% death  66.2% S 0.934  [1535s]
+  /s1                          vs retreat                      win 100.0% draw   0.0% kill  95.9% death  74.5% S 0.921  [1587s]
+  /s1                          vs focus                        win  98.0% draw   2.0% kill  99.9% death  80.3% S 0.912  [1596s]
+  /s1                          vs phalanx                      win 100.0% draw   0.0% kill 100.0% death  69.6% S 0.930  [1603s]
+  /s1                          vs kite                         win 100.0% draw   0.0% kill 100.0% death  76.6% S 0.923  [1613s]
+  /s1                          vs ambush                       win 100.0% draw   0.0% kill  91.8% death  68.7% S 0.923  [1687s]
+  /s1                          vs flank                        win  98.0% draw   0.0% kill  97.4% death  83.4% S 0.898  [1752s]
+  /s1                          vs base                         win 100.0% draw   0.0% kill  98.6% death  71.0% S 0.928  [1773s]
+  /s1                          vs /hard                        win  84.0% draw   2.0% kill  59.8% death  47.8% S 0.792  [1831s]
+  /s1                          vs /hard_avg                    win  82.0% draw   2.0% kill  62.8% death  50.5% S 0.776  [1888s]
+  /s1                          vs mappo_chinh_thuc/hard        win  58.0% draw   0.0% kill  80.3% death  80.8% S 0.563  [1933s]
+  /s1                          vs /lb                          win   4.0% draw   4.0% kill  54.5% death  97.4% S 0.105  [1964s]
+  /s1                          vs /c                           win  14.0% draw   0.0% kill  72.2% death  96.9% S 0.187  [1986s]
+  mappo_chinh_thuc/hard        vs rush                         win  94.0% draw   4.0% kill  95.5% death  84.5% S 0.879  [2027s]
+  mappo_chinh_thuc/hard        vs hold3                        win 100.0% draw   0.0% kill  91.8% death  67.7% S 0.924  [2080s]
+  mappo_chinh_thuc/hard        vs retreat                      win  98.0% draw   2.0% kill  92.4% death  77.1% S 0.907  [2132s]
+  mappo_chinh_thuc/hard        vs focus                        win  98.0% draw   2.0% kill  94.2% death  82.7% S 0.904  [2190s]
+  mappo_chinh_thuc/hard        vs phalanx                      win 100.0% draw   0.0% kill  97.3% death  80.4% S 0.917  [2231s]
+  mappo_chinh_thuc/hard        vs kite                         win  98.0% draw   0.0% kill  94.9% death  81.1% S 0.898  [2287s]
+  mappo_chinh_thuc/hard        vs ambush                       win 100.0% draw   0.0% kill  94.4% death  65.6% S 0.929  [2351s]
+  mappo_chinh_thuc/hard        vs flank                        win 100.0% draw   0.0% kill  96.4% death  81.1% S 0.915  [2418s]
+  mappo_chinh_thuc/hard        vs base                         win 100.0% draw   0.0% kill  98.2% death  26.0% S 0.972  [2448s]
+  mappo_chinh_thuc/hard        vs /hard                        win  86.0% draw   2.0% kill  91.4% death  75.1% S 0.812  [2483s]
+  mappo_chinh_thuc/hard        vs /hard_avg                    win  78.0% draw   0.0% kill  85.2% death  74.0% S 0.735  [2526s]
+  mappo_chinh_thuc/hard        vs /s1                          win  34.0% draw   4.0% kill  80.2% death  80.7% S 0.388  [2573s]
+  mappo_chinh_thuc/hard        vs /lb                          win  12.0% draw   0.0% kill  57.2% death  97.2% S 0.156  [2593s]
+  mappo_chinh_thuc/hard        vs /c                           win  10.0% draw   0.0% kill  75.0% death  96.4% S 0.159  [2618s]
+  /lb                          vs rush                         win  94.0% draw   2.0% kill  98.5% death  86.0% S 0.872  [2647s]
+  /lb                          vs hold3                        win 100.0% draw   0.0% kill  99.9% death  61.3% S 0.939  [2673s]
+  /lb                          vs retreat                      win 100.0% draw   0.0% kill  99.4% death  78.2% S 0.921  [2700s]
+  /lb                          vs focus                        win  98.0% draw   0.0% kill  99.9% death  81.4% S 0.902  [2723s]
+  /lb                          vs phalanx                      win 100.0% draw   0.0% kill 100.0% death  77.2% S 0.923  [2747s]
+  /lb                          vs kite                         win 100.0% draw   0.0% kill 100.0% death  77.5% S 0.923  [2766s]
+  /lb                          vs ambush                       win 100.0% draw   0.0% kill  97.0% death  62.4% S 0.935  [2820s]
+  /lb                          vs flank                        win 100.0% draw   0.0% kill  99.9% death  75.1% S 0.925  [2845s]
+  /lb                          vs base                         win 100.0% draw   0.0% kill  98.7% death  33.6% S 0.965  [2876s]
+  /lb                          vs /hard                        win  76.0% draw   0.0% kill  95.0% death  79.3% S 0.724  [2905s]
+  /lb                          vs /hard_avg                    win  70.0% draw   0.0% kill  90.6% death  80.1% S 0.670  [2936s]
+  /lb                          vs /s1                          win  86.0% draw   2.0% kill  94.5% death  58.4% S 0.832  [2968s]
+  /lb                          vs mappo_chinh_thuc/hard        win  76.0% draw   0.0% kill  94.8% death  68.4% S 0.734  [2991s]
+  /lb                          vs /c                           win   8.0% draw   0.0% kill  74.4% death  98.8% S 0.140  [3016s]
+  /c                           vs rush                         win  98.0% draw   0.0% kill  99.9% death  80.9% S 0.903  [3025s]
+  /c                           vs hold3                        win  98.0% draw   0.0% kill  99.9% death  62.1% S 0.922  [3040s]
+  /c                           vs retreat                      win 100.0% draw   0.0% kill 100.0% death  72.9% S 0.927  [3051s]
+  /c                           vs focus                        win 100.0% draw   0.0% kill 100.0% death  75.6% S 0.924  [3059s]
+  /c                           vs phalanx                      win 100.0% draw   0.0% kill 100.0% death  70.2% S 0.930  [3067s]
+  /c                           vs kite                         win 100.0% draw   0.0% kill 100.0% death  74.2% S 0.926  [3075s]
+  /c                           vs ambush                       win 100.0% draw   0.0% kill 100.0% death  62.4% S 0.938  [3094s]
+  /c                           vs flank                        win  98.0% draw   0.0% kill  99.9% death  80.1% S 0.904  [3109s]
+  /c                           vs base                         win 100.0% draw   0.0% kill 100.0% death  75.9% S 0.924  [3123s]
+  /c                           vs /hard                        win 100.0% draw   0.0% kill 100.0% death  47.0% S 0.953  [3146s]
+  /c                           vs /hard_avg                    win 100.0% draw   0.0% kill 100.0% death  44.0% S 0.956  [3170s]
+  /c                           vs /s1                          win  86.0% draw   0.0% kill  97.7% death  71.9% S 0.814  [3191s]
+  /c                           vs mappo_chinh_thuc/hard        win  78.0% draw   0.0% kill  94.8% death  78.3% S 0.740  [3222s]
+  /c                           vs /lb                          win  86.0% draw   0.0% kill  98.5% death  74.5% S 0.812  [3250s]
+
+Ranking (mean S over all opponents; min S = hardest opponent)
+candidate                     mean S  heur S   min S  hardest
+/c                             0.898   0.924   0.740  mappo_chinh_thuc/hard
+/lb                            0.815   0.921   0.140  /c
+/s1                            0.765   0.917   0.105  /lb
+mappo_chinh_thuc/hard          0.750   0.912   0.156  /lb
+/hard_avg                      0.714   0.915   0.050  /c
+/hard                          0.639   0.896   0.065  /c
+saved giai_dau.json (3250 s)
+3 candidates x 7 opponents, 30 matches each, hard, candidate plays red
+  /hard                        vs mappo_chinh_thuc/hard        win  26.7% draw   0.0% kill  75.3% death  86.0% S 0.303  [27s]
+  /hard                        vs mappo_lien_tuc_1/hard        win  23.3% draw  13.3% kill  13.0% death  15.3% S 0.338  [65s]
+  /hard                        vs mappo_lien_tuc_2/hard        win  26.7% draw   0.0% kill  58.2% death  64.1% S 0.307  [99s]
+  /hard                        vs mappo_rieng_cu/hard          win  16.7% draw   3.3% kill  49.0% death  58.4% S 0.237  [134s]
+  /hard                        vs vdn_chinh_thuc/hard          win  53.3% draw   0.0% kill  93.0% death  93.7% S 0.526  [145s]
+  /hard                        vs vdn_cu35/hard                win  76.7% draw   3.3% kill  60.9% death  52.3% S 0.735  [181s]
+  /hard                        vs vdn_tau003_tb/hard           win  66.7% draw   3.3% kill  53.7% death  43.5% S 0.657  [216s]
+  /hard_avg                    vs mappo_chinh_thuc/hard        win  30.0% draw   3.3% kill  75.3% death  83.3% S 0.345  [240s]
+  /hard_avg                    vs mappo_lien_tuc_1/hard        win  43.3% draw   3.3% kill  13.7% death  15.7% S 0.458  [276s]
+  /hard_avg                    vs mappo_lien_tuc_2/hard        win   3.3% draw   6.7% kill  52.9% death  65.5% S 0.141  [308s]
+  /hard_avg                    vs mappo_rieng_cu/hard          win   6.7% draw   0.0% kill  57.0% death  77.8% S 0.133  [339s]
+  /hard_avg                    vs vdn_chinh_thuc/hard          win  50.0% draw   0.0% kill  92.1% death  93.8% S 0.498  [349s]
+  /hard_avg                    vs vdn_cu35/hard                win  63.3% draw   6.7% kill  61.5% death  56.3% S 0.639  [383s]
+  /hard_avg                    vs vdn_tau003_tb/hard           win  80.0% draw   0.0% kill  56.9% death  44.8% S 0.752  [417s]
+  mappo_chinh_thuc/hard        vs mappo_chinh_thuc/hard        win  26.7% draw   0.0% kill  83.6% death  91.9% S 0.305  [431s]
+  mappo_chinh_thuc/hard        vs mappo_lien_tuc_1/hard        win  70.0% draw   0.0% kill  57.7% death  48.8% S 0.669  [466s]
+  mappo_chinh_thuc/hard        vs mappo_lien_tuc_2/hard        win  96.7% draw   0.0% kill  99.3% death  70.0% S 0.903  [477s]
+  mappo_chinh_thuc/hard        vs mappo_rieng_cu/hard          win  16.7% draw   0.0% kill  78.4% death  96.2% S 0.215  [495s]
+  mappo_chinh_thuc/hard        vs vdn_chinh_thuc/hard          win  50.0% draw   3.3% kill  93.2% death  91.2% S 0.515  [511s]
+  mappo_chinh_thuc/hard        vs vdn_cu35/hard                win 100.0% draw   0.0% kill  89.9% death  63.0% S 0.927  [542s]
+  mappo_chinh_thuc/hard        vs vdn_tau003_tb/hard           win  60.0% draw   0.0% kill  90.3% death  86.5% S 0.584  [564s]
+
+Ranking (mean S over all opponents; min S = hardest opponent)
+candidate                     mean S  heur S   min S  hardest
+mappo_chinh_thuc/hard          0.588     nan   0.215  mappo_rieng_cu/hard
+/hard                          0.443     nan   0.237  mappo_rieng_cu/hard
+/hard_avg                      0.424     nan   0.133  mappo_rieng_cu/hard
+saved cheo.json (564 s)
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 151632 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 817872 bytes to __results__.html

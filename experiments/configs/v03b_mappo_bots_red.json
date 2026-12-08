@@ -1,0 +1,25 @@
+{
+  "id": "v03b_mappo_bots_red",
+  "algo": "mappo",
+  "parent": "v03a_mappo_bots",
+  "summary": "Như v03a + learner cầm đỏ 90% trận gặp bản cũ/bot",
+  "changes": [
+    "red_fraction=0.9"
+  ],
+  "commands": [
+    "python -m bzrl.methods.mappo hard 35 hard.pt 1 bot_fraction=0.2 end_bonus=2 red_fraction=0.9 'reward_args={\"step_reward\":0,\"dead_penalty\":-2.5,\"attack_penalty\":-0.02}'"
+  ],
+  "train_minutes_total": 35,
+  "within_60min": true,
+  "kaggle_slug": "bz-step7-mappo-b2",
+  "weights": null,
+  "results_dir": "experiments/results/v03b_mappo_bots_red",
+  "status": "rejected",
+  "verdict": "Giỏi trước bot/base (giảm tử vong 10–20 điểm) nhưng thua v01 100% cả hai phía: quá chuyên biệt cho đối thủ kịch bản.",
+  "headline": {
+    "heur_S": 0.927,
+    "base_S": 0.987,
+    "h2h_vs_v01": 0.0,
+    "candidate": "/hard"
+  }
+}

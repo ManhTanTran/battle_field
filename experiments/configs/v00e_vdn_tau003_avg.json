@@ -1,0 +1,16 @@
+{
+  "id": "v00e_vdn_tau003_avg",
+  "algo": "vdn",
+  "parent": null,
+  "summary": "VDN τ0.03 liên tục, bản trung bình trọng số (nhánh VDN, giai_doan_3/tau003)",
+  "changes": [],
+  "commands": [],
+  "train_minutes_total": null,
+  "within_60min": null,
+  "kaggle_slug": null,
+  "weights": "models/v00e_vdn_tau003_avg/hard.pt",
+  "results_dir": null,
+  "status": "pool",
+  "verdict": "Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league.",
+  "headline": {}
+}

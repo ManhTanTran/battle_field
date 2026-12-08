@@ -1,0 +1,23 @@
+{
+  "id": "v07b_mappo_pop3",
+  "algo": "mappo",
+  "parent": "v07a_mappo_pop2",
+  "summary": "3 lần train Hard song song × 40 phút",
+  "changes": [],
+  "commands": [
+    "(python -m bzrl.methods.mappo hard 40 p1.pt 1 & python -m bzrl.methods.mappo hard 40 p2.pt 2 & python -m bzrl.methods.mappo hard 40 p3.pt 3 & wait)"
+  ],
+  "train_minutes_total": 40,
+  "within_60min": true,
+  "kaggle_slug": "bz-step11-pop3",
+  "weights": null,
+  "results_dir": "experiments/results/v07b_mappo_pop3",
+  "status": "rejected",
+  "verdict": "Mỗi bản chỉ ~1.3M bước; yếu hẳn, một bản sụp (heur S 0.12) nhưng vẫn thắng base 100% → base quá yếu để so sánh.",
+  "headline": {
+    "heur_S": 0.91,
+    "base_S": null,
+    "h2h_vs_v01": 0.07,
+    "candidate": "/p1_avg"
+  }
+}

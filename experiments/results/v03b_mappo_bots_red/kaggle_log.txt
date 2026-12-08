@@ -1,0 +1,145 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+python 3.13.16 | CPU: 4
+Writing src/bots.py
+Writing src/fast_env.py
+Writing src/heuristics.py
+Writing src/mappo.py
+Writing src/measure.py
+Writing src/official_eval.py
+Writing src/par_env.py
+Writing src/select_ckpt.py
+Writing src/selfplay.py
+Writing src/subtask_a.py
+Writing src/subtask_b.py
+Writing src/tournament.py
+Writing src/vdn.py
+Writing tests/bots_vs_base.py
+Writing tests/policy_vs_base.py
+Writing tests/temperature.py
+Writing tests/test_measure.py
+Writing tests/test_parity.py
+  0.5m it 2 steps 4096 | entropy 3.016 value_loss 0.029 kl 0.009 return_std 0.662 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot 0.00 | time env 24% act 52% learn 24%
+  1.1m it 13 steps 26624 | entropy 2.733 value_loss 1.448 kl 0.006 return_std 0.456 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot 0.00 | time env 36% act 37% learn 27%
+  1.6m it 25 steps 51200 | entropy 2.614 value_loss 0.023 kl 0.004 return_std 0.477 | mirror: red win 0.53 kills 0.87/0.86 len 500 | vs past nan | vs bot 0.00 | time env 38% act 34% learn 27%
+  2.1m it 36 steps 73728 | entropy 2.496 value_loss 0.005 kl 0.005 return_std 0.441 | mirror: red win 0.26 kills 0.44/0.43 len 500 | vs past 0.00 | vs bot 0.00 | time env 39% act 33% learn 28%
+  2.6m it 48 steps 98304 | entropy 2.390 value_loss 0.060 kl 0.009 return_std 0.398 | mirror: red win 0.17 kills 0.25/0.24 len 500 | vs past 0.00 | vs bot 0.00 | time env 40% act 33% learn 28%
+  3.2m it 60 steps 122880 | entropy 2.522 value_loss 0.025 kl 0.008 return_std 0.379 | mirror: red win 0.17 kills 0.25/0.24 len 500 | vs past 0.00 | vs bot 0.00 | time env 40% act 33% learn 27%
+  3.7m it 72 steps 147456 | entropy 2.494 value_loss 0.081 kl 0.003 return_std 0.361 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot 0.02 | time env 40% act 33% learn 27%
+  4.2m it 84 steps 172032 | entropy 2.463 value_loss 0.040 kl 0.006 return_std 0.348 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot 0.03 | time env 40% act 32% learn 27%
+  4.7m it 96 steps 196608 | entropy 2.331 value_loss 0.121 kl 0.006 return_std 0.384 | mirror: red win 0.16 kills 0.09/0.09 len 500 | vs past 0.02 | vs bot 0.03 | time env 40% act 33% learn 27%
+  5.2m it 109 steps 223232 | entropy 2.153 value_loss 0.307 kl 0.004 return_std 0.475 | mirror: red win 0.16 kills 0.09/0.09 len 500 | vs past 0.02 | vs bot 0.08 | time env 40% act 33% learn 27%
+  5.8m it 122 steps 249856 | entropy 1.944 value_loss 0.394 kl 0.003 return_std 0.647 | mirror: red win 0.37 kills 0.33/0.33 len 496 | vs past 0.30 | vs bot 0.08 | time env 40% act 34% learn 26%
+  6.3m it 135 steps 276480 | entropy 1.945 value_loss 0.181 kl 0.004 return_std 0.691 | mirror: red win 0.46 kills 0.56/0.58 len 496 | vs past 0.55 | vs bot 0.10 | time env 40% act 34% learn 26%
+  6.8m it 149 steps 305152 | entropy 1.942 value_loss 0.218 kl 0.005 return_std 0.864 | mirror: red win 0.48 kills 0.70/0.73 len 454 | vs past 1.00 | vs bot 0.05 | time env 40% act 35% learn 25%
+  7.3m it 164 steps 335872 | entropy 1.895 value_loss 0.178 kl 0.004 return_std 1.075 | mirror: red win 0.55 kills 0.78/0.77 len 440 | vs past 1.00 | vs bot 0.00 | time env 40% act 35% learn 25%
+  7.8m it 178 steps 364544 | entropy 1.933 value_loss 0.134 kl 0.004 return_std 1.147 | mirror: red win 0.54 kills 0.82/0.80 len 395 | vs past 1.00 | vs bot 0.00 | time env 40% act 36% learn 25%
+  8.4m it 192 steps 393216 | entropy 1.879 value_loss 0.134 kl 0.005 return_std 1.366 | mirror: red win 0.50 kills 0.82/0.83 len 412 | vs past 1.00 | vs bot 0.00 | time env 40% act 36% learn 24%
+  8.9m it 207 steps 423936 | entropy 1.739 value_loss 0.170 kl 0.003 return_std 1.393 | mirror: red win 0.48 kills 0.81/0.82 len 391 | vs past 1.00 | vs bot 0.00 | time env 40% act 36% learn 24%
+  9.4m it 222 steps 454656 | entropy 1.739 value_loss 0.179 kl 0.003 return_std 1.584 | mirror: red win 0.46 kills 0.79/0.82 len 358 | vs past 1.00 | vs bot 0.00 | time env 40% act 36% learn 24%
+  9.9m it 236 steps 483328 | entropy 1.876 value_loss 0.114 kl 0.004 return_std 1.703 | mirror: red win 0.50 kills 0.71/0.71 len 275 | vs past 1.00 | vs bot 0.00 | time env 40% act 36% learn 24%
+ 10.5m it 251 steps 514048 | entropy 1.600 value_loss 0.147 kl 0.004 return_std 1.755 | mirror: red win 0.51 kills 0.66/0.65 len 256 | vs past 1.00 | vs bot 0.00 | time env 40% act 36% learn 24%
+ 11.0m it 265 steps 542720 | entropy 1.787 value_loss 0.088 kl 0.005 return_std 1.818 | mirror: red win 0.48 kills 0.62/0.65 len 169 | vs past 1.00 | vs bot 0.00 | time env 41% act 36% learn 24%
+ 11.5m it 279 steps 571392 | entropy 1.926 value_loss 0.061 kl 0.004 return_std 1.631 | mirror: red win 0.48 kills 0.61/0.66 len 235 | vs past 0.95 | vs bot 0.00 | time env 41% act 36% learn 23%
+ 12.0m it 292 steps 598016 | entropy 1.721 value_loss 0.101 kl 0.004 return_std 1.602 | mirror: red win 0.58 kills 0.58/0.55 len 316 | vs past 0.93 | vs bot 0.00 | time env 41% act 36% learn 24%
+ 12.5m it 306 steps 626688 | entropy 1.556 value_loss 0.168 kl 0.004 return_std 1.609 | mirror: red win 0.56 kills 0.64/0.57 len 260 | vs past 0.98 | vs bot 0.00 | time env 41% act 36% learn 23%
+ 13.0m it 320 steps 655360 | entropy 1.584 value_loss 0.139 kl 0.004 return_std 1.666 | mirror: red win 0.50 kills 0.70/0.70 len 248 | vs past 1.00 | vs bot 0.07 | time env 41% act 36% learn 23%
+ 13.5m it 334 steps 684032 | entropy 1.538 value_loss 0.185 kl 0.003 return_std 1.572 | mirror: red win 0.52 kills 0.71/0.69 len 282 | vs past 0.95 | vs bot 0.32 | time env 41% act 36% learn 23%
+ 14.1m it 349 steps 714752 | entropy 1.455 value_loss 0.179 kl 0.003 return_std 1.638 | mirror: red win 0.45 kills 0.75/0.80 len 245 | vs past 1.00 | vs bot 0.45 | time env 41% act 36% learn 23%
+ 14.6m it 364 steps 745472 | entropy 1.837 value_loss 0.074 kl 0.004 return_std 1.502 | mirror: red win 0.51 kills 0.80/0.81 len 252 | vs past 1.00 | vs bot 0.63 | time env 41% act 36% learn 23%
+ 15.1m it 379 steps 776192 | entropy 1.852 value_loss 0.069 kl 0.004 return_std 1.406 | mirror: red win 0.53 kills 0.79/0.78 len 319 | vs past 1.00 | vs bot 0.68 | time env 41% act 36% learn 23%
+ 15.6m it 393 steps 804864 | entropy 1.794 value_loss 0.098 kl 0.005 return_std 1.253 | mirror: red win 0.51 kills 0.71/0.69 len 404 | vs past 0.83 | vs bot 0.73 | time env 41% act 36% learn 23%
+ 16.1m it 407 steps 833536 | entropy 1.709 value_loss 0.138 kl 0.004 return_std 1.221 | mirror: red win 0.47 kills 0.65/0.64 len 431 | vs past 0.80 | vs bot 0.82 | time env 41% act 36% learn 23%
+ 16.6m it 420 steps 860160 | entropy 1.629 value_loss 0.135 kl 0.004 return_std 1.251 | mirror: red win 0.43 kills 0.62/0.60 len 452 | vs past 0.98 | vs bot 0.88 | time env 41% act 35% learn 23%
+ 17.2m it 434 steps 888832 | entropy 1.587 value_loss 0.132 kl 0.004 return_std 1.253 | mirror: red win 0.45 kills 0.63/0.66 len 413 | vs past 1.00 | vs bot 0.92 | time env 41% act 35% learn 23%
+ 17.7m it 448 steps 917504 | entropy 1.548 value_loss 0.155 kl 0.005 return_std 1.290 | mirror: red win 0.41 kills 0.61/0.73 len 314 | vs past 0.93 | vs bot 0.93 | time env 41% act 35% learn 23%
+ 18.2m it 462 steps 946176 | entropy 1.541 value_loss 0.141 kl 0.004 return_std 1.258 | mirror: red win 0.45 kills 0.62/0.67 len 265 | vs past 0.78 | vs bot 0.88 | time env 41% act 35% learn 23%
+ 18.7m it 476 steps 974848 | entropy 1.696 value_loss 0.074 kl 0.005 return_std 1.192 | mirror: red win 0.47 kills 0.61/0.63 len 304 | vs past 0.78 | vs bot 0.83 | time env 41% act 35% learn 23%
+ 19.2m it 489 steps 1001472 | entropy 1.561 value_loss 0.119 kl 0.005 return_std 1.170 | mirror: red win 0.42 kills 0.55/0.64 len 387 | vs past 0.97 | vs bot 0.83 | time env 41% act 35% learn 24%
+ 19.8m it 503 steps 1030144 | entropy 1.581 value_loss 0.097 kl 0.004 return_std 1.186 | mirror: red win 0.47 kills 0.58/0.60 len 361 | vs past 1.00 | vs bot 0.87 | time env 41% act 35% learn 24%
+ 20.3m it 517 steps 1058816 | entropy 1.466 value_loss 0.164 kl 0.004 return_std 1.232 | mirror: red win 0.46 kills 0.64/0.65 len 337 | vs past 1.00 | vs bot 0.87 | time env 41% act 35% learn 24%
+ 20.8m it 531 steps 1087488 | entropy 1.587 value_loss 0.152 kl 0.003 return_std 1.237 | mirror: red win 0.37 kills 0.64/0.71 len 353 | vs past 0.95 | vs bot 0.88 | time env 41% act 35% learn 24%
+ 21.3m it 545 steps 1116160 | entropy 1.858 value_loss 0.041 kl 0.004 return_std 1.169 | mirror: red win 0.37 kills 0.63/0.70 len 402 | vs past 0.43 | vs bot 0.85 | time env 41% act 35% learn 24%
+ 21.9m it 557 steps 1140736 | entropy 1.938 value_loss 0.062 kl 0.004 return_std 1.061 | mirror: red win 0.43 kills 0.53/0.55 len 430 | vs past 0.32 | vs bot 0.87 | time env 41% act 35% learn 24%
+ 22.4m it 570 steps 1167360 | entropy 1.624 value_loss 0.141 kl 0.003 return_std 1.068 | mirror: red win 0.49 kills 0.45/0.41 len 452 | vs past 0.37 | vs bot 0.83 | time env 41% act 35% learn 24%
+ 22.9m it 583 steps 1193984 | entropy 1.718 value_loss 0.079 kl 0.004 return_std 1.141 | mirror: red win 0.48 kills 0.45/0.43 len 447 | vs past 0.58 | vs bot 0.80 | time env 41% act 35% learn 24%
+ 23.4m it 595 steps 1218560 | entropy 1.821 value_loss 0.048 kl 0.004 return_std 1.166 | mirror: red win 0.48 kills 0.41/0.40 len 450 | vs past 0.93 | vs bot 0.82 | time env 41% act 35% learn 24%
+ 23.9m it 608 steps 1245184 | entropy 1.521 value_loss 0.111 kl 0.003 return_std 1.164 | mirror: red win 0.50 kills 0.42/0.36 len 418 | vs past 0.30 | vs bot 0.77 | time env 41% act 35% learn 24%
+ 24.4m it 621 steps 1271808 | entropy 1.403 value_loss 0.137 kl 0.003 return_std 1.314 | mirror: red win 0.52 kills 0.54/0.52 len 236 | vs past 0.02 | vs bot 0.63 | time env 41% act 35% learn 24%
+ 24.9m it 635 steps 1300480 | entropy 1.196 value_loss 0.152 kl 0.003 return_std 1.498 | mirror: red win 0.53 kills 0.62/0.57 len 183 | vs past 0.02 | vs bot 0.60 | time env 42% act 35% learn 24%
+ 25.5m it 649 steps 1329152 | entropy 1.172 value_loss 0.143 kl 0.002 return_std 1.620 | mirror: red win 0.48 kills 0.59/0.62 len 162 | vs past 0.15 | vs bot 0.53 | time env 42% act 35% learn 24%
+ 26.0m it 663 steps 1357824 | entropy 1.028 value_loss 0.147 kl 0.002 return_std 1.741 | mirror: red win 0.50 kills 0.60/0.60 len 154 | vs past 0.20 | vs bot 0.55 | time env 42% act 35% learn 24%
+ 26.5m it 677 steps 1386496 | entropy 1.056 value_loss 0.120 kl 0.003 return_std 1.826 | mirror: red win 0.50 kills 0.61/0.60 len 144 | vs past 0.10 | vs bot 0.58 | time env 42% act 35% learn 24%
+ 27.0m it 692 steps 1417216 | entropy 1.053 value_loss 0.107 kl 0.003 return_std 1.924 | mirror: red win 0.59 kills 0.69/0.53 len 146 | vs past 0.10 | vs bot 0.50 | time env 42% act 35% learn 24%
+ 27.5m it 707 steps 1447936 | entropy 1.119 value_loss 0.113 kl 0.002 return_std 2.009 | mirror: red win 0.45 kills 0.57/0.63 len 153 | vs past 0.08 | vs bot 0.53 | time env 42% act 35% learn 24%
+ 28.0m it 722 steps 1478656 | entropy 1.175 value_loss 0.093 kl 0.002 return_std 2.006 | mirror: red win 0.50 kills 0.62/0.60 len 159 | vs past 0.18 | vs bot 0.52 | time env 42% act 35% learn 24%
+ 28.6m it 737 steps 1509376 | entropy 1.192 value_loss 0.116 kl 0.002 return_std 1.979 | mirror: red win 0.54 kills 0.66/0.56 len 182 | vs past 0.40 | vs bot 0.47 | time env 42% act 35% learn 24%
+ 29.1m it 752 steps 1540096 | entropy 1.304 value_loss 0.092 kl 0.002 return_std 1.938 | mirror: red win 0.48 kills 0.61/0.63 len 207 | vs past 0.60 | vs bot 0.58 | time env 42% act 35% learn 23%
+ 29.6m it 767 steps 1570816 | entropy 1.210 value_loss 0.102 kl 0.001 return_std 1.884 | mirror: red win 0.43 kills 0.60/0.65 len 214 | vs past 0.73 | vs bot 0.67 | time env 42% act 35% learn 23%
+ 30.1m it 782 steps 1601536 | entropy 1.455 value_loss 0.088 kl 0.002 return_std 1.769 | mirror: red win 0.39 kills 0.60/0.71 len 233 | vs past 0.83 | vs bot 0.75 | time env 42% act 35% learn 23%
+ 30.6m it 797 steps 1632256 | entropy 1.291 value_loss 0.100 kl 0.003 return_std 1.654 | mirror: red win 0.43 kills 0.67/0.70 len 292 | vs past 0.95 | vs bot 0.82 | time env 42% act 35% learn 23%
+ 31.1m it 813 steps 1665024 | entropy 1.377 value_loss 0.106 kl 0.002 return_std 1.624 | mirror: red win 0.49 kills 0.67/0.69 len 295 | vs past 0.90 | vs bot 0.87 | time env 42% act 35% learn 23%
+ 31.6m it 829 steps 1697792 | entropy 1.453 value_loss 0.102 kl 0.002 return_std 1.533 | mirror: red win 0.45 kills 0.66/0.72 len 318 | vs past 0.87 | vs bot 0.90 | time env 42% act 35% learn 23%
+ 32.1m it 844 steps 1728512 | entropy 1.438 value_loss 0.096 kl 0.002 return_std 1.450 | mirror: red win 0.42 kills 0.70/0.76 len 350 | vs past 0.93 | vs bot 0.92 | time env 42% act 35% learn 23%
+ 32.7m it 860 steps 1761280 | entropy 1.262 value_loss 0.185 kl 0.001 return_std 1.403 | mirror: red win 0.50 kills 0.75/0.73 len 373 | vs past 0.97 | vs bot 0.98 | time env 42% act 35% learn 23%
+ 33.2m it 876 steps 1794048 | entropy 1.184 value_loss 0.170 kl 0.002 return_std 1.393 | mirror: red win 0.56 kills 0.76/0.72 len 393 | vs past 1.00 | vs bot 1.00 | time env 42% act 35% learn 23%
+ 33.7m it 891 steps 1824768 | entropy 1.436 value_loss 0.125 kl 0.001 return_std 1.400 | mirror: red win 0.46 kills 0.73/0.76 len 371 | vs past 0.95 | vs bot 1.00 | time env 42% act 35% learn 23%
+ 34.2m it 907 steps 1857536 | entropy 1.474 value_loss 0.190 kl 0.002 return_std 1.395 | mirror: red win 0.44 kills 0.73/0.76 len 344 | vs past 0.92 | vs bot 0.98 | time env 42% act 35% learn 23%
+ 34.7m it 922 steps 1888256 | entropy 1.228 value_loss 0.166 kl 0.001 return_std 1.418 | mirror: red win 0.47 kills 0.74/0.75 len 367 | vs past 1.00 | vs bot 1.00 | time env 42% act 35% learn 23%
+ 35.0m it 929 steps 1902592 | entropy 1.108 value_loss 0.168 kl 0.002 return_std 1.402 | mirror: red win 0.51 kills 0.75/0.73 len 353 | vs past 1.00 | vs bot 1.00 | time env 42% act 35% learn 23%
+saved hard.pt {'bot_fraction': 0.2, 'end_bonus': 2, 'red_fraction': 0.9, 'reward_args': {'step_reward': 0, 'dead_penalty': -2.5, 'attack_penalty': -0.02}}
+3 candidates x 11 opponents, 50 matches each, hard, candidate plays red
+  /hard                        vs rush                         win 100.0% draw   0.0% kill  99.5% death  72.0% S 0.928  [10s]
+  /hard                        vs hold3                        win 100.0% draw   0.0% kill 100.0% death  53.4% S 0.947  [23s]
+  /hard                        vs retreat                      win 100.0% draw   0.0% kill  97.7% death  53.3% S 0.944  [60s]
+  /hard                        vs focus                        win 100.0% draw   0.0% kill 100.0% death  67.7% S 0.932  [66s]
+  /hard                        vs phalanx                      win 100.0% draw   0.0% kill 100.0% death  64.5% S 0.936  [73s]
+  /hard                        vs kite                         win 100.0% draw   0.0% kill 100.0% death  62.3% S 0.938  [81s]
+  /hard                        vs ambush                       win 100.0% draw   0.0% kill  85.6% death  46.8% S 0.939  [122s]
+  /hard                        vs flank                        win  96.0% draw   2.0% kill  95.7% death  80.0% S 0.892  [178s]
+  /hard                        vs base                         win 100.0% draw   0.0% kill 100.0% death  13.4% S 0.987  [194s]
+  /hard                        vs /hard_avg                    win  58.0% draw   0.0% kill  81.7% death  67.9% S 0.578  [224s]
+  /hard                        vs mappo_chinh_thuc/hard        win   0.0% draw   0.0% kill  47.8% death  77.8% S 0.070  [279s]
+  /hard_avg                    vs rush                         win 100.0% draw   0.0% kill  99.6% death  74.5% S 0.925  [287s]
+  /hard_avg                    vs hold3                        win 100.0% draw   0.0% kill 100.0% death  55.9% S 0.944  [299s]
+  /hard_avg                    vs retreat                      win 100.0% draw   0.0% kill  97.1% death  53.5% S 0.944  [337s]
+  /hard_avg                    vs focus                        win 100.0% draw   0.0% kill  99.6% death  71.6% S 0.928  [349s]
+  /hard_avg                    vs phalanx                      win 100.0% draw   0.0% kill 100.0% death  66.8% S 0.933  [356s]
+  /hard_avg                    vs kite                         win 100.0% draw   0.0% kill  99.9% death  64.2% S 0.936  [366s]
+  /hard_avg                    vs ambush                       win 100.0% draw   0.0% kill  77.3% death  41.4% S 0.936  [419s]
+  /hard_avg                    vs flank                        win  98.0% draw   0.0% kill  96.4% death  82.0% S 0.898  [468s]
+  /hard_avg                    vs base                         win 100.0% draw   0.0% kill 100.0% death  16.2% S 0.984  [483s]
+  /hard_avg                    vs /hard                        win  36.0% draw   0.0% kill  68.7% death  85.0% S 0.372  [516s]
+  /hard_avg                    vs mappo_chinh_thuc/hard        win   0.0% draw   0.0% kill  49.6% death  80.0% S 0.070  [570s]
+  mappo_chinh_thuc/hard        vs rush                         win  98.0% draw   0.0% kill  95.0% death  83.9% S 0.895  [612s]
+  mappo_chinh_thuc/hard        vs hold3                        win 100.0% draw   0.0% kill  90.7% death  69.5% S 0.921  [660s]
+  mappo_chinh_thuc/hard        vs retreat                      win 100.0% draw   0.0% kill  92.6% death  77.9% S 0.915  [707s]
+  mappo_chinh_thuc/hard        vs focus                        win 100.0% draw   0.0% kill  95.1% death  81.5% S 0.914  [756s]
+  mappo_chinh_thuc/hard        vs phalanx                      win  98.0% draw   0.0% kill  97.4% death  81.3% S 0.900  [797s]
+  mappo_chinh_thuc/hard        vs kite                         win  98.0% draw   0.0% kill  94.8% death  82.7% S 0.896  [849s]
+  mappo_chinh_thuc/hard        vs ambush                       win 100.0% draw   0.0% kill  93.6% death  64.0% S 0.930  [910s]
+  mappo_chinh_thuc/hard        vs flank                        win 100.0% draw   0.0% kill  96.2% death  79.3% S 0.917  [970s]
+  mappo_chinh_thuc/hard        vs base                         win 100.0% draw   0.0% kill  98.4% death  24.5% S 0.974  [999s]
+  mappo_chinh_thuc/hard        vs /hard                        win 100.0% draw   0.0% kill  77.6% death  45.8% S 0.932  [1054s]
+  mappo_chinh_thuc/hard        vs /hard_avg                    win 100.0% draw   0.0% kill  82.6% death  49.1% S 0.934  [1107s]
+
+Ranking (mean S over all opponents; min S = hardest opponent)
+candidate                     mean S  heur S   min S  hardest
+mappo_chinh_thuc/hard          0.921   0.911   0.895  rush
+/hard                          0.826   0.927   0.070  mappo_chinh_thuc/hard
+/hard_avg                      0.806   0.926   0.070  mappo_chinh_thuc/hard
+saved giai_dau.json (1107 s)
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 127620 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 781776 bytes to __results__.html

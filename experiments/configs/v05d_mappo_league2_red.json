@@ -1,0 +1,25 @@
+{
+  "id": "v05d_mappo_league2_red",
+  "algo": "mappo",
+  "parent": "v05c_mappo_league2",
+  "summary": "Như v05c + cầm đỏ 80%",
+  "changes": [
+    "red_fraction=0.8"
+  ],
+  "commands": [
+    "python -m bzrl.methods.mappo hard 35 hard.pt 1 'init=\"models/v04b_mappo_league/hard.pt\"' 'league=[\"models/v00a_mappo_hard35_old/hard.pt\", \"models/v00b_mappo_chain_run1/hard.pt\", \"models/v00c_mappo_chain_run2/hard.pt\", \"models/v00d_vdn_hard35_old/hard.pt\", \"models/v00e_vdn_tau003_avg/hard.pt\", \"models/v01_mappo/hard.pt\", \"models/v02_vdn/hard.pt\", \"<v04a hard.pt>\", \"<v04b hard.pt>\"]' league_prob=0.6 league_pfsp=true past_fraction=0.4 bot_fraction=0.1 end_bonus=1 red_fraction=0.8 'reward_args={\"step_reward\":0,\"dead_penalty\":-1.5,\"attack_penalty\":-0.02}'"
+  ],
+  "train_minutes_total": 125.3,
+  "within_60min": false,
+  "kaggle_slug": "bz-step9-league2-d",
+  "weights": null,
+  "results_dir": "experiments/results/v05d_mappo_league2_red",
+  "status": "rejected",
+  "verdict": "Thua v05c (c thắng 67.5%, d thắng 27.5%); gần như thua sạch v00a. Cầm đỏ nhiều hơn không có lợi.",
+  "headline": {
+    "heur_S": 0.927,
+    "base_S": 0.926,
+    "h2h_vs_v01": 0.74,
+    "candidate": "/hard_avg"
+  }
+}

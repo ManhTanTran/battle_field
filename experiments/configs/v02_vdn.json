@@ -1,0 +1,24 @@
+{
+  "id": "v02_vdn",
+  "algo": "vdn",
+  "parent": null,
+  "summary": "VDN soft-Q τ0.03 + Munchausen + V tập trung, liên tục Easy 20 → Hard 30 phút",
+  "changes": [],
+  "commands": [
+    "python -m bzrl.methods.vdn easy,hard 20,30 vdn_easy.pt,vdn_hard.pt 1 temperature=0.03"
+  ],
+  "train_minutes_total": 50.2,
+  "within_60min": true,
+  "kaggle_slug": "bz-step5-vdn",
+  "weights": "models/v02_vdn/hard.pt",
+  "results_dir": "experiments/results/v02_vdn",
+  "status": "adopted",
+  "verdict": "Bản nộp Subtask A (value-based). Điểm yếu: flank (thắng 64%).",
+  "headline": {
+    "heur_S": 0.83,
+    "base_S": 0.957,
+    "base_win": 1.0,
+    "base_death": 39.8,
+    "note": "base = đánh giá chính thức H→H; heur = 50 trận/heuristic"
+  }
+}

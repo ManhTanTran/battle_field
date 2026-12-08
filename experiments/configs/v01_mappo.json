@@ -1,0 +1,26 @@
+{
+  "id": "v01_mappo",
+  "algo": "mappo",
+  "parent": null,
+  "summary": "MAPPO self-play (75% tự đấu, 25% bản cũ), train riêng Hard 35 + Easy 20 phút từ đầu",
+  "changes": [],
+  "commands": [
+    "python -m bzrl.methods.mappo hard 35 mappo_hard.pt 1",
+    "python -m bzrl.methods.mappo easy 20 mappo_easy.pt 1"
+  ],
+  "train_minutes_total": 55.3,
+  "within_60min": true,
+  "kaggle_slug": "bz-step5-mappo",
+  "weights": "models/v01_mappo/hard.pt",
+  "results_dir": "experiments/results/v01_mappo",
+  "status": "adopted",
+  "verdict": "Bản nộp Subtask A (policy-based) và policy đề cử Subtask B.",
+  "headline": {
+    "heur_S": 0.912,
+    "base_S": 0.974,
+    "base_win": 1.0,
+    "base_death": 25.6,
+    "h2h_vs_v01": null,
+    "note": "base = đánh giá chính thức H→H 50 trận; heur = 50 trận/heuristic (bz-step6-giai-dau)"
+  }
+}

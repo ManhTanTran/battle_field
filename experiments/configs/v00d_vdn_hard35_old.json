@@ -1,0 +1,16 @@
+{
+  "id": "v00d_vdn_hard35_old",
+  "algo": "vdn",
+  "parent": null,
+  "summary": "VDN Hard 35 phút từ đầu, cấu hình cũ (nhánh VDN, giai_doan_4/hard_35p)",
+  "changes": [],
+  "commands": [],
+  "train_minutes_total": null,
+  "within_60min": null,
+  "kaggle_slug": null,
+  "weights": "models/v00d_vdn_hard35_old/hard.pt",
+  "results_dir": null,
+  "status": "pool",
+  "verdict": "Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league.",
+  "headline": {}
+}

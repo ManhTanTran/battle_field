@@ -1,0 +1,27 @@
+{
+  "id": "v03a_mappo_bots",
+  "algo": "mappo",
+  "parent": "v01_mappo",
+  "summary": "MAPPO Hard 35 từ đầu + 20% trận gặp bot heuristic + end_bonus 2 + dead_penalty -2.5",
+  "changes": [
+    "bot_fraction=0.2",
+    "end_bonus=2",
+    "dead_penalty=-2.5"
+  ],
+  "commands": [
+    "python -m bzrl.methods.mappo hard 35 hard.pt 1 bot_fraction=0.2 end_bonus=2 'reward_args={\"step_reward\":0,\"dead_penalty\":-2.5,\"attack_penalty\":-0.02}'"
+  ],
+  "train_minutes_total": 35,
+  "within_60min": true,
+  "kaggle_slug": "bz-step7-mappo-a2",
+  "weights": null,
+  "results_dir": "experiments/results/v03a_mappo_bots",
+  "status": "rejected",
+  "verdict": "Yếu khi cầm đỏ (chỉ cầm đỏ ~1/3 số trận); thua v01 100%.",
+  "headline": {
+    "heur_S": 0.685,
+    "base_S": 0.95,
+    "h2h_vs_v01": 0.0,
+    "candidate": "/hard_avg"
+  }
+}

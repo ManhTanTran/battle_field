@@ -1,0 +1,208 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+python 3.13.16 | CPU: 4
+Writing src/bots.py
+Writing src/fast_env.py
+Writing src/heuristics.py
+Writing src/mappo.py
+Writing src/measure.py
+Writing src/official_eval.py
+Writing src/par_env.py
+Writing src/select_ckpt.py
+Writing src/selfplay.py
+Writing src/subtask_a.py
+Writing src/subtask_b.py
+Writing src/tournament.py
+Writing src/vdn.py
+Writing tests/bots_vs_base.py
+Writing tests/policy_vs_base.py
+Writing tests/temperature.py
+Writing tests/test_measure.py
+Writing tests/test_parity.py
+e9190574c8f0b7f8530d6ba3d04243e9  lb.pt
+39a34d4042ace476b745726f288d6bbb  la.pt
+bdb12076247a7717cb9a0a2031717f75  bf/trong_so/mappo_chinh_thuc/hard.pt
+436a6ca092074224b56b8a5b413035b4  bf/trong_so/mappo_lien_tuc_1/hard.pt
+fcee663de09765f14e3f626ccf233d43  bf/trong_so/mappo_lien_tuc_2/hard.pt
+98c3a922e6bcf398f5361116bdda750f  bf/trong_so/mappo_rieng_cu/hard.pt
+304ddbf4dd9499d506c1a84c242d9903  bf/trong_so/vdn_chinh_thuc/hard.pt
+639f9d633d73cb051139e638d8c24f62  bf/trong_so/vdn_cu35/hard.pt
+d3372306143447e7e66ad7b91fbb8c8c  bf/trong_so/vdn_tau003_tb/hard.pt
+  0.5m it 1 steps 2048 | entropy 0.629 value_loss 0.336 kl 0.000 return_std 1.078 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot nan | league  | time env 17% act 63% learn 20%
+  1.0m it 18 steps 36864 | entropy 0.925 value_loss 0.248 kl 0.000 return_std 1.525 | mirror: red win 0.41 kills 0.77/0.85 len 174 | vs past nan | vs bot 0.95 | league mappo_rieng_cu 0.36 vdn_chinh_thuc 0.80 | time env 39% act 43% learn 18%
+  1.5m it 35 steps 71680 | entropy 1.034 value_loss 0.276 kl 0.003 return_std 1.550 | mirror: red win 0.42 kills 0.78/0.86 len 187 | vs past nan | vs bot 0.95 | league mappo_rieng_cu 0.36 vdn_chinh_thuc 0.93 la.pt 0.77 vdn_tau003_tb 0.73 | time env 41% act 41% learn 18%
+  2.1m it 53 steps 108544 | entropy 0.810 value_loss 0.246 kl 0.003 return_std 1.596 | mirror: red win 0.48 kills 0.83/0.86 len 209 | vs past 1.00 | vs bot 0.96 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.93 la.pt 0.77 vdn_tau003_tb 0.73 | time env 42% act 40% learn 18%
+  2.6m it 71 steps 145408 | entropy 1.349 value_loss 0.127 kl 0.003 return_std 1.603 | mirror: red win 0.49 kills 0.80/0.83 len 178 | vs past 0.86 | vs bot 0.97 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.93 la.pt 0.77 vdn_tau003_tb 0.90 mappo_lien_tuc_2 0.80 | time env 42% act 40% learn 18%
+  3.1m it 89 steps 182272 | entropy 1.018 value_loss 0.207 kl 0.003 return_std 1.607 | mirror: red win 0.52 kills 0.80/0.80 len 236 | vs past 0.86 | vs bot 0.97 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.83 la.pt 0.77 vdn_tau003_tb 0.90 mappo_lien_tuc_2 0.73 | time env 43% act 39% learn 18%
+  3.6m it 106 steps 217088 | entropy 1.000 value_loss 0.215 kl 0.002 return_std 1.633 | mirror: red win 0.49 kills 0.82/0.82 len 168 | vs past 0.86 | vs bot 0.98 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.90 la.pt 0.80 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 | time env 44% act 38% learn 18%
+  4.1m it 124 steps 253952 | entropy 0.877 value_loss 0.207 kl 0.002 return_std 1.653 | mirror: red win 0.46 kills 0.81/0.84 len 202 | vs past 0.60 | vs bot 0.98 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.43 | time env 44% act 38% learn 18%
+  4.6m it 142 steps 290816 | entropy 0.907 value_loss 0.246 kl 0.002 return_std 1.690 | mirror: red win 0.40 kills 0.80/0.88 len 172 | vs past 0.35 | vs bot 0.97 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.50 vdn_cu35 0.00 | time env 44% act 38% learn 18%
+  5.1m it 160 steps 327680 | entropy 0.737 value_loss 0.264 kl 0.003 return_std 1.708 | mirror: red win 0.58 kills 0.88/0.85 len 184 | vs past 0.62 | vs bot 0.95 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.50 vdn_cu35 0.38 | time env 44% act 38% learn 18%
+  5.6m it 179 steps 366592 | entropy 0.768 value_loss 0.252 kl 0.003 return_std 1.725 | mirror: red win 0.43 kills 0.82/0.88 len 174 | vs past 0.52 | vs bot 0.95 | league mappo_rieng_cu 0.53 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.50 vdn_cu35 0.38 | time env 45% act 37% learn 18%
+  6.1m it 199 steps 407552 | entropy 0.914 value_loss 0.211 kl 0.002 return_std 1.746 | mirror: red win 0.40 kills 0.85/0.89 len 175 | vs past 0.58 | vs bot 0.95 | league mappo_rieng_cu 0.53 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.57 vdn_cu35 0.38 | time env 45% act 37% learn 18%
+  6.7m it 220 steps 450560 | entropy 1.146 value_loss 0.174 kl 0.003 return_std 1.718 | mirror: red win 0.41 kills 0.83/0.88 len 224 | vs past 0.47 | vs bot 0.98 | league mappo_rieng_cu 0.53 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.60 vdn_cu35 0.50 | time env 45% act 37% learn 18%
+  7.2m it 240 steps 491520 | entropy 0.842 value_loss 0.262 kl 0.002 return_std 1.692 | mirror: red win 0.48 kills 0.83/0.86 len 234 | vs past 0.57 | vs bot 0.97 | league mappo_rieng_cu 0.53 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.60 vdn_cu35 0.50 | time env 45% act 37% learn 18%
+  7.7m it 260 steps 532480 | entropy 0.824 value_loss 0.230 kl 0.002 return_std 1.720 | mirror: red win 0.47 kills 0.86/0.89 len 249 | vs past 0.55 | vs bot 0.98 | league mappo_rieng_cu 0.53 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.60 vdn_cu35 0.50 lb.pt 0.73 | time env 45% act 37% learn 18%
+  8.2m it 281 steps 575488 | entropy 1.034 value_loss 0.201 kl 0.003 return_std 1.674 | mirror: red win 0.42 kills 0.88/0.88 len 291 | vs past 0.55 | vs bot 0.97 | league mappo_rieng_cu 0.53 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.57 vdn_cu35 0.50 lb.pt 0.73 | time env 46% act 37% learn 18%
+  8.7m it 301 steps 616448 | entropy 0.925 value_loss 0.238 kl 0.002 return_std 1.689 | mirror: red win 0.52 kills 0.88/0.85 len 280 | vs past 0.55 | vs bot 0.98 | league mappo_rieng_cu 0.50 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.57 vdn_cu35 0.50 lb.pt 0.73 | time env 46% act 37% learn 18%
+  9.2m it 322 steps 659456 | entropy 1.235 value_loss 0.177 kl 0.003 return_std 1.650 | mirror: red win 0.46 kills 0.84/0.86 len 334 | vs past 0.48 | vs bot 0.98 | league mappo_rieng_cu 0.30 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.57 vdn_cu35 0.50 lb.pt 0.73 | time env 46% act 37% learn 18%
+  9.7m it 342 steps 700416 | entropy 1.183 value_loss 0.198 kl 0.002 return_std 1.606 | mirror: red win 0.48 kills 0.79/0.80 len 347 | vs past 0.48 | vs bot 1.00 | league mappo_rieng_cu 0.00 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.57 vdn_cu35 0.50 lb.pt 0.73 | time env 46% act 36% learn 18%
+ 10.2m it 363 steps 743424 | entropy 1.256 value_loss 0.164 kl 0.003 return_std 1.506 | mirror: red win 0.52 kills 0.78/0.78 len 341 | vs past 0.53 | vs bot 0.98 | league mappo_rieng_cu 0.03 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.57 vdn_cu35 0.50 lb.pt 0.73 | time env 46% act 36% learn 18%
+ 10.7m it 384 steps 786432 | entropy 1.204 value_loss 0.211 kl 0.002 return_std 1.430 | mirror: red win 0.52 kills 0.78/0.75 len 399 | vs past 0.77 | vs bot 0.93 | league mappo_rieng_cu 0.03 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.57 vdn_cu35 0.50 lb.pt 0.73 | time env 46% act 36% learn 18%
+ 11.3m it 406 steps 831488 | entropy 1.455 value_loss 0.145 kl 0.003 return_std 1.395 | mirror: red win 0.53 kills 0.79/0.75 len 420 | vs past 0.82 | vs bot 0.93 | league mappo_rieng_cu 0.03 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.67 mappo_lien_tuc_1 0.57 vdn_cu35 0.50 lb.pt 0.73 | time env 46% act 36% learn 18%
+ 11.8m it 427 steps 874496 | entropy 1.317 value_loss 0.189 kl 0.002 return_std 1.374 | mirror: red win 0.48 kills 0.78/0.78 len 400 | vs past 0.87 | vs bot 0.93 | league mappo_rieng_cu 0.03 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.63 mappo_lien_tuc_1 0.57 vdn_cu35 0.50 lb.pt 0.73 mappo_chinh_thuc 0.67 | time env 46% act 36% learn 18%
+ 12.3m it 448 steps 917504 | entropy 1.397 value_loss 0.140 kl 0.002 return_std 1.402 | mirror: red win 0.48 kills 0.80/0.80 len 325 | vs past 0.82 | vs bot 0.90 | league mappo_rieng_cu 0.03 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.63 mappo_lien_tuc_1 0.50 vdn_cu35 0.50 lb.pt 0.73 mappo_chinh_thuc 0.67 | time env 46% act 36% learn 18%
+ 12.8m it 470 steps 962560 | entropy 1.321 value_loss 0.146 kl 0.002 return_std 1.382 | mirror: red win 0.48 kills 0.79/0.82 len 319 | vs past 0.72 | vs bot 0.88 | league mappo_rieng_cu 0.03 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.63 mappo_lien_tuc_1 0.50 vdn_cu35 0.53 lb.pt 0.73 mappo_chinh_thuc 0.67 | time env 46% act 36% learn 18%
+ 13.3m it 491 steps 1005568 | entropy 1.369 value_loss 0.232 kl 0.002 return_std 1.377 | mirror: red win 0.50 kills 0.79/0.80 len 342 | vs past 0.62 | vs bot 0.88 | league mappo_rieng_cu 0.03 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.63 mappo_lien_tuc_1 0.60 vdn_cu35 0.53 lb.pt 0.73 mappo_chinh_thuc 0.67 | time env 46% act 36% learn 18%
+ 13.8m it 513 steps 1050624 | entropy 1.154 value_loss 0.230 kl 0.002 return_std 1.425 | mirror: red win 0.50 kills 0.81/0.81 len 386 | vs past 0.63 | vs bot 0.95 | league mappo_rieng_cu 0.03 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.63 mappo_lien_tuc_1 0.60 vdn_cu35 0.53 lb.pt 0.73 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 18%
+ 14.3m it 535 steps 1095680 | entropy 0.810 value_loss 0.322 kl 0.001 return_std 1.569 | mirror: red win 0.54 kills 0.89/0.87 len 316 | vs past 0.65 | vs bot 1.00 | league mappo_rieng_cu 0.07 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.63 mappo_lien_tuc_1 0.60 vdn_cu35 0.53 lb.pt 0.73 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 17%
+ 14.8m it 556 steps 1138688 | entropy 1.031 value_loss 0.200 kl 0.002 return_std 1.591 | mirror: red win 0.55 kills 0.89/0.85 len 282 | vs past 0.55 | vs bot 1.00 | league mappo_rieng_cu 0.20 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.63 mappo_lien_tuc_1 0.60 vdn_cu35 0.50 lb.pt 0.73 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 17%
+ 15.4m it 577 steps 1181696 | entropy 1.450 value_loss 0.113 kl 0.001 return_std 1.573 | mirror: red win 0.51 kills 0.86/0.85 len 297 | vs past 0.63 | vs bot 1.00 | league mappo_rieng_cu 0.50 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.57 mappo_lien_tuc_1 0.60 vdn_cu35 0.50 lb.pt 0.73 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 17%
+ 15.9m it 599 steps 1226752 | entropy 1.046 value_loss 0.215 kl 0.002 return_std 1.527 | mirror: red win 0.52 kills 0.84/0.83 len 322 | vs past 0.68 | vs bot 1.00 | league mappo_rieng_cu 0.50 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.47 mappo_lien_tuc_1 0.60 vdn_cu35 0.50 lb.pt 0.73 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 17%
+ 16.4m it 620 steps 1269760 | entropy 1.062 value_loss 0.199 kl 0.002 return_std 1.492 | mirror: red win 0.57 kills 0.83/0.79 len 340 | vs past 0.88 | vs bot 1.00 | league mappo_rieng_cu 0.50 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.47 mappo_lien_tuc_1 0.60 vdn_cu35 0.50 lb.pt 0.80 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 17%
+ 16.9m it 641 steps 1312768 | entropy 0.941 value_loss 0.263 kl 0.002 return_std 1.531 | mirror: red win 0.56 kills 0.87/0.82 len 314 | vs past 0.93 | vs bot 1.00 | league mappo_rieng_cu 0.50 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.47 mappo_lien_tuc_1 0.70 vdn_cu35 0.50 lb.pt 0.80 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 17%
+ 17.4m it 662 steps 1355776 | entropy 0.709 value_loss 0.233 kl 0.002 return_std 1.573 | mirror: red win 0.48 kills 0.88/0.87 len 219 | vs past 0.93 | vs bot 1.00 | league mappo_rieng_cu 0.23 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.47 mappo_lien_tuc_1 0.70 vdn_cu35 0.60 lb.pt 0.83 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 17%
+ 17.9m it 681 steps 1394688 | entropy 0.696 value_loss 0.222 kl 0.002 return_std 1.611 | mirror: red win 0.51 kills 0.85/0.85 len 196 | vs past 0.93 | vs bot 0.97 | league mappo_rieng_cu 0.23 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.93 mappo_lien_tuc_1 0.70 vdn_cu35 0.57 lb.pt 0.90 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 18%
+ 18.4m it 700 steps 1433600 | entropy 0.713 value_loss 0.255 kl 0.002 return_std 1.654 | mirror: red win 0.51 kills 0.87/0.86 len 189 | vs past 0.93 | vs bot 0.90 | league mappo_rieng_cu 0.23 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.70 vdn_cu35 0.70 lb.pt 0.90 mappo_chinh_thuc 0.77 | time env 46% act 36% learn 18%
+ 18.9m it 719 steps 1472512 | entropy 0.666 value_loss 0.266 kl 0.002 return_std 1.658 | mirror: red win 0.48 kills 0.88/0.90 len 200 | vs past 0.82 | vs bot 0.87 | league mappo_rieng_cu 0.23 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.70 vdn_cu35 0.70 lb.pt 0.90 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 19.4m it 740 steps 1515520 | entropy 0.645 value_loss 0.261 kl 0.002 return_std 1.683 | mirror: red win 0.51 kills 0.88/0.87 len 221 | vs past 0.52 | vs bot 0.87 | league mappo_rieng_cu 0.17 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.70 vdn_cu35 0.70 lb.pt 0.90 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 19.9m it 759 steps 1554432 | entropy 0.701 value_loss 0.215 kl 0.002 return_std 1.683 | mirror: red win 0.52 kills 0.87/0.86 len 195 | vs past 0.92 | vs bot 0.88 | league mappo_rieng_cu 0.17 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.70 vdn_cu35 0.70 lb.pt 0.90 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 20.5m it 780 steps 1597440 | entropy 0.919 value_loss 0.162 kl 0.002 return_std 1.659 | mirror: red win 0.48 kills 0.83/0.86 len 230 | vs past 0.92 | vs bot 0.92 | league mappo_rieng_cu 0.50 vdn_chinh_thuc 0.90 la.pt 0.97 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.70 vdn_cu35 0.70 lb.pt 0.90 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 21.0m it 801 steps 1640448 | entropy 0.685 value_loss 0.223 kl 0.001 return_std 1.636 | mirror: red win 0.50 kills 0.84/0.86 len 278 | vs past 0.92 | vs bot 0.95 | league mappo_rieng_cu 0.50 vdn_chinh_thuc 0.90 la.pt 0.90 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.70 vdn_cu35 0.90 lb.pt 0.83 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 21.5m it 820 steps 1679360 | entropy 0.695 value_loss 0.259 kl 0.001 return_std 1.646 | mirror: red win 0.40 kills 0.83/0.90 len 223 | vs past 0.92 | vs bot 0.93 | league mappo_rieng_cu 0.50 vdn_chinh_thuc 0.90 la.pt 0.83 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.70 vdn_cu35 0.90 lb.pt 0.53 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 22.0m it 840 steps 1720320 | entropy 0.788 value_loss 0.241 kl 0.002 return_std 1.649 | mirror: red win 0.46 kills 0.85/0.86 len 207 | vs past 0.70 | vs bot 0.97 | league mappo_rieng_cu 0.50 vdn_chinh_thuc 0.90 la.pt 0.83 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.70 vdn_cu35 0.90 lb.pt 0.53 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 22.5m it 861 steps 1763328 | entropy 0.778 value_loss 0.200 kl 0.002 return_std 1.640 | mirror: red win 0.41 kills 0.85/0.90 len 234 | vs past 0.70 | vs bot 0.97 | league mappo_rieng_cu 0.57 vdn_chinh_thuc 0.90 la.pt 0.83 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.57 vdn_cu35 0.90 lb.pt 0.53 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 23.0m it 881 steps 1804288 | entropy 0.766 value_loss 0.214 kl 0.001 return_std 1.644 | mirror: red win 0.59 kills 0.90/0.84 len 224 | vs past 0.42 | vs bot 0.93 | league mappo_rieng_cu 0.57 vdn_chinh_thuc 0.90 la.pt 0.83 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.57 vdn_cu35 0.90 lb.pt 0.53 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 23.5m it 901 steps 1845248 | entropy 0.598 value_loss 0.243 kl 0.001 return_std 1.656 | mirror: red win 0.49 kills 0.87/0.88 len 233 | vs past 0.50 | vs bot 0.95 | league mappo_rieng_cu 0.57 vdn_chinh_thuc 0.90 la.pt 0.77 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.57 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 24.0m it 921 steps 1886208 | entropy 0.623 value_loss 0.253 kl 0.002 return_std 1.665 | mirror: red win 0.49 kills 0.88/0.87 len 229 | vs past 0.60 | vs bot 0.97 | league mappo_rieng_cu 0.57 vdn_chinh_thuc 0.90 la.pt 0.70 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.57 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.77 | time env 47% act 35% learn 18%
+ 24.6m it 942 steps 1929216 | entropy 0.903 value_loss 0.220 kl 0.001 return_std 1.702 | mirror: red win 0.49 kills 0.87/0.88 len 225 | vs past 0.53 | vs bot 0.98 | league mappo_rieng_cu 0.27 vdn_chinh_thuc 0.90 la.pt 0.63 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.57 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 25.1m it 964 steps 1974272 | entropy 0.778 value_loss 0.227 kl 0.002 return_std 1.671 | mirror: red win 0.40 kills 0.85/0.89 len 254 | vs past 0.52 | vs bot 0.98 | league mappo_rieng_cu 0.27 vdn_chinh_thuc 0.90 la.pt 0.67 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.60 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.77 | time env 47% act 36% learn 18%
+ 25.6m it 984 steps 2015232 | entropy 0.678 value_loss 0.281 kl 0.002 return_std 1.717 | mirror: red win 0.52 kills 0.89/0.88 len 234 | vs past 0.48 | vs bot 0.98 | league mappo_rieng_cu 0.30 vdn_chinh_thuc 0.90 la.pt 0.67 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.60 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.83 | time env 47% act 36% learn 18%
+ 26.1m it 1006 steps 2060288 | entropy 0.822 value_loss 0.223 kl 0.002 return_std 1.703 | mirror: red win 0.52 kills 0.89/0.87 len 250 | vs past 0.48 | vs bot 0.98 | league mappo_rieng_cu 0.40 vdn_chinh_thuc 0.90 la.pt 0.67 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.60 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.83 | time env 47% act 36% learn 18%
+ 26.6m it 1027 steps 2103296 | entropy 0.656 value_loss 0.230 kl 0.001 return_std 1.692 | mirror: red win 0.50 kills 0.85/0.87 len 246 | vs past 0.38 | vs bot 1.00 | league mappo_rieng_cu 0.40 vdn_chinh_thuc 0.90 la.pt 0.67 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.50 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.83 | time env 47% act 36% learn 18%
+ 27.1m it 1047 steps 2144256 | entropy 0.852 value_loss 0.197 kl 0.001 return_std 1.704 | mirror: red win 0.45 kills 0.83/0.86 len 198 | vs past 0.38 | vs bot 0.98 | league mappo_rieng_cu 0.37 vdn_chinh_thuc 0.90 la.pt 0.67 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.50 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.83 | time env 47% act 35% learn 18%
+ 27.6m it 1066 steps 2183168 | entropy 0.679 value_loss 0.207 kl 0.001 return_std 1.697 | mirror: red win 0.51 kills 0.85/0.83 len 201 | vs past 0.55 | vs bot 0.98 | league mappo_rieng_cu 0.37 vdn_chinh_thuc 0.90 la.pt 0.67 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.60 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.83 | time env 47% act 35% learn 18%
+ 28.1m it 1085 steps 2222080 | entropy 0.749 value_loss 0.192 kl 0.001 return_std 1.726 | mirror: red win 0.47 kills 0.81/0.84 len 189 | vs past 0.63 | vs bot 0.98 | league mappo_rieng_cu 0.57 vdn_chinh_thuc 0.90 la.pt 0.67 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.60 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.73 | time env 47% act 35% learn 18%
+ 28.6m it 1104 steps 2260992 | entropy 0.697 value_loss 0.240 kl 0.002 return_std 1.725 | mirror: red win 0.41 kills 0.78/0.88 len 190 | vs past 0.63 | vs bot 1.00 | league mappo_rieng_cu 0.57 vdn_chinh_thuc 0.90 la.pt 0.73 vdn_tau003_tb 0.87 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.70 | time env 47% act 35% learn 18%
+ 29.1m it 1123 steps 2299904 | entropy 0.622 value_loss 0.249 kl 0.002 return_std 1.755 | mirror: red win 0.49 kills 0.87/0.87 len 206 | vs past 0.63 | vs bot 1.00 | league mappo_rieng_cu 0.57 vdn_chinh_thuc 0.90 la.pt 0.83 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.87 | time env 47% act 35% learn 18%
+ 29.7m it 1142 steps 2338816 | entropy 0.644 value_loss 0.220 kl 0.001 return_std 1.734 | mirror: red win 0.55 kills 0.84/0.84 len 196 | vs past 0.52 | vs bot 1.00 | league mappo_rieng_cu 0.57 vdn_chinh_thuc 0.90 la.pt 0.83 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.87 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 30.2m it 1161 steps 2377728 | entropy 0.718 value_loss 0.234 kl 0.001 return_std 1.729 | mirror: red win 0.51 kills 0.85/0.84 len 192 | vs past 0.45 | vs bot 1.00 | league mappo_rieng_cu 0.37 vdn_chinh_thuc 0.90 la.pt 0.83 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.93 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 30.7m it 1180 steps 2416640 | entropy 0.692 value_loss 0.236 kl 0.001 return_std 1.737 | mirror: red win 0.47 kills 0.84/0.88 len 217 | vs past 0.45 | vs bot 1.00 | league mappo_rieng_cu 0.37 vdn_chinh_thuc 0.97 la.pt 0.83 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.97 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 31.2m it 1199 steps 2455552 | entropy 0.705 value_loss 0.217 kl 0.001 return_std 1.748 | mirror: red win 0.50 kills 0.85/0.86 len 204 | vs past 0.78 | vs bot 1.00 | league mappo_rieng_cu 0.47 vdn_chinh_thuc 0.97 la.pt 0.83 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.97 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 31.7m it 1219 steps 2496512 | entropy 0.648 value_loss 0.239 kl 0.001 return_std 1.749 | mirror: red win 0.51 kills 0.86/0.85 len 211 | vs past 0.72 | vs bot 1.00 | league mappo_rieng_cu 0.47 vdn_chinh_thuc 0.97 la.pt 0.83 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.97 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 32.3m it 1239 steps 2537472 | entropy 0.632 value_loss 0.253 kl 0.001 return_std 1.744 | mirror: red win 0.47 kills 0.87/0.86 len 216 | vs past 0.82 | vs bot 1.00 | league mappo_rieng_cu 0.47 vdn_chinh_thuc 0.97 la.pt 0.83 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.97 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 32.8m it 1258 steps 2576384 | entropy 0.617 value_loss 0.240 kl 0.001 return_std 1.746 | mirror: red win 0.46 kills 0.85/0.89 len 221 | vs past 0.48 | vs bot 1.00 | league mappo_rieng_cu 0.47 vdn_chinh_thuc 0.97 la.pt 0.83 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.87 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.97 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 33.3m it 1277 steps 2615296 | entropy 0.615 value_loss 0.252 kl 0.001 return_std 1.770 | mirror: red win 0.44 kills 0.84/0.89 len 228 | vs past 0.43 | vs bot 1.00 | league mappo_rieng_cu 0.30 vdn_chinh_thuc 0.97 la.pt 0.83 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.97 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 33.8m it 1296 steps 2654208 | entropy 0.565 value_loss 0.232 kl 0.001 return_std 1.765 | mirror: red win 0.51 kills 0.87/0.88 len 232 | vs past 0.43 | vs bot 1.00 | league mappo_rieng_cu 0.53 vdn_chinh_thuc 0.97 la.pt 0.73 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.73 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.83 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 34.3m it 1315 steps 2693120 | entropy 0.587 value_loss 0.244 kl 0.001 return_std 1.779 | mirror: red win 0.49 kills 0.86/0.87 len 217 | vs past 0.43 | vs bot 1.00 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.97 la.pt 0.73 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.83 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.93 mappo_chinh_thuc 0.80 | time env 47% act 35% learn 18%
+ 34.8m it 1334 steps 2732032 | entropy 0.644 value_loss 0.212 kl 0.001 return_std 1.782 | mirror: red win 0.45 kills 0.87/0.87 len 211 | vs past 0.37 | vs bot 1.00 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.97 la.pt 0.73 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.80 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.93 mappo_chinh_thuc 0.77 | time env 47% act 35% learn 18%
+ 35.0m it 1340 steps 2744320 | entropy 0.626 value_loss 0.231 kl 0.001 return_std 1.773 | mirror: red win 0.47 kills 0.86/0.87 len 226 | vs past 0.37 | vs bot 1.00 | league mappo_rieng_cu 0.70 vdn_chinh_thuc 0.97 la.pt 0.73 vdn_tau003_tb 0.67 mappo_lien_tuc_2 0.80 mappo_lien_tuc_1 0.73 vdn_cu35 0.90 lb.pt 0.93 mappo_chinh_thuc 0.83 | time env 47% act 35% learn 18%
+saved hard.pt {'init': 'lb.pt', 'league': ['bf/trong_so/mappo_chinh_thuc/hard.pt', 'bf/trong_so/vdn_chinh_thuc/hard.pt', 'bf/trong_so/mappo_lien_tuc_1/hard.pt', 'bf/trong_so/mappo_lien_tuc_2/hard.pt', 'bf/trong_so/mappo_rieng_cu/hard.pt', 'bf/trong_so/vdn_cu35/hard.pt', 'bf/trong_so/vdn_tau003_tb/hard.pt', 'lb.pt', 'la.pt'], 'league_prob': 0.6, 'league_pfsp': True, 'past_fraction': 0.4, 'bot_fraction': 0.1, 'end_bonus': 1, 'reward_args': {'step_reward': 0, 'dead_penalty': -1.5, 'attack_penalty': -0.02}}
+4 candidates x 12 opponents, 50 matches each, hard, candidate plays red
+  /hard                        vs rush                         win  98.0% draw   0.0% kill  99.7% death  77.5% S 0.906  [9s]
+  /hard                        vs hold3                        win 100.0% draw   0.0% kill 100.0% death  58.8% S 0.941  [24s]
+  /hard                        vs retreat                      win 100.0% draw   0.0% kill 100.0% death  71.2% S 0.929  [34s]
+  /hard                        vs focus                        win 100.0% draw   0.0% kill 100.0% death  74.6% S 0.925  [41s]
+  /hard                        vs phalanx                      win 100.0% draw   0.0% kill 100.0% death  69.4% S 0.931  [48s]
+  /hard                        vs kite                         win 100.0% draw   0.0% kill 100.0% death  73.5% S 0.927  [57s]
+  /hard                        vs ambush                       win 100.0% draw   0.0% kill 100.0% death  58.3% S 0.942  [77s]
+  /hard                        vs flank                        win 100.0% draw   0.0% kill  99.9% death  81.7% S 0.918  [93s]
+  /hard                        vs base                         win  94.0% draw   2.0% kill  99.4% death  75.1% S 0.884  [107s]
+  /hard                        vs /hard_avg                    win  62.0% draw   0.0% kill  89.8% death  83.9% S 0.602  [132s]
+  /hard                        vs /lb                          win  94.0% draw   0.0% kill  98.0% death  70.8% S 0.879  [159s]
+  /hard                        vs mappo_chinh_thuc/hard        win  88.0% draw   0.0% kill  97.4% death  75.5% S 0.826  [189s]
+  /hard_avg                    vs rush                         win 100.0% draw   0.0% kill 100.0% death  77.7% S 0.922  [197s]
+  /hard_avg                    vs hold3                        win 100.0% draw   0.0% kill 100.0% death  62.0% S 0.938  [212s]
+  /hard_avg                    vs retreat                      win 100.0% draw   0.0% kill 100.0% death  72.8% S 0.927  [222s]
+  /hard_avg                    vs focus                        win 100.0% draw   0.0% kill 100.0% death  76.0% S 0.924  [230s]
+  /hard_avg                    vs phalanx                      win 100.0% draw   0.0% kill 100.0% death  69.6% S 0.930  [238s]
+  /hard_avg                    vs kite                         win 100.0% draw   0.0% kill 100.0% death  73.7% S 0.926  [245s]
+  /hard_avg                    vs ambush                       win 100.0% draw   0.0% kill 100.0% death  61.5% S 0.938  [265s]
+  /hard_avg                    vs flank                        win 100.0% draw   0.0% kill 100.0% death  79.9% S 0.920  [280s]
+  /hard_avg                    vs base                         win 100.0% draw   0.0% kill 100.0% death  75.7% S 0.924  [293s]
+  /hard_avg                    vs /hard                        win  36.0% draw   0.0% kill  78.8% death  90.8% S 0.376  [315s]
+  /hard_avg                    vs /lb                          win  94.0% draw   0.0% kill  98.4% death  76.2% S 0.874  [341s]
+  /hard_avg                    vs mappo_chinh_thuc/hard        win  94.0% draw   0.0% kill  98.9% death  75.5% S 0.875  [368s]
+  /lb                          vs rush                         win  92.0% draw   0.0% kill  99.0% death  86.1% S 0.849  [394s]
+  /lb                          vs hold3                        win 100.0% draw   0.0% kill  99.7% death  63.2% S 0.936  [422s]
+  /lb                          vs retreat                      win  98.0% draw   0.0% kill  99.3% death  77.7% S 0.906  [449s]
+  /lb                          vs focus                        win 100.0% draw   0.0% kill  99.7% death  80.2% S 0.919  [472s]
+  /lb                          vs phalanx                      win 100.0% draw   0.0% kill 100.0% death  76.8% S 0.923  [490s]
+  /lb                          vs kite                         win 100.0% draw   0.0% kill  99.7% death  78.4% S 0.921  [512s]
+  /lb                          vs ambush                       win 100.0% draw   0.0% kill  98.7% death  62.7% S 0.936  [558s]
+  /lb                          vs flank                        win 100.0% draw   0.0% kill 100.0% death  75.0% S 0.925  [582s]
+  /lb                          vs base                         win 100.0% draw   0.0% kill  99.2% death  31.4% S 0.968  [608s]
+  /lb                          vs /hard                        win   2.0% draw   0.0% kill  72.6% death  99.2% S 0.089  [633s]
+  /lb                          vs /hard_avg                    win  14.0% draw   4.0% kill  76.9% death  98.0% S 0.207  [660s]
+  /lb                          vs mappo_chinh_thuc/hard        win  84.0% draw   0.0% kill  96.6% death  68.1% S 0.800  [682s]
+  mappo_chinh_thuc/hard        vs rush                         win  98.0% draw   0.0% kill  95.3% death  83.8% S 0.896  [727s]
+  mappo_chinh_thuc/hard        vs hold3                        win 100.0% draw   0.0% kill  92.7% death  68.8% S 0.924  [773s]
+  mappo_chinh_thuc/hard        vs retreat                      win 100.0% draw   0.0% kill  91.4% death  77.9% S 0.914  [821s]
+  mappo_chinh_thuc/hard        vs focus                        win 100.0% draw   0.0% kill  94.5% death  82.7% S 0.912  [883s]
+  mappo_chinh_thuc/hard        vs phalanx                      win  98.0% draw   0.0% kill  96.1% death  82.4% S 0.898  [935s]
+  mappo_chinh_thuc/hard        vs kite                         win  98.0% draw   0.0% kill  94.4% death  80.9% S 0.897  [990s]
+  mappo_chinh_thuc/hard        vs ambush                       win 100.0% draw   0.0% kill  93.2% death  65.1% S 0.928  [1055s]
+  mappo_chinh_thuc/hard        vs flank                        win  98.0% draw   0.0% kill  96.6% death  80.5% S 0.900  [1110s]
+  mappo_chinh_thuc/hard        vs base                         win 100.0% draw   0.0% kill  96.9% death  29.1% S 0.968  [1141s]
+  mappo_chinh_thuc/hard        vs /hard                        win  16.0% draw   0.0% kill  73.6% death  95.7% S 0.206  [1169s]
+  mappo_chinh_thuc/hard        vs /hard_avg                    win   6.0% draw   2.0% kill  74.8% death  98.7% S 0.132  [1196s]
+  mappo_chinh_thuc/hard        vs /lb                          win  16.0% draw   0.0% kill  58.3% death  95.9% S 0.190  [1216s]
+
+Ranking (mean S over all opponents; min S = hardest opponent)
+candidate                     mean S  heur S   min S  hardest
+/hard                          0.884   0.928   0.602  /hard_avg
+/hard_avg                      0.873   0.928   0.376  /hard
+/lb                            0.782   0.925   0.089  /hard
+mappo_chinh_thuc/hard          0.730   0.907   0.132  /hard_avg
+saved giai_dau.json (1216 s)
+4 candidates x 7 opponents, 30 matches each, hard, candidate plays red
+  /hard                        vs mappo_chinh_thuc/hard        win  83.3% draw   0.0% kill  94.2% death  75.8% S 0.785  [19s]
+  /hard                        vs mappo_lien_tuc_1/hard        win  96.7% draw   0.0% kill  99.8% death  68.3% S 0.905  [32s]
+  /hard                        vs mappo_lien_tuc_2/hard        win  63.3% draw   3.3% kill  92.1% death  81.4% S 0.631  [54s]
+  /hard                        vs mappo_rieng_cu/hard          win  36.7% draw   0.0% kill  84.4% death  94.7% S 0.383  [70s]
+  /hard                        vs vdn_chinh_thuc/hard          win 100.0% draw   0.0% kill 100.0% death  65.3% S 0.935  [80s]
+  /hard                        vs vdn_cu35/hard                win  93.3% draw   0.0% kill  98.4% death  56.0% S 0.889  [97s]
+  /hard                        vs vdn_tau003_tb/hard           win  33.3% draw   0.0% kill  84.8% death  94.2% S 0.357  [108s]
+  /hard_avg                    vs mappo_chinh_thuc/hard        win  90.0% draw   0.0% kill  98.5% death  76.0% S 0.843  [125s]
+  /hard_avg                    vs mappo_lien_tuc_1/hard        win 100.0% draw   0.0% kill 100.0% death  66.9% S 0.933  [138s]
+  /hard_avg                    vs mappo_lien_tuc_2/hard        win  70.0% draw   0.0% kill  94.5% death  85.9% S 0.669  [159s]
+  /hard_avg                    vs mappo_rieng_cu/hard          win  36.7% draw   0.0% kill  86.0% death  94.9% S 0.384  [172s]
+  /hard_avg                    vs vdn_chinh_thuc/hard          win 100.0% draw   0.0% kill 100.0% death  63.5% S 0.936  [182s]
+  /hard_avg                    vs vdn_cu35/hard                win  96.7% draw   0.0% kill  99.4% death  54.8% S 0.918  [199s]
+  /hard_avg                    vs vdn_tau003_tb/hard           win  73.3% draw   0.0% kill  95.1% death  90.2% S 0.691  [213s]
+  /lb                          vs mappo_chinh_thuc/hard        win  90.0% draw   0.0% kill  98.3% death  64.5% S 0.854  [225s]
+  /lb                          vs mappo_lien_tuc_1/hard        win  30.0% draw   6.7% kill  75.0% death  86.5% S 0.355  [253s]
+  /lb                          vs mappo_lien_tuc_2/hard        win  53.3% draw   0.0% kill  92.8% death  79.9% S 0.540  [268s]
+  /lb                          vs mappo_rieng_cu/hard          win  53.3% draw   3.3% kill  87.0% death  86.8% S 0.540  [287s]
+  /lb                          vs vdn_chinh_thuc/hard          win 100.0% draw   0.0% kill 100.0% death  50.3% S 0.950  [297s]
+  /lb                          vs vdn_cu35/hard                win 100.0% draw   0.0% kill  94.0% death  53.7% S 0.940  [324s]
+  /lb                          vs vdn_tau003_tb/hard           win 100.0% draw   0.0% kill 100.0% death  68.9% S 0.931  [334s]
+  mappo_chinh_thuc/hard        vs mappo_chinh_thuc/hard        win  43.3% draw   0.0% kill  85.7% death  90.2% S 0.442  [351s]
+  mappo_chinh_thuc/hard        vs mappo_lien_tuc_1/hard        win  73.3% draw   0.0% kill  61.4% death  51.9% S 0.696  [383s]
+  mappo_chinh_thuc/hard        vs mappo_lien_tuc_2/hard        win  90.0% draw   0.0% kill  98.6% death  76.9% S 0.842  [395s]
+  mappo_chinh_thuc/hard        vs mappo_rieng_cu/hard          win  20.0% draw   0.0% kill  79.8% death  96.3% S 0.243  [410s]
+  mappo_chinh_thuc/hard        vs vdn_chinh_thuc/hard          win  70.0% draw   0.0% kill  96.7% death  88.3% S 0.668  [424s]
+  mappo_chinh_thuc/hard        vs vdn_cu35/hard                win 100.0% draw   0.0% kill  91.2% death  62.2% S 0.929  [453s]
+  mappo_chinh_thuc/hard        vs vdn_tau003_tb/hard           win  60.0% draw   0.0% kill  87.9% death  82.5% S 0.585  [477s]
+
+Ranking (mean S over all opponents; min S = hardest opponent)
+candidate                     mean S  heur S   min S  hardest
+/hard_avg                      0.768     nan   0.384  mappo_rieng_cu/hard
+/lb                            0.730     nan   0.355  mappo_lien_tuc_1/hard
+/hard                          0.698     nan   0.357  vdn_tau003_tb/hard
+mappo_chinh_thuc/hard          0.629     nan   0.243  mappo_rieng_cu/hard
+saved cheo.json (477 s)
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 151587 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 818619 bytes to __results__.html

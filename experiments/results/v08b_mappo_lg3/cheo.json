@@ -1,0 +1,293 @@
+{
+  "matches_per_pair": 30,
+  "seed": 74000000,
+  "setting": "hard",
+  "candidate_side": "red",
+  "opponents": [
+    "mappo_chinh_thuc/hard",
+    "mappo_lien_tuc_1/hard",
+    "mappo_lien_tuc_2/hard",
+    "mappo_rieng_cu/hard",
+    "vdn_chinh_thuc/hard",
+    "vdn_cu35/hard",
+    "vdn_tau003_tb/hard"
+  ],
+  "candidates": {
+    "/hard": {
+      "mean_S": 0.7320047031158143,
+      "min_S": 0.09806584362139918,
+      "worst": "mappo_lien_tuc_1/hard",
+      "mean_S_heuristics": NaN,
+      "rows": {
+        "mappo_chinh_thuc/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.8,
+          "draw": 0.0,
+          "loss": 0.2,
+          "kill_pct": 90.45267489711934,
+          "death_pct": 61.72839506172839,
+          "kd_ratio": 1.4653333333333334,
+          "mean_len": 348.7,
+          "score": 0.768724279835391
+        },
+        "mappo_lien_tuc_1/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.03333333333333333,
+          "draw": 0.0,
+          "loss": 0.9666666666666667,
+          "kill_pct": 70.24691358024691,
+          "death_pct": 98.8477366255144,
+          "kd_ratio": 0.7106577851790175,
+          "mean_len": 279.5,
+          "score": 0.09806584362139918
+        },
+        "mappo_lien_tuc_2/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.9666666666666667,
+          "draw": 0.0,
+          "loss": 0.03333333333333333,
+          "kill_pct": 95.7201646090535,
+          "death_pct": 55.96707818930041,
+          "kd_ratio": 1.7102941176470587,
+          "mean_len": 261.8666666666667,
+          "score": 0.9130864197530866
+        },
+        "mappo_rieng_cu/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.9,
+          "draw": 0.0,
+          "loss": 0.1,
+          "kill_pct": 96.21399176954732,
+          "death_pct": 66.46090534979425,
+          "kd_ratio": 1.4476780185758513,
+          "mean_len": 306.1,
+          "score": 0.8497530864197531
+        },
+        "vdn_chinh_thuc/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.7,
+          "draw": 0.06666666666666667,
+          "loss": 0.23333333333333334,
+          "kill_pct": 73.9917695473251,
+          "death_pct": 67.24279835390946,
+          "kd_ratio": 1.1003671970624236,
+          "mean_len": 500.0,
+          "score": 0.6934156378600823
+        },
+        "vdn_cu35/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.9,
+          "draw": 0.0,
+          "loss": 0.1,
+          "kill_pct": 92.8395061728395,
+          "death_pct": 58.724279835390945,
+          "kd_ratio": 1.5809390329362298,
+          "mean_len": 411.9,
+          "score": 0.8541152263374487
+        },
+        "vdn_tau003_tb/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 100.0,
+          "death_pct": 53.1275720164609,
+          "kd_ratio": 1.882261812548412,
+          "mean_len": 146.7,
+          "score": 0.9468724279835392
+        }
+      }
+    },
+    "/hard_avg": {
+      "mean_S": 0.7562962962962965,
+      "min_S": 0.12349794238683129,
+      "worst": "mappo_lien_tuc_1/hard",
+      "mean_S_heuristics": NaN,
+      "rows": {
+        "mappo_chinh_thuc/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.9,
+          "draw": 0.03333333333333333,
+          "loss": 0.06666666666666667,
+          "kill_pct": 85.88477366255144,
+          "death_pct": 57.20164609053498,
+          "kd_ratio": 1.5014388489208632,
+          "mean_len": 367.76666666666665,
+          "score": 0.8620164609053499
+        },
+        "mappo_lien_tuc_1/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.06666666666666667,
+          "draw": 0.0,
+          "loss": 0.9333333333333333,
+          "kill_pct": 67.77777777777777,
+          "death_pct": 97.61316872427983,
+          "kd_ratio": 0.6943507588532883,
+          "mean_len": 367.9,
+          "score": 0.12349794238683129
+        },
+        "mappo_lien_tuc_2/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.9333333333333333,
+          "draw": 0.0,
+          "loss": 0.06666666666666667,
+          "kill_pct": 94.73251028806584,
+          "death_pct": 59.17695473251029,
+          "kd_ratio": 1.6008344923504867,
+          "mean_len": 284.43333333333334,
+          "score": 0.8822222222222222
+        },
+        "mappo_rieng_cu/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.9333333333333333,
+          "draw": 0.0,
+          "loss": 0.06666666666666667,
+          "kill_pct": 98.3127572016461,
+          "death_pct": 65.76131687242798,
+          "kd_ratio": 1.4949937421777222,
+          "mean_len": 280.06666666666666,
+          "score": 0.8792181069958849
+        },
+        "vdn_chinh_thuc/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.7333333333333333,
+          "draw": 0.0,
+          "loss": 0.26666666666666666,
+          "kill_pct": 88.06584362139918,
+          "death_pct": 77.90123456790124,
+          "kd_ratio": 1.1304807184363443,
+          "mean_len": 465.0,
+          "score": 0.6968312757201647
+        },
+        "vdn_cu35/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.9666666666666667,
+          "draw": 0.0,
+          "loss": 0.03333333333333333,
+          "kill_pct": 86.29629629629629,
+          "death_pct": 52.88065843621399,
+          "kd_ratio": 1.6319066147859922,
+          "mean_len": 481.26666666666665,
+          "score": 0.9067489711934158
+        },
+        "vdn_tau003_tb/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 99.95884773662551,
+          "death_pct": 56.41975308641975,
+          "kd_ratio": 1.7716994894237783,
+          "mean_len": 133.6,
+          "score": 0.9435390946502058
+        }
+      }
+    },
+    "/s1": {
+      "mean_S": 0.6767372134038802,
+      "min_S": 0.38646090534979427,
+      "worst": "mappo_rieng_cu/hard",
+      "mean_S_heuristics": NaN,
+      "rows": {
+        "mappo_chinh_thuc/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.6,
+          "draw": 0.0,
+          "loss": 0.4,
+          "kill_pct": 87.6954732510288,
+          "death_pct": 83.08641975308642,
+          "kd_ratio": 1.0554730064388311,
+          "mean_len": 335.1333333333333,
+          "score": 0.5846090534979423
+        },
+        "mappo_lien_tuc_1/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.43333333333333335,
+          "draw": 0.0,
+          "loss": 0.5666666666666667,
+          "kill_pct": 79.50617283950618,
+          "death_pct": 86.95473251028807,
+          "kd_ratio": 0.914339801230478,
+          "mean_len": 284.1,
+          "score": 0.4392181069958848
+        },
+        "mappo_lien_tuc_2/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.6,
+          "draw": 0.0,
+          "loss": 0.4,
+          "kill_pct": 91.31687242798354,
+          "death_pct": 80.53497942386831,
+          "kd_ratio": 1.1338783852835974,
+          "mean_len": 227.66666666666666,
+          "score": 0.5907818930041152
+        },
+        "mappo_rieng_cu/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.36666666666666664,
+          "draw": 0.0,
+          "loss": 0.6333333333333333,
+          "kill_pct": 88.97119341563786,
+          "death_pct": 95.84362139917695,
+          "kd_ratio": 0.9282954057535423,
+          "mean_len": 263.6333333333333,
+          "score": 0.38646090534979427
+        },
+        "vdn_chinh_thuc/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.9666666666666667,
+          "draw": 0.0,
+          "loss": 0.03333333333333333,
+          "kill_pct": 96.46090534979425,
+          "death_pct": 76.17283950617283,
+          "kd_ratio": 1.2663425175580767,
+          "mean_len": 404.3666666666667,
+          "score": 0.8936213991769548
+        },
+        "vdn_cu35/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 1.0,
+          "draw": 0.0,
+          "loss": 0.0,
+          "kill_pct": 80.98765432098766,
+          "death_pct": 48.559670781893004,
+          "kd_ratio": 1.6677966101694914,
+          "mean_len": 500.0,
+          "score": 0.9324279835390947
+        },
+        "vdn_tau003_tb/hard": {
+          "setting": "hard",
+          "episodes": 30,
+          "win": 0.9666666666666667,
+          "draw": 0.03333333333333333,
+          "loss": 0.0,
+          "kill_pct": 98.72427983539094,
+          "death_pct": 75.34979423868313,
+          "kd_ratio": 1.3102129983615511,
+          "mean_len": 254.0,
+          "score": 0.9100411522633746
+        }
+      }
+    }
+  }
+}

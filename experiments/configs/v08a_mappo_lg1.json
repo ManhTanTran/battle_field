@@ -1,0 +1,26 @@
+{
+  "id": "v08a_mappo_lg1",
+  "algo": "mappo",
+  "parent": "v06a_mappo_l60_30_15",
+  "summary": "Hard 30 phút từ đầu, rồi 15 phút league 1 mô hình cũ (+ Easy 15 phút)",
+  "changes": [
+    "league = 1 mô hình cũ"
+  ],
+  "commands": [
+    "python -m bzrl.methods.mappo hard 30 s1.pt 1",
+    "python -m bzrl.methods.mappo hard 15 hard.pt 1 'init=\"s1.pt\"' 'league=[\"models/v00a_mappo_hard35_old/hard.pt\"]' league_prob=0.6 past_fraction=0.4 bot_fraction=0.1 end_bonus=1 'reward_args={\"step_reward\":0,\"dead_penalty\":-1.5,\"attack_penalty\":-0.02}'"
+  ],
+  "train_minutes_total": 60,
+  "within_60min": true,
+  "kaggle_slug": "bz-step12-lg1",
+  "weights": null,
+  "results_dir": "experiments/results/v08a_mappo_lg1",
+  "status": "rejected",
+  "verdict": "League 1 mô hình: bản sau league thua s1 (s1 thắng 75%), vẫn thua v00a.",
+  "headline": {
+    "heur_S": 0.888,
+    "base_S": null,
+    "h2h_vs_v01": 0.48,
+    "candidate": "/hard_avg"
+  }
+}

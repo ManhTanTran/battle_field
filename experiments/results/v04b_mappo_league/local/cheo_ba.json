@@ -1,0 +1,31 @@
+{
+  "matches_per_pair": 20,
+  "seed": 74000000,
+  "setting": "hard",
+  "candidate_side": "red",
+  "opponents": [
+    "/league_a"
+  ],
+  "candidates": {
+    "/league_b": {
+      "mean_S": 0.5894444444444444,
+      "min_S": 0.5894444444444444,
+      "worst": "/league_a",
+      "mean_S_heuristics": NaN,
+      "rows": {
+        "/league_a": {
+          "setting": "hard",
+          "episodes": 20,
+          "win": 0.6,
+          "draw": 0.0,
+          "loss": 0.4,
+          "kill_pct": 88.70370370370371,
+          "death_pct": 79.25925925925925,
+          "kd_ratio": 1.1191588785046729,
+          "mean_len": 207.4,
+          "score": 0.5894444444444444
+        }
+      }
+    }
+  }
+}

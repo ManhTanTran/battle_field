@@ -1,0 +1,27 @@
+{
+  "id": "v04a_mappo_league_plain",
+  "algo": "mappo",
+  "parent": "v01_mappo",
+  "summary": "Từ v01 + 35 phút league 5 mô hình cũ (league_prob 0.5, past 0.4), thưởng gốc",
+  "changes": [
+    "init=v01",
+    "league=5",
+    "league_prob=0.5"
+  ],
+  "commands": [
+    "python -m bzrl.methods.mappo hard 35 hard.pt 1 'init=\"models/v01_mappo/hard.pt\"' 'league=[\"models/v01_mappo/hard.pt\", \"models/v02_vdn/hard.pt\", \"models/v00c_mappo_chain_run2/hard.pt\", \"models/v00e_vdn_tau003_avg/hard.pt\", \"models/v00a_mappo_hard35_old/hard.pt\"]' league_prob=0.5 past_fraction=0.4"
+  ],
+  "train_minutes_total": 90.3,
+  "within_60min": false,
+  "kaggle_slug": "bz-step8-league-a",
+  "weights": null,
+  "results_dir": "experiments/results/v04a_mappo_league_plain",
+  "status": "over_budget",
+  "verdict": "Thắng v01 62% nhưng mất nhiều quân trước base (47%). Kém v04b.",
+  "headline": {
+    "heur_S": 0.923,
+    "base_S": 0.951,
+    "h2h_vs_v01": 0.62,
+    "candidate": "/hard"
+  }
+}

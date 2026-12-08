@@ -1,0 +1,28 @@
+{
+  "id": "v05c_mappo_league2",
+  "algo": "mappo",
+  "parent": "v04b_mappo_league",
+  "summary": "Từ v04b + 35 phút league 9 thành viên (5 cũ + v01, v02, v04a, v04b), PFSP, league_prob 0.6",
+  "changes": [
+    "init=v04b",
+    "league=9",
+    "league_pfsp=true",
+    "league_prob=0.6"
+  ],
+  "commands": [
+    "python -m bzrl.methods.mappo hard 35 hard.pt 1 'init=\"models/v04b_mappo_league/hard.pt\"' 'league=[\"models/v00a_mappo_hard35_old/hard.pt\", \"models/v00b_mappo_chain_run1/hard.pt\", \"models/v00c_mappo_chain_run2/hard.pt\", \"models/v00d_vdn_hard35_old/hard.pt\", \"models/v00e_vdn_tau003_avg/hard.pt\", \"models/v01_mappo/hard.pt\", \"models/v02_vdn/hard.pt\", \"<v04a hard.pt>\", \"<v04b hard.pt>\"]' league_prob=0.6 league_pfsp=true past_fraction=0.4 bot_fraction=0.1 end_bonus=1 'reward_args={\"step_reward\":0,\"dead_penalty\":-1.5,\"attack_penalty\":-0.02}'"
+  ],
+  "train_minutes_total": 125.3,
+  "within_60min": false,
+  "kaggle_slug": "bz-step9-league2-c",
+  "weights": "models/v05c_mappo_league2/hard.pt",
+  "results_dir": "experiments/results/v05c_mappo_league2",
+  "status": "over_budget",
+  "verdict": "Mạnh nhất: thắng v04b 94% (v04b thắng lại 14%), thắng v01 94%. Mất nhiều quân hơn trước base (76%).",
+  "headline": {
+    "heur_S": 0.928,
+    "base_S": 0.924,
+    "h2h_vs_v01": 0.94,
+    "candidate": "/hard_avg"
+  }
+}
