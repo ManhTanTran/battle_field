@@ -3,8 +3,8 @@
     python kaggle/build_official.py            -> kaggle/notebooks/A_policy_based.ipynb, kaggle/notebooks/A_value_based.ipynb
     python kaggle/build_official.py --run A_policy_based bz-step5-mappo
 
-The notebooks actually submitted for Subtask A are frozen in submissions/phan_A/notebooks/ (built from the
-flat src/ layout of the time); this script now builds the same notebooks from the bzrl/ package.
+Các notebook đã nộp cho Phần A được giữ nguyên tại submissions/phan_A/notebooks/ (tạo từ bố cục phẳng cũ).
+Script này tạo lại các notebook đó từ package bzrl/.
                                               also run it on a Kaggle GPU with the base policy attached
 
 Subtask A (POLICY_PATHS left at None): install, train within 60 minutes, export <algo>_easy.pt and <algo>_hard.pt,
