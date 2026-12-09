@@ -37,11 +37,16 @@ def configs():
 
 
 def load(path):
+    with open(path, "rb") as f:
+        return load_checkpoint_bytes(f.read())
+
+
+def load_checkpoint_bytes(data):
     import io
     import torch
     from bzrl.eval.official_eval import DEVICE, TorchPolicy
-    with open(path, "rb") as f:         # bytes first: torch.jit.load fails on non-ASCII Windows paths
-        return TorchPolicy(torch.jit.load(io.BytesIO(f.read()), map_location=DEVICE))
+    # torch.jit.load không đọc được một số đường dẫn Unicode trên Windows.
+    return TorchPolicy(torch.jit.load(io.BytesIO(data), map_location=DEVICE))
 
 
 def summary(r):

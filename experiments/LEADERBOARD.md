@@ -8,6 +8,7 @@ Cột *Nguồn*: `benchmark.json` = benchmark chuẩn (so được trực tiếp
 | Phiên bản | Thuật toán | Mô tả | Phút train | ≤ 60' | S heuristic | S base | Thắng v01 | Trạng thái | Nguồn | Nhận xét |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `v00a_mappo_hard35_old` | MAPPO | MAPPO Hard 35 phút từ đầu, lần chạy trước bản nộp (nhánh MAPPO, mappo/rieng) | — | — | — | — | — | · mô hình cũ | — | Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league. |
+| `v00a_qmix` | QMIX | Checkpoint QMIX Hard và Easy của nhóm, dùng làm đối thủ đánh giá. | — | — | — | — | — | · mô hình cũ | — | Dùng để đánh giá. Chưa có log hoặc thời gian huấn luyện. |
 | `v00b_mappo_chain_run1` | MAPPO | MAPPO liên tục Easy 20 → Hard 30, lần 1 (nhánh MAPPO, mappo/lien_tuc_1) | — | — | — | — | — | · mô hình cũ | — | Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league. |
 | `v00c_mappo_chain_run2` | MAPPO | MAPPO liên tục Easy 20 → Hard 30, lần 2 (nhánh MAPPO, mappo/lien_tuc_2) | — | — | — | — | — | · mô hình cũ | — | Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league. |
 | `v00d_vdn_hard35_old` | VDN | VDN Hard 35 phút từ đầu, cấu hình cũ (nhánh VDN, giai_doan_4/hard_35p) | — | — | — | — | — | · mô hình cũ | — | Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league. |

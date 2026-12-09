@@ -1,0 +1,17 @@
+{
+  "id": "v00a_qmix",
+  "algo": "qmix",
+  "parent": null,
+  "summary": "Checkpoint QMIX Hard và Easy của nhóm, dùng làm đối thủ đánh giá.",
+  "changes": [],
+  "commands": [],
+  "train_minutes_total": null,
+  "within_60min": null,
+  "kaggle_slug": null,
+  "weights": "models/v00a_qmix/qmix_hard.pt",
+  "weights_easy": "models/v00a_qmix/qmix_easy.pt",
+  "results_dir": "experiments/results/v00a_qmix",
+  "status": "pool",
+  "verdict": "Dùng để đánh giá. Chưa có log hoặc thời gian huấn luyện.",
+  "headline": {}
+}

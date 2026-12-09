@@ -86,9 +86,13 @@ pip install /duong/dan/toi/battle_zones_package      # thư mục có setup.py t
 python -m bzrl.methods.mappo hard 35 hard.pt 1                          # train MAPPO Hard 35 phút, seed 1
 python -m bzrl.eval.tournament models/v01_mappo/hard.pt --heuristics-only  # một mô hình gặp 5 heuristic
 python experiments/benchmark.py v01_mappo --n 50 --base /duong/dan/base_policy_hard.pt
+python experiments/qmix_arena.py --quick                                # QMIX Hard gặp attack/defense, 1 trận mỗi phe
 python experiments/run.py <id>                                          # train + benchmark trên Kaggle GPU
 python experiments/leaderboard.py                                       # cập nhật bảng so sánh
 ```
+
+Đấu trường QMIX lưu kết quả theo phe và SHA-256 checkpoint trong `experiments/results/v00a_qmix/`.
+Bỏ `--quick` để chạy 50 trận mỗi phe với giới hạn 500 bước mỗi trận. Dùng `--setting easy` để chọn checkpoint Easy.
 
 ## Các nhánh khác
 

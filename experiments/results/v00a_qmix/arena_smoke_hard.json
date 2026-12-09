@@ -1,0 +1,61 @@
+{
+  "id": "v00a_qmix",
+  "setting": "hard",
+  "weights": "models/v00a_qmix/qmix_hard.pt",
+  "weights_sha256": "611bed25377a4beca4c8435dbd8e8740fc0bcfd59bef6f61e6906879df7d0d6a",
+  "seed": 76000000,
+  "matches_per_side": 1,
+  "max_cycles": 60,
+  "opponents": {
+    "attack": {
+      "seed": 11,
+      "red": {
+        "setting": "hard",
+        "episodes": 1,
+        "win": 0.0,
+        "draw": 0.0,
+        "loss": 1.0,
+        "kill_pct": 77.77777777777777,
+        "death_pct": 100.0,
+        "kd_ratio": 0.7777777777777778,
+        "mean_len": 35.0
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 1,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 100.0,
+        "death_pct": 90.12345679012346,
+        "kd_ratio": 1.1095890410958904,
+        "mean_len": 42.0
+      }
+    },
+    "defense": {
+      "seed": 22,
+      "red": {
+        "setting": "hard",
+        "episodes": 1,
+        "win": 0.0,
+        "draw": 0.0,
+        "loss": 1.0,
+        "kill_pct": 88.88888888888889,
+        "death_pct": 100.0,
+        "kd_ratio": 0.8888888888888888,
+        "mean_len": 41.0
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 1,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 97.53086419753086,
+        "death_pct": 90.12345679012346,
+        "kd_ratio": 1.082191780821918,
+        "mean_len": 60.0
+      }
+    }
+  }
+}

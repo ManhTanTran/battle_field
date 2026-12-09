@@ -18,8 +18,11 @@ from bzrl.env.fast_env import N, FastEnv, assemble
 SEED = 70_000_000                                   # official evaluation uses 20_261_216 and up
 
 
-def play(red, blue, setting="hard", n=40, seed=SEED, max_cycles=500):
-    """``n`` matches side by side. Returns the same numbers as the official ``evaluate`` (red's view)."""
+def play(red, blue, setting="hard", n=40, seed=SEED, max_cycles=500, *, perspective="red"):
+    """Run ``n`` matches and report results for the requested side (red by default)."""
+    if perspective not in ("red", "blue"):
+        raise ValueError("perspective must be 'red' or 'blue'")
+    other = "blue" if perspective == "red" else "red"
     envs = [FastEnv(setting, max_cycles=max_cycles) for _ in range(n)]
     for k, e in enumerate(envs):
         e.reset(seed=seed + k)
@@ -36,10 +39,12 @@ def play(red, blue, setting="hard", n=40, seed=SEED, max_cycles=500):
         live = [i for i, a, b in zip(live, *acts) if not envs[i].step((a, b))[2]]
     s = [e.stats() for e in envs]
     kills, deaths = sum(x["red_kills"] for x in s), sum(x["red_deaths"] for x in s)
+    if perspective == "blue":
+        kills, deaths = deaths, kills
     return dict(setting=setting, episodes=n,
-                win=np.mean([x["winner"] == "red" for x in s]),
+                win=np.mean([x["winner"] == perspective for x in s]),
                 draw=np.mean([x["winner"] == "draw" for x in s]),
-                loss=np.mean([x["winner"] == "blue" for x in s]),
+                loss=np.mean([x["winner"] == other for x in s]),
                 kill_pct=100 * kills / (N * n), death_pct=100 * deaths / (N * n),
                 kd_ratio=kills / max(1, deaths), mean_len=np.mean([x["frames"] for x in s]))
 
