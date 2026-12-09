@@ -63,6 +63,19 @@ Nguồn. [results_A.json](https://github.com/ManhTanTran/battle_field/blob/addd8
 - CSV đã gộp kill/death của hai phe. Bảng này dùng riêng win đỏ từ CSV, còn tỷ lệ mất quân ghi rõ là gộp. Điểm S_B cầm đỏ cần đủ win, hòa, kill và death theo đúng phe; cùng seed đầu vẫn chưa đủ để gộp hai giao thức đánh giá.
 - Khi cập nhật benchmark chuẩn, thêm QMIX và hai heuristic làm đối thủ đánh giá, chạy Hard 50 trận/cặp với cùng seed, cùng cách nạp checkpoint và cùng evaluator cho v01, v02 và các ứng viên league. Lưu SHA-256 trọng số và số liệu theo phe. Giữ kết quả đó ở bảng thí nghiệm riêng và giữ nguyên policy đã nộp.
 
+## 7. Kết quả 200 trận QMIX Hard theo phe
+
+QMIX Hard gặp mỗi heuristic 50 trận khi cầm đỏ và 50 trận khi cầm xanh. Mỗi lượt dùng cùng dãy seed bản đồ từ `76000000` đến `76000049`, với tối đa 500 bước mỗi trận. Seed lấy mẫu của QMIX là `76000000`. Heuristic tấn công dùng seed `11`, heuristic phòng thủ dùng seed `22`.
+
+| Đối thủ | Phe QMIX | Số trận | Thắng | Hòa | Thua | Mất quân trung bình |
+|---|---|---:|---:|---:|---:|---:|
+| Heuristic-attack | Đỏ | 50 | 2% | 0% | 98% | 99,38% |
+| Heuristic-attack | Xanh | 50 | 100% | 0% | 0% | 82,12% |
+| Heuristic-defense | Đỏ | 50 | 6% | 2% | 92% | 99,21% |
+| Heuristic-defense | Xanh | 50 | 96% | 2% | 2% | 80,32% |
+
+Tỷ lệ mất quân được tính trên quân của QMIX trong từng lượt. Báo cáo lưu đầy đủ số liệu và SHA-256 của checkpoint. [JSON kết quả 200 trận QMIX Hard](../experiments/results/v00a_qmix/arena_hard_50_per_side_seed76000000.json)
+
 ## Phụ lục A. Bảng số liệu gốc
 
 ### A.1. Đấu trực tiếp trên Easy và Hard
