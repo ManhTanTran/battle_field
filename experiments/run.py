@@ -103,7 +103,9 @@ def main():
     ap.add_argument("--branch", default="main")
     ap.add_argument("--n", type=int, default=50, help="benchmark matches per pair")
     ap.add_argument("--checkpoint", default="hard_avg.pt", help="file the benchmark measures (hard.pt or hard_avg.pt)")
-    ap.add_argument("--save", action="store_true")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--save", action="store_true")
+    mode.add_argument("--collect", action="store_true", help="theo dõi và tải kết quả của notebook đã gửi")
     a = ap.parse_args()
     cross = a.id == "v09_cross"
     cfg = {} if cross else read_config(a.id)
@@ -137,7 +139,7 @@ def main():
         out.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
         return print("Đã lưu notebook", out)
     kernels = [read_config(id)["kaggle_slug"] for id in V09] if cross else []
-    run_notebook(slug, nb, gpu=True, base=not cross, kernels=kernels)
+    run_notebook(slug, nb, gpu=True, base=not cross, kernels=kernels, collect=a.collect)
     run_dir = ROOT / "experiments" / "runs" / slug
     res = ROOT / "experiments" / "results" / a.id
     artifacts = ["benchmark.json"]
