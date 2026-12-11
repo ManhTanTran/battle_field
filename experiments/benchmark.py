@@ -6,6 +6,7 @@
 
 The candidate plays red on Hard (as in Subtask B) against:
   * the scripted baselines: bots rush/hold3/retreat and heuristics focus/phalanx/kite/ambush/flank
+  * the Lanchester presets (reported separately)
   * the base policy, if --base is given (evaluation only, never for training or checkpoint choice)
   * the reference versions: every config with status "adopted" or "candidate" (and "pool" with --pool),
     head-to-head on both sides (candidate red vs ref blue, then ref red vs candidate blue)
@@ -24,11 +25,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from bzrl.baselines.bots import make_bots
 from bzrl.baselines.heuristics import make_heuristics
+from bzrl.baselines.lanchester import PRESETS as LANCHESTER_PRESETS, make_lanchester
 from bzrl.eval.measure import play
 from bzrl.eval.tournament import score
 
 SEED = 76_000_000                       # benchmark seeds; the official evaluation uses 20_261_216 and up
 BOTS, HEURISTICS = ("rush", "hold3", "retreat"), ("focus", "phalanx", "kite", "ambush", "flank")
+LANCHESTER = tuple(LANCHESTER_PRESETS)
 
 
 def configs():
@@ -93,9 +96,16 @@ def main():
         print(f"  {a.id} vs {ref:24s} as red win {100 * red['win']:5.1f}% | {ref} as red wins {100 * blue['win']:5.1f}%"
               f"  [{time.time() - t0:.0f}s]", flush=True)
 
+    # Chạy cuối để giữ nguyên thứ tự tiêu thụ RNG của benchmark cũ.
+    for name, opp in make_lanchester(seed=3).items():
+        rows[name] = summary(play(me, opp, "hard", n, seed=SEED))
+        print(f"  {a.id} vs {name:24s} win {100 * rows[name]['win']:5.1f}% death {rows[name]['death_pct']:5.1f}%"
+              f" S {rows[name]['score']:.3f}  [{time.time() - t0:.0f}s]", flush=True)
+
     mean = lambda keys: float(np.mean([rows[k]["score"] for k in keys if k in rows])) if any(k in rows for k in keys) else None
     out = dict(id=a.id, weights=str(weights), matches_per_pair=n, seed=SEED, setting="hard", candidate_side="red",
-               summary=dict(bots_S=mean(BOTS), heur_S=mean(HEURISTICS), base_S=rows["base"]["score"] if "base" in rows else None,
+               summary=dict(bots_S=mean(BOTS), heur_S=mean(HEURISTICS), lanchester_S=mean(LANCHESTER),
+                            base_S=rows["base"]["score"] if "base" in rows else None,
                             base_death=rows["base"]["death_pct"] if "base" in rows else None,
                             h2h_win_as_red={k: v["win_as_red"] for k, v in h2h.items()},
                             h2h_ref_win_as_red={k: v["ref_win_as_red"] for k, v in h2h.items()}),
@@ -104,7 +114,7 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=2), encoding="utf-8")
     s = out["summary"]
-    print(f"\n{a.id}: bots S {s['bots_S']:.3f} | heuristics S {s['heur_S']:.3f} | base S {s['base_S']}"
+    print(f"\n{a.id}: bots S {s['bots_S']:.3f} | heuristics S {s['heur_S']:.3f} | Lanchester S {s['lanchester_S']:.3f} | base S {s['base_S']}"
           f" | h2h as red {s['h2h_win_as_red']}\nsaved {path}")
 
 
