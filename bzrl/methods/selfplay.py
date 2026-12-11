@@ -146,6 +146,7 @@ class SelfPlay:
         a = self.env.wait()
         t2 = time.monotonic()
         finished = torch.from_numpy(a["finished"]).to(self.dev).bool()
+        self.finished = finished  # Cờ kết thúc trận của bước vừa chạy, trước khi dùng trạng thái mới.
         done = torch.from_numpy(a["died"]).to(self.dev).bool() | finished[:, None, None]
         reward = torch.from_numpy(a["reward"]).to(self.dev)
         phi = self.phi
