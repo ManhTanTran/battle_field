@@ -13,7 +13,22 @@ Các cặp chính dùng chung dải seed bản đồ. Mỗi trận giới hạn 
 - **Preset nguy hiểm nhất:** aggressive làm mô hình mất trung bình 37.3% quân qua cả hai phía, so với 17.4% của balanced và 3.3% của cautious. Điểm S trung bình của mô hình trước aggressive là 0.961.
 - **Độ dao động theo seed:** Cả tám cặp chạy lại với balanced vẫn thắng 50/50 từ phía mô hình. Chênh lệch tuyệt đối lớn nhất là 1.33 điểm phần trăm về tỷ lệ chết và 0.00133 về S.
 
-Lượt dùng để báo cáo gồm 58 cặp và 2.900 trận, chạy trên CPU bằng bốn tiến trình độc lập với cùng pipeline `bzrl.eval.measure.play`. Tài khoản Kaggle ban đầu hết hạn mức GPU. Lượt T4 dùng token mới vẫn đang trong hàng đợi tại thời điểm chốt số liệu. Các mô hình đỏ thắng toàn bộ trận gặp Lanchester nên không có trận thua đủ điều kiện để ghi lại.
+Các bảng chi tiết bên dưới dùng [JSON CPU](lanchester.json). Lượt CPU chạy bốn tiến trình độc lập. Cả hai lượt đều dùng `bzrl.eval.measure.play` với 58 cặp và 2.900 trận mỗi lượt. Các mô hình đỏ thắng toàn bộ trận gặp Lanchester trên cả hai thiết bị, nên không có trận thua đủ điều kiện để ghi lại.
+
+## Đối chiếu với Kaggle Tesla T4
+
+Lượt Kaggle đã hoàn tất. Hai lượt có cùng bốn SHA-256 checkpoint, preset, cặp đấu và seed. Thời gian đánh giá là **958,94 giây** trên Kaggle Tesla T4 và **616,95 giây** trên CPU i7-12700F. T4 chạy các cặp tuần tự với PyTorch `2.11.0+cu130`, còn lượt CPU chạy bốn tiến trình với PyTorch `2.15.0+cu132`. Thời gian phản ánh toàn bộ pipeline trên mỗi cấu hình, gồm cả mô phỏng trên CPU. [JSON T4](lanchester_t4.json) · [Notebook Kaggle, phiên bản 1](https://www.kaggle.com/code/tung12122006/bz-step-lanchester-check-gpu)
+
+| Nhóm | Số cặp | Δ thắng tối đa (điểm %) | Δ chết tối đa (điểm %) | Δ S tối đa |
+| --- | ---: | ---: | ---: | ---: |
+| Mô hình gặp Lanchester | 24 | 0,00 | 1,88 | 0,0019 |
+| Mô hình gặp rush/focus | 16 | 12,00 | 1,80 | 0,1077 |
+| Các heuristic đấu với nhau | 10 | 0,00 | 0,00 | 0,0000 |
+| Lặp balanced với seed khác | 8 | 0,00 | 1,31 | 0,0013 |
+
+Chênh lệch trong bảng là giá trị tuyệt đối lớn nhất theo từng nhóm. Kết quả trên T4 xác nhận kết luận chính. Các mô hình thắng **600/600** khi cầm đỏ và **600/600** khi cầm xanh trước Lanchester. `v05c_mappo_league2` vẫn đứng đầu, với S trung bình **0,9854** khi cầm đỏ. Preset `aggressive` vẫn gây thiệt hại nhiều nhất, trung bình **37,39%** quân của mô hình qua cả hai phía. Khi đổi seed trên T4, cả tám cặp `balanced` vẫn đạt 50/50 và tỷ lệ chết dao động tối đa 2,05 điểm phần trăm.
+
+Cả mười cặp chỉ dùng heuristic khớp ở mọi chỉ số trận đấu. Mức chênh lớn nhất về tỷ lệ thắng và S nằm ở `v02_vdn` cầm xanh gặp rush đỏ. CPU đạt **39/50 (78%)**, S **0,7560**. T4 đạt **33/50 (66%)**, S **0,6483**. Mô hình lấy mẫu hành động trên thiết bị chạy suy luận. Cùng seed giữ nguyên dải bản đồ, còn chuỗi mẫu hành động có thể khác giữa hai runtime. Khi mô hình cầm đỏ trên T4, rush/focus vẫn gây thiệt hại lớn hơn cả ba preset Lanchester ở từng mô hình.
 
 ## Lanchester
 
