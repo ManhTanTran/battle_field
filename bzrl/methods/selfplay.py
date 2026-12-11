@@ -192,23 +192,28 @@ class SelfPlay:
         if self.snapshot and (now - self.start) // 600 > self.saved:
             self.saved += 1
             save_actor(actor, f"{self.snapshot}_{self.saved * 10}m.pt")
+        self.last_stats = stats
         if now - self.last > self.log_every or now >= self.deadline - 2:
-            self.last = now
-            m = np.array(self.games["mirror"][-100:], float).reshape(-1, 4).mean(0) if self.games["mirror"] else [np.nan] * 4
-            p = np.mean(self.games["past"][-60:]) if self.games["past"] else np.nan
-            q = np.mean(self.games["bot"][-60:]) if self.games["bot"] else np.nan
-            total = sum(self.clock.values())
-            lg = {k.split("/")[-2] if "/" in k else k: float(np.mean(v[-30:])) for k, v in self.games["league"].items()}
-            row = dict(min=(now - self.start) / 60, it=self.it, steps=self.steps, **stats, red_win=m[0], red_kill=m[1],
-                       blue_kill=m[2], length=m[3], win_vs_past=p, win_vs_bot=q,
-                       **{f"win_vs_{k}": v for k, v in lg.items()})
-            self.history.append({k: float(v) for k, v in row.items()})
-            print(f"{row['min']:5.1f}m it {self.it} steps {self.steps} | " + " ".join(f"{k} {v:.3f}" for k, v in stats.items())
-                  + f" | mirror: red win {m[0]:.2f} kills {m[1]:.2f}/{m[2]:.2f} len {m[3]:.0f} | vs past {p:.2f} | vs bot {q:.2f} | league " + " ".join(f"{k} {v:.2f}" for k, v in lg.items()) + " | time "
-                  + " ".join(f"{k} {v / total:.0%}" for k, v in self.clock.items()), flush=True)
+            self._log(now, stats)
 
+    def _log(self, now, stats):
+        self.last = now
+        m = np.array(self.games["mirror"][-100:], float).reshape(-1, 4).mean(0) if self.games["mirror"] else [np.nan] * 4
+        p = np.mean(self.games["past"][-60:]) if self.games["past"] else np.nan
+        q = np.mean(self.games["bot"][-60:]) if self.games["bot"] else np.nan
+        total = sum(self.clock.values())
+        lg = {k.split("/")[-2] if "/" in k else k: float(np.mean(v[-30:])) for k, v in self.games["league"].items()}
+        row = dict(min=(now - self.start) / 60, it=self.it, steps=self.steps, **stats, red_win=m[0], red_kill=m[1],
+                   blue_kill=m[2], length=m[3], win_vs_past=p, win_vs_bot=q,
+                   **{f"win_vs_{k}": v for k, v in lg.items()})
+        self.history.append({k: float(v) for k, v in row.items()})
+        print(f"{row['min']:5.1f}m it {self.it} steps {self.steps} | " + " ".join(f"{k} {v:.3f}" for k, v in stats.items())
+              + f" | mirror: red win {m[0]:.2f} kills {m[1]:.2f}/{m[2]:.2f} len {m[3]:.0f} | vs past {p:.2f} | vs bot {q:.2f} | league " + " ".join(f"{k} {v:.2f}" for k, v in lg.items()) + " | time "
+              + " ".join(f"{k} {v / total:.0%}" for k, v in self.clock.items()), flush=True)
 
     def end(self):
+        if self.steps and (not self.history or self.history[-1]["steps"] != self.steps):
+            self._log(time.monotonic(), self.last_stats)
         self.env.close()
         if self.snapshot and self.average is not None:
             save_actor(self.average, f"{self.snapshot}_avg.pt")

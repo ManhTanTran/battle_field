@@ -3,6 +3,7 @@
     python experiments/run.py v09_my_idea                 # train + standard benchmark (with the base policy)
     python experiments/run.py v09_my_idea --save          # only write kaggle/notebooks/<slug>.ipynb, send nothing
     python experiments/run.py v09_my_idea --branch main   # branch of the GitHub repo that holds models/ (league members)
+    python experiments/run.py v09_cross                   # đấu chéo bốn checkpoint v09 trên Kaggle
 
 Workflow for a new idea:
   1. copy a config in experiments/configs/ to <new id>.json; set parent, summary, changes, commands, status "candidate"
@@ -28,6 +29,11 @@ def read_config(id):
     return json.loads((ROOT / "experiments" / "configs" / f"{id}.json").read_text(encoding="utf-8"))
 
 
+def code_cell(path):
+    source = path.read_text(encoding="utf-8")
+    return f"%%writefile {path.relative_to(ROOT).as_posix()}\n{source or '# Gói Python.'}"
+
+
 def gpu_cell():
     return ('import torch\n'
             'assert torch.cuda.is_available(), "Kaggle chưa cấp GPU, dừng trước khi train hoặc đánh giá."\n'
@@ -36,7 +42,7 @@ def gpu_cell():
 
 def ablation_cell(cfg, branch, n):
     train_commands = [shlex.split(c)[1:] for c in cfg["commands"]]
-    return f"""import json, subprocess, sys, time
+    return f"""import json, shutil, subprocess, sys, time
 from pathlib import Path
 
 def run(*args):
@@ -44,7 +50,11 @@ def run(*args):
 
 subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", {branch!r}, {REPO!r}, "/tmp/battle_field_refs"],
                check=True)
-Path("models").symlink_to("/tmp/battle_field_refs/models", target_is_directory=True)
+for ref in {cfg["benchmark_refs"]!r}:
+    ref_cfg = json.loads(Path(f"experiments/configs/{{ref}}.json").read_text(encoding="utf-8"))
+    path = Path(ref_cfg["weights"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(Path("/tmp/battle_field_refs") / path, path)
 start = time.monotonic()
 for args in {train_commands!r}:
     run(*args)
@@ -54,7 +64,8 @@ stages = {{}}
 for setting in ("easy", "hard"):
     path = f"{{setting}}.pt"
     history = json.loads(Path(path + ".json").read_text(encoding="utf-8"))
-    stages[setting] = history[-1]
+    last = history[-1]
+    stages[setting] = dict(minutes=last["min"], steps=int(last["steps"]))
     run("-m", "bzrl.eval.select_ckpt", path, setting, "20")
     stages[setting]["checkpoint"] = json.loads(
         Path(f"{{setting}}_select.json").read_text(encoding="utf-8"))["chosen"]
@@ -66,6 +77,7 @@ for setting in ("easy", "hard"):
 base = str(next(Path("/kaggle/input").rglob("base_policy_hard.pt")))
 run("experiments_benchmark.py", {cfg["id"]!r}, "--weights", "{cfg['id']}_hard.pt", "--n", "{n}",
     "--base", base, "--out", "benchmark.json", "--refs", *{cfg["benchmark_refs"]!r})
+shutil.rmtree("models")
 run("-m", "bzrl.eval.subtask_a", {cfg["id"]!r}, "{cfg['id']}_easy.pt", "{cfg['id']}_hard.pt", base,
     "--out", "results_A.json")
 """
@@ -87,7 +99,7 @@ subprocess.run([sys.executable, "experiments_benchmark.py", "--cross", *{V09!r},
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("id", help="ID phiên bản hoặc v09_cross để đấu chéo bốn checkpoint")
-    ap.add_argument("--slug", help="Kaggle notebook name (default: bz-<id> with _ as -)")
+    ap.add_argument("--slug", help="Tên notebook Kaggle, mặc định lấy từ cấu hình ablation hoặc bz-step-<id>")
     ap.add_argument("--branch", default="main")
     ap.add_argument("--n", type=int, default=50, help="benchmark matches per pair")
     ap.add_argument("--checkpoint", default="hard_avg.pt", help="file the benchmark measures (hard.pt or hard_avg.pt)")
@@ -99,7 +111,7 @@ def main():
     slug = a.slug or (cfg.get("kaggle_slug") if ablation else None) or ("bz-step-" + a.id.replace("_", "-"))[:50]
     from kaggle_run import INSTALL, code_files, run_notebook
     sources = ([gpu_cell()] if ablation or cross else []) + [
-               INSTALL, *[f"%%writefile {f.relative_to(ROOT).as_posix()}\n{f.read_text(encoding='utf-8')}" for f in code_files()],
+               INSTALL, *(code_cell(f) for f in code_files()),
                "%%writefile experiments_benchmark.py\n" + (ROOT / "experiments" / "benchmark.py").read_text(encoding="utf-8")
                .replace("ROOT = Path(__file__).resolve().parent.parent", "ROOT = Path(__file__).resolve().parent"),
                "import os; os.makedirs('experiments/configs', exist_ok=True)",
@@ -129,19 +141,20 @@ def main():
     run_dir = ROOT / "experiments" / "runs" / slug
     res = ROOT / "experiments" / "results" / a.id
     artifacts = ["benchmark.json"]
+    checkpoints = {}
     if ablation:
         artifacts += ["results_A.json", "training.json", "easy_select.json", "hard_select.json"]
-    if (ablation or cross) and any(not (run_dir / name).is_file() for name in artifacts):
+        checkpoints = {f"{a.id}_easy.pt": cfg["weights_easy"], f"{a.id}_hard.pt": cfg["weights"]}
+    if (ablation or cross) and any(not (run_dir / name).is_file() for name in (*artifacts, *checkpoints)):
         sys.exit(f"Thiếu kết quả của {slug}. Xem log Kaggle ở {run_dir}.")
     res.mkdir(parents=True, exist_ok=True)
     for name in (*artifacts, "log.txt"):
         if (run_dir / name).exists():
             shutil.copy(run_dir / name, res / ("kaggle_log.txt" if name == "log.txt" else name))
-    if ablation:
-        for setting, key in (("easy", "weights_easy"), ("hard", "weights")):
-            path = ROOT / cfg[key]
-            path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(run_dir / f"{a.id}_{setting}.pt", path)
+    for name, dest in checkpoints.items():
+        path = ROOT / dest
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(run_dir / name, path)
     print("Đã lưu kết quả tại", res)
 
 
