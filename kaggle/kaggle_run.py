@@ -63,7 +63,11 @@ def main():
 def run_notebook(slug, notebook, gpu=False, base=False, kernels=()):
     """Push ``notebook`` as the private Kaggle notebook ``slug``, wait for it, download its output to ket_qua/<slug>."""
     assert slug.startswith("bz-step"), "the notebook name must start with bz-step"
-    user = re.search(r"username: (\S+)", kaggle("config", "view")).group(1)
+    config = kaggle("config", "view")
+    user = re.search(r"username:\s*(\S+)", config, flags=re.IGNORECASE)
+    if user is None:
+        sys.exit("Kaggle CLI chưa xác thực được tài khoản.")
+    user = user.group(1)
     ref = f"{user}/{slug}"
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / "nb.ipynb").write_text(json.dumps(notebook, ensure_ascii=False), encoding="utf-8")
@@ -95,6 +99,8 @@ def run_notebook(slug, notebook, gpu=False, base=False, kernels=()):
             pass
         (out / "log.txt").write_text(text, encoding="utf-8")
         print(text[-12000:])
+    if not re.search(r"\bCOMPLETE\b", status, flags=re.IGNORECASE):
+        sys.exit(f"Kaggle chưa hoàn tất {ref}. Trạng thái: {status}")
 
 
 if __name__ == "__main__":

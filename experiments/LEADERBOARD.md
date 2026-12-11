@@ -27,5 +27,9 @@ Cột *Nguồn*: `benchmark.json` = benchmark chuẩn (so được trực tiếp
 | `v07b_mappo_pop3` | MAPPO | 3 lần train Hard song song × 40 phút | 40 | ✔ | 0.910 | 0.961 | 7% | ❌ loại | giai_dau.json /p1_avg | Mỗi bản chỉ ~1.3M bước; yếu hẳn, một bản sụp (heur S 0.12) nhưng vẫn thắng base 100% → base quá yếu để so sánh. |
 | `v08a_mappo_lg1` | MAPPO | Hard 30 phút từ đầu, rồi 15 phút league 1 mô hình cũ (+ Easy 15 phút) | 60 | ✔ | 0.888 | 0.936 | 48% | ❌ loại | giai_dau.json /hard_avg | League 1 mô hình: bản sau league thua s1 (s1 thắng 75%), vẫn thua v00a. |
 | `v08b_mappo_lg3` | MAPPO | Hard 30 phút từ đầu, rồi 15 phút league 3 mô hình cũ (+ Easy 15 phút) | 60 | ✔ | 0.908 | 0.972 | 80% | 🔶 ứng viên | giai_dau.json /hard_avg | Tốt nhất trong 60 phút: hard_avg thắng s1 85% (s1 thắng lại 15%), thắng v01 80% (v01 thắng lại 18%). Điểm mù: thắng v00b chỉ 7%. Mới 1 seed; đối thủ league là mô hình train ngoài notebook (cần hỏi giảng viên). |
+| `v09a_vdn_rerun_s1` | VDN | VDN từ đầu, seed 1, Easy 20 → Hard 30 phút, τ=0.03 | 50 | ✔ | — | — | — | 🔶 ứng viên | headline | Ablation VDN–QMIX. |
+| `v09b_vdn_rerun_s2` | VDN | VDN từ đầu, seed 2, Easy 20 → Hard 30 phút, τ=0.03 | 50 | ✔ | — | — | — | 🔶 ứng viên | headline | Ablation VDN–QMIX. |
+| `v09c_qmix_s1` | QMIX | QMIX từ đầu, seed 1, Easy 20 → Hard 30 phút, τ=0.03 | 50 | ✔ | — | — | — | 🔶 ứng viên | headline | Ablation VDN–QMIX. |
+| `v09d_qmix_s2` | QMIX | QMIX từ đầu, seed 2, Easy 20 → Hard 30 phút, τ=0.03 | 50 | ✔ | — | — | — | 🔶 ứng viên | headline | Ablation VDN–QMIX. |
 
 Chi tiết từng phiên bản (lệnh train, Kaggle slug, trọng số): `experiments/configs/<id>.json`; số liệu gốc: `experiments/results/<id>/`.
