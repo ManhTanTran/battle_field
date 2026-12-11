@@ -5,6 +5,17 @@ Seed chính `76000000`. Thiết bị suy luận `Intel Core i7-12700F (WSL, 4 ti
 Các cặp chính dùng chung dải seed bản đồ. Mỗi trận giới hạn 500 lượt. Mô hình lấy mẫu hành động từ logits của checkpoint. Tỷ lệ quân chết tính trên 81 quân ban đầu mỗi trận.
 Điểm S = 0.8 × (W + 0.5 × D) + 0.2 × (kill% − death% + 100) / 200, với W và D là tỷ lệ thắng và hòa trong [0, 1].
 
+## Đối đầu trực tiếp v08b và v01 trên Kaggle T4
+
+Chạy suy luận từ hai checkpoint `hard.pt` trên Hard bằng `bzrl.eval.measure.play`. Cả hai cấu hình đổi phía dùng chung dải seed `76000000–76000049` với 50 trận mỗi cấu hình. Lượt Tesla T4 hoàn tất 100 trận trong 86,14 giây. [JSON đối đầu](v08b_vs_v01_t4.json) · [Notebook Kaggle](https://www.kaggle.com/code/trnmnhtn/bz-step-v08b-v01-hard-t4)
+
+| Đỏ | Xanh | Đỏ thắng | Hòa | Xanh thắng | Đỏ chết | Xanh chết | S đỏ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `v08b_mappo_lg3` | `v01_mappo` | 39/50 | 0/50 | 11/50 | 65,7% | 86,7% | 0,745 |
+| `v01_mappo` | `v08b_mappo_lg3` | 20/50 | 0/50 | 30/50 | 79,1% | 71,6% | 0,413 |
+
+**`v08b_mappo_lg3` thắng nhiều trận hơn trong lượt đấu này, 69/100 so với 31/100.** Có 0 trận hòa. Điểm S trung bình khi tính đều hai phía là **0,666** cho v08b và **0,334** cho v01.
+
 ## Kết luận
 
 - **Điều kiện Subtask B:** Cả bốn mô hình cầm đỏ đều thắng 50/50 trận trước từng preset Lanchester xanh, tổng cộng 600/600. Khi đổi phía, mô hình thắng thêm 600/600. Kết quả bác bỏ nhận định cho ba preset và bốn checkpoint đã thử.

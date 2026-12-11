@@ -165,16 +165,50 @@ def record_losses(models, data, output):
                                     gif=f"{name}.gif", png=f"{name}.png"))
 
 
+def head_to_head(n, revision, output):
+    """Đấu đúng hai checkpoint hard.pt, giữ cùng dải seed khi đổi phía."""
+    if DEVICE != "cuda" or "T4" not in torch.cuda.get_device_name():
+        raise RuntimeError("Đánh giá đối đầu này yêu cầu GPU Tesla T4.")
+
+    start = time.perf_counter()
+    names = ("v08b_mappo_lg3", "v01_mappo")
+    data = dict(setting="hard", matches_per_side=n, seed=SEED, revision=revision,
+                device=DEVICE, device_name=torch.cuda.get_device_name(),
+                torch_version=torch.__version__, checkpoint_sha256={}, matches=[])
+    models = {}
+    for name in names:
+        raw = checkpoint(name, revision)
+        data["checkpoint_sha256"][name] = hashlib.sha256(raw).hexdigest()
+        models[name] = load_checkpoint_bytes(raw)
+
+    print(f"Hard, {n} trận mỗi phía, {data['device_name']}, seed {SEED}–{SEED + n - 1}", flush=True)
+    for red, blue in (names, names[::-1]):
+        row = measure(models[red], models[blue], n, SEED, "red")
+        log(red, blue, "red", row)
+        data["matches"].append(dict(red=red, blue=blue, **row))
+
+    data["seconds"] = round(time.perf_counter() - start, 2)
+    output.mkdir(parents=True, exist_ok=True)
+    path = output / "v08b_vs_v01_t4.json"
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Hoàn tất sau {data['seconds']:.1f} giây. Đã lưu {path}.", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--n", type=int, default=50)
     parser.add_argument("--out", type=Path, default=OUTPUT)
+    parser.add_argument("--head-to-head", action="store_true", help="Chỉ đấu v08b hard.pt với v01 hard.pt trên T4")
     parser.add_argument("--revision", help="Commit GitHub chứa các checkpoint, dùng trên Kaggle")
     args = parser.parse_args()
     if args.n < 1 or (args.revision and not re.fullmatch(r"[0-9a-f]{40}", args.revision)):
         parser.error("Cần ít nhất một trận và SHA commit đủ 40 ký tự nếu có --revision.")
 
     torch.set_num_threads(1)
+    if args.head_to_head:
+        head_to_head(args.n, args.revision, args.out)
+        return
+
     start = time.perf_counter()
     args.out.mkdir(parents=True, exist_ok=True)
     data = dict(setting="hard", matches_per_pair=args.n, seed=SEED, repeat_seed=REPEAT_SEED,
