@@ -1,0 +1,10 @@
+{
+  "policy": "hard.pt",
+  "setting": "hard",
+  "matches_per_side": 20,
+  "scores": {
+    "final": 35.833333333333336,
+    "average": 72.5
+  },
+  "chosen": "average"
+}

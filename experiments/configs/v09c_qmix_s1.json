@@ -9,14 +9,14 @@
   "commands": [
     "python -m bzrl.methods.qmix easy,hard 20,30 easy.pt,hard.pt 1 temperature=0.03"
   ],
-  "train_minutes_total": 50,
+  "train_minutes_total": 50.2,
   "within_60min": true,
   "kaggle_slug": "bz-step-v09c-qmix-s1",
   "weights": "models/v09c_qmix_s1/hard.pt",
   "weights_easy": "models/v09c_qmix_s1/easy.pt",
   "results_dir": "experiments/results/v09c_qmix_s1",
   "status": "candidate",
-  "verdict": "Ablation VDN–QMIX.",
+  "verdict": "Đã đánh giá trong ablation VDN–QMIX.",
   "benchmark_refs": [
     "v01_mappo",
     "v02_vdn",

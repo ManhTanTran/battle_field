@@ -1,0 +1,86 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+GPU: Tesla T4
+python 3.13.16 | CPU: 4
+Writing bzrl/__init__.py
+Writing bzrl/baselines/__init__.py
+Writing bzrl/baselines/arena.py
+Writing bzrl/baselines/bots.py
+Writing bzrl/baselines/Heuristic_attack.py
+Writing bzrl/baselines/Heuristic_defend.py
+Writing bzrl/baselines/heuristics.py
+Writing bzrl/env/__init__.py
+Writing bzrl/env/fast_env.py
+Writing bzrl/env/par_env.py
+Writing bzrl/eval/__init__.py
+Writing bzrl/eval/measure.py
+Writing bzrl/eval/official_eval.py
+Writing bzrl/eval/select_ckpt.py
+Writing bzrl/eval/subtask_a.py
+Writing bzrl/eval/subtask_b.py
+Writing bzrl/eval/tournament.py
+Writing bzrl/methods/__init__.py
+Writing bzrl/methods/mappo.py
+Writing bzrl/methods/qmix.py
+Writing bzrl/methods/selfplay.py
+Writing bzrl/methods/vdn.py
+Writing tests/bots_vs_base.py
+Writing tests/policy_vs_base.py
+Writing tests/temperature.py
+Writing tests/test_arena_heuristics.py
+Writing tests/test_arena_perspective.py
+Writing tests/test_measure.py
+Writing tests/test_parity.py
+Writing tests/test_qmix.py
+Writing tests/test_qmix_arena.py
+Writing experiments_benchmark.py
+Writing experiments/configs/v00a_mappo_hard35_old.json
+Writing experiments/configs/v00a_qmix.json
+Writing experiments/configs/v00b_mappo_chain_run1.json
+Writing experiments/configs/v00c_mappo_chain_run2.json
+Writing experiments/configs/v00d_vdn_hard35_old.json
+Writing experiments/configs/v00e_vdn_tau003_avg.json
+Writing experiments/configs/v01_mappo.json
+Writing experiments/configs/v02_vdn.json
+Writing experiments/configs/v03a_mappo_bots.json
+Writing experiments/configs/v03b_mappo_bots_red.json
+Writing experiments/configs/v04a_mappo_league_plain.json
+Writing experiments/configs/v04b_mappo_league.json
+Writing experiments/configs/v05c_mappo_league2.json
+Writing experiments/configs/v05d_mappo_league2_red.json
+Writing experiments/configs/v06a_mappo_l60_30_15.json
+Writing experiments/configs/v06b_mappo_l60_25_20.json
+Writing experiments/configs/v07a_mappo_pop2.json
+Writing experiments/configs/v07b_mappo_pop3.json
+Writing experiments/configs/v08a_mappo_lg1.json
+Writing experiments/configs/v08b_mappo_lg3.json
+Writing experiments/configs/v09a_vdn_rerun_s1.json
+Writing experiments/configs/v09b_vdn_rerun_s2.json
+Writing experiments/configs/v09c_qmix_s1.json
+Writing experiments/configs/v09d_qmix_s2.json
+v09a_vdn_rerun_s1 và v09b_vdn_rerun_s2 | thắng khi cầm đỏ: 58% / 68%
+v09a_vdn_rerun_s1 và v09b_vdn_rerun_s2 | thắng khi cầm đỏ: 58% / 68%
+v09a_vdn_rerun_s1 và v09c_qmix_s1 | thắng khi cầm đỏ: 54% / 22%
+v09a_vdn_rerun_s1 và v09c_qmix_s1 | thắng khi cầm đỏ: 54% / 22%
+v09a_vdn_rerun_s1 và v09d_qmix_s2 | thắng khi cầm đỏ: 24% / 44%
+v09a_vdn_rerun_s1 và v09d_qmix_s2 | thắng khi cầm đỏ: 24% / 44%
+v09b_vdn_rerun_s2 và v09c_qmix_s1 | thắng khi cầm đỏ: 86% / 12%
+v09b_vdn_rerun_s2 và v09c_qmix_s1 | thắng khi cầm đỏ: 86% / 12%
+v09b_vdn_rerun_s2 và v09d_qmix_s2 | thắng khi cầm đỏ: 90% / 18%
+v09b_vdn_rerun_s2 và v09d_qmix_s2 | thắng khi cầm đỏ: 90% / 18%
+v09c_qmix_s1 và v09d_qmix_s2 | thắng khi cầm đỏ: 42% / 42%
+v09c_qmix_s1 và v09d_qmix_s2 | thắng khi cầm đỏ: 42% / 42%
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 204933 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 1048856 bytes to __results__.html

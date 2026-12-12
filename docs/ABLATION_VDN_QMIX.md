@@ -1,13 +1,13 @@
 # Ablation VDN–QMIX
 
-Ngày 12/12/2026, Kaggle từ chối notebook đầu tiên vì tài khoản đã dùng hết quota GPU tuần 30 giờ. Ba notebook còn lại và notebook đấu chéo chưa được gửi. Dấu “—” chỉ số liệu chưa đo.
+Bốn lượt huấn luyện trên Kaggle Tesla T4. Các số liệu Hard trong bảng dùng cùng lịch đánh giá.
 
-| Thuật toán | Seed | Kaggle slug | S heuristic | S bot | S base | Đỏ thắng v01 MAPPO | Đỏ thắng v02 VDN | Đỏ thắng QMIX đồng đội | Phút train | Bước env Easy / Hard |
-|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
-| VDN | 1 | `bz-step-v09a-vdn-rerun-s1` | — | — | — | — | — | — | — | — / — |
-| VDN | 2 | `bz-step-v09b-vdn-rerun-s2` | — | — | — | — | — | — | — | — / — |
-| QMIX | 1 | `bz-step-v09c-qmix-s1` | — | — | — | — | — | — | — | — / — |
-| QMIX | 2 | `bz-step-v09d-qmix-s2` | — | — | — | — | — | — | — | — / — |
+| Thuật toán | Seed | Kaggle slug | S heuristic | S bot | S base | Đỏ thắng v01 MAPPO | Đỏ thắng v02 VDN | Đỏ thắng QMIX đồng đội | Phút train | Bước env Easy / Hard | ms/bước |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| VDN | 1 | [`bz-step-v09a-vdn-rerun-s1`](https://www.kaggle.com/code/tung12122006/bz-step-v09a-vdn-rerun-s1) | 0.804 | 0.836 | 0.948 | 4% | 38% | 90% | 50.11 | 1,257,472 / 1,959,936 | 0.93 |
+| VDN | 2 | [`bz-step-v09b-vdn-rerun-s2`](https://www.kaggle.com/code/tung12122006/bz-step-v09b-vdn-rerun-s2) | 0.823 | 0.880 | 0.934 | 74% | 64% | 98% | 50.10 | 1,308,672 / 2,197,504 | 0.86 |
+| QMIX | 1 | [`bz-step-v09c-qmix-s1`](https://www.kaggle.com/code/tung12122006/bz-step-v09c-qmix-s1) | 0.851 | 0.846 | 0.939 | 62% | 88% | 96% | 50.20 | 1,349,632 / 1,845,248 | 0.94 |
+| QMIX | 2 | [`bz-step-v09d-qmix-s2`](https://www.kaggle.com/code/tung12122006/bz-step-v09d-qmix-s2) | 0.706 | 0.629 | 0.890 | 42% | 22% | 78% | 50.13 | 1,282,048 / 2,025,472 | 0.91 |
 
 ## Cách so sánh
 
@@ -18,9 +18,48 @@ Ngày 12/12/2026, Kaggle từ chối notebook đầu tiên vì tài khoản đã
 
 ## Diễn giải số liệu
 
-- Với mỗi điểm, lấy trung bình hai seed theo thuật toán. Ghi cả hai khoảng chênh nội nhóm `|s1 − s2|`. Chỉ gọi QMIX tốt hơn hoặc kém hơn trên một chỉ số khi trị tuyệt đối của chênh lệch giữa hai trung bình vượt cả hai chênh nội nhóm. Các trường hợp còn lại ghi “không phân biệt được”. Chưa có kết quả GPU để áp dụng tiêu chí này.
-- Dùng thời gian train từ `training.json` và tổng bước Easy + Hard trong log cuối của mỗi stage. So giây trên một bước env của từng seed rồi lấy trung bình theo thuật toán. Tỉ lệ `(giây/bước QMIX ÷ giây/bước VDN − 1) × 100%` đo chênh lệch của cả lượt train, gồm tính mixer, tạo mục tiêu đội và phần thời gian môi trường. Chưa đo được tỷ lệ này trên GPU.
-- Chênh lệch QMIX và VDN trong bốn lượt mới ước lượng ảnh hưởng của thay đổi cách gộp và mục tiêu đội khi quy trình huấn luyện giữ giống nhau. Kết quả đấu với checkpoint của đồng đội cho biết hiệu năng tương đối. Checkpoint đó không kèm log huấn luyện, nên chênh lệch còn lại chưa đủ để định lượng riêng ảnh hưởng của quy trình.
+Mỗi chênh lệch giữa hai thuật toán được so với chênh lệch tuyệt đối giữa hai seed của từng thuật toán.
+
+| Chỉ số Hard | VDN TB | QMIX TB | QMIX − VDN | Δ seed VDN | Δ seed QMIX | Kết luận theo ngưỡng hai seed |
+| --- | --- | --- | --- | --- | --- | --- |
+| S heuristic | 0.813 | 0.778 | -0.035 | 0.019 | 0.145 | Không phân biệt được |
+| S bot | 0.858 | 0.737 | -0.121 | 0.044 | 0.217 | Không phân biệt được |
+| S base | 0.941 | 0.914 | -0.027 | 0.014 | 0.049 | Không phân biệt được |
+| Đỏ thắng v01_mappo | 39.0% | 52.0% | 13.0 điểm % | 70.0 điểm % | 20.0 điểm % | Không phân biệt được |
+| Đỏ thắng v02_vdn | 51.0% | 55.0% | 4.0 điểm % | 26.0 điểm % | 66.0 điểm % | Không phân biệt được |
+| Đỏ thắng v00a_qmix | 94.0% | 87.0% | -7.0 điểm % | 8.0 điểm % | 18.0 điểm % | Không phân biệt được |
+
+VDN trung bình **0.90 ms/bước**, QMIX **0.93 ms/bước**. Tỉ số QMIX/VDN là **1.034×** (+3.4%). Thời gian tính trên cả hai stage gồm tương tác môi trường, cập nhật trọng số và thời gian xuất policy.
+
+VDN và QMIX mới dùng chung quy trình huấn luyện, nên chênh lệch giữa chúng ước lượng ảnh hưởng của thay đổi cách gộp và mục tiêu đội. Kết quả với QMIX đồng đội cho biết hiệu năng tương đối. Checkpoint đồng đội thiếu log huấn luyện để định lượng riêng ảnh hưởng của quy trình.
+
+## Đấu chéo Hard
+
+Mỗi cặp chơi 50 trận cho mỗi chiều. Hai cột thắng lấy theo đội cầm đỏ trong từng chiều.
+
+| Mô hình A | Mô hình B | A đỏ thắng | B đỏ thắng | S khi A đỏ | S khi B đỏ |
+| --- | --- | --- | --- | --- | --- |
+| VDN seed 1 | VDN seed 2 | 58% | 68% | 0.568 | 0.651 |
+| VDN seed 1 | QMIX seed 1 | 54% | 22% | 0.553 | 0.291 |
+| VDN seed 1 | QMIX seed 2 | 24% | 44% | 0.280 | 0.451 |
+| VDN seed 2 | QMIX seed 1 | 86% | 12% | 0.810 | 0.180 |
+| VDN seed 2 | QMIX seed 2 | 90% | 18% | 0.839 | 0.224 |
+| QMIX seed 1 | QMIX seed 2 | 42% | 42% | 0.433 | 0.435 |
+
+Trong 400 trận VDN gặp QMIX, tính cả hai phía, VDN thắng **69.0%**, QMIX thắng **29.5%** và hòa **1.5%**. Đây là kết quả trực tiếp của bốn checkpoint. Phần so sánh theo ngưỡng hai seed ở trên dùng các đối thủ chung.
+
+[Notebook đấu chéo](https://www.kaggle.com/code/tung12122006/bz-step-v09-cross)
+
+## Subtask A
+
+Tỉ lệ thắng khi cầm đỏ theo seed chính thức.
+
+| Mô hình | E→E random | E→E base | E→H random | E→H base | H→H random | H→H base | Checkpoint Easy / Hard |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| VDN seed 1 | 100% | 75% | 100% | 80% | 100% | 100% | average / average |
+| VDN seed 2 | 100% | 100% | 100% | 100% | 100% | 100% | final / average |
+| QMIX seed 1 | 100% | 80% | 100% | 72% | 100% | 98% | final / final |
+| QMIX seed 2 | 100% | 100% | 100% | 100% | 100% | 100% | average / average |
 
 ## Kiểm tra CPU
 
