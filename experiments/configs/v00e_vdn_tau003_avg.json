@@ -1,9 +1,11 @@
 {
   "id": "v00e_vdn_tau003_avg",
   "algo": "vdn",
-  "parent": null,
+  "parent": "v00d_vdn_hard35_old",
   "summary": "VDN τ0.03 liên tục, bản trung bình trọng số (nhánh VDN, giai_doan_3/tau003)",
-  "changes": [],
+  "changes": [
+    "V tập trung, Munchausen τ=0,03, Easy 20 phút → Hard 30 phút; lấy bản trung bình"
+  ],
   "commands": [],
   "train_minutes_total": null,
   "within_60min": null,
@@ -12,5 +14,14 @@
   "results_dir": null,
   "status": "pool",
   "verdict": "Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league.",
-  "headline": {}
+  "headline": {},
+  "line": "vdn",
+  "order": 2,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "Bản cũ yếu khi gặp bot; thử nghiệm trung gian Munchausen τ=0,1 sụp trên Easy.",
+  "next": "Chọn τ=0,03 và kiểm tra lại checkpoint trong lượt nộp v02.",
+  "compare": []
 }

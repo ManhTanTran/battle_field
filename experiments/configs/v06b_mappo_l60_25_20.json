@@ -17,11 +17,35 @@
   "weights": null,
   "results_dir": "experiments/results/v06b_mappo_l60_25_20",
   "status": "rejected",
-  "verdict": "League từ snapshot làm yếu đi: s1 thắng bản sau league 84%.",
+  "verdict": "Bản trung bình chỉ thắng v04b 31% gộp. Snapshot s1 cầm đỏ thắng bản cuối 84% và thắng bản trung bình 82%.",
   "headline": {
     "heur_S": 0.915,
     "base_S": 0.968,
     "h2h_vs_v01": 0.28,
     "candidate": "/hard_avg"
-  }
+  },
+  "line": "mappo",
+  "order": 12,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "Cần đo phương án dành nhiều phút hơn cho league trong 60 phút.",
+  "next": "Dùng lịch 30 + 15 phút của v06a làm mốc cho v08.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v06b_mappo_l60_25_20/giai_dau.json",
+      "cand_row": "/candidates/~1hard_avg/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1hard_avg",
+      "note": "Giải đấu cũ"
+    },
+    {
+      "vs": "v04b_mappo_league",
+      "file": "experiments/results/v06b_mappo_l60_25_20/giai_dau.json",
+      "cand_row": "/candidates/~1hard_avg/rows/~1lb",
+      "opp_row": "/candidates/~1lb/rows/~1hard_avg",
+      "note": "Giải đấu cũ"
+    }
+  ]
 }

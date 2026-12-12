@@ -23,5 +23,22 @@
     "base_S": 0.95,
     "h2h_vs_v01": 0.0,
     "candidate": "/hard_avg"
-  }
+  },
+  "line": "mappo",
+  "order": 5,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "Cần đa dạng hóa đối thủ khi train v01.",
+  "next": "Tăng tỷ lệ learner cầm đỏ trong các trận bot/bản cũ ở v03b.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v03a_mappo_bots/giai_dau.json",
+      "cand_row": "/candidates/~1hard_avg/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1hard_avg",
+      "note": "Giải đấu cũ"
+    }
+  ]
 }

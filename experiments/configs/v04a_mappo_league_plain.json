@@ -17,11 +17,28 @@
   "weights": null,
   "results_dir": "experiments/results/v04a_mappo_league_plain",
   "status": "over_budget",
-  "verdict": "Thắng v01 62% nhưng mất nhiều quân trước base (47%). Kém v04b.",
+  "verdict": "Đối đầu v01 tốt hơn trong lượt đã đo; v04b thắng đối đầu nhưng S heuristic của v04a cao hơn.",
   "headline": {
     "heur_S": 0.923,
     "base_S": 0.951,
     "h2h_vs_v01": 0.62,
     "candidate": "/hard"
-  }
+  },
+  "line": "mappo",
+  "order": 7,
+  "init_from": "v01_mappo",
+  "train_seeds": [
+    1
+  ],
+  "problem": "Cần đối thủ đa dạng hơn checkpoint của chính lần train v01.",
+  "next": "Thêm bot và thưởng giữ quân ở v04b.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v04a_mappo_league_plain/giai_dau.json",
+      "cand_row": "/candidates/~1hard/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1hard",
+      "note": "Giải đấu cũ"
+    }
+  ]
 }

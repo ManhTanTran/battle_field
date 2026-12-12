@@ -3,7 +3,9 @@
   "algo": "mappo",
   "parent": null,
   "summary": "MAPPO Hard 35 phút từ đầu, lần chạy trước bản nộp (nhánh MAPPO, mappo/rieng)",
-  "changes": [],
+  "changes": [
+    "Hard 35 phút và Easy 20 phút, huấn luyện riêng từ đầu"
+  ],
   "commands": [],
   "train_minutes_total": null,
   "within_60min": null,
@@ -12,5 +14,14 @@
   "results_dir": null,
   "status": "pool",
   "verdict": "Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league.",
-  "headline": {}
+  "headline": {},
+  "line": "mappo",
+  "order": 1,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "Cần một mốc self-play Hard.",
+  "next": "Thử chuyển trọng số Easy sang Hard ở v00b.",
+  "compare": []
 }

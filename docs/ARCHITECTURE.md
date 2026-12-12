@@ -4,7 +4,7 @@
 
 1. **`bzrl/`: mã lõi dùng chung.** Thuật toán (`methods/`), môi trường (`env/`), đối thủ không học (`baselines/`), đánh giá (`eval/`).
    Các phiên bản **không chép code**: mọi ý tưởng mới được thêm vào lõi dưới dạng **tuỳ chọn mặc định tắt**, nên bản đã nộp vẫn tái lập y nguyên.
-2. **`experiments/`: mỗi lần thử là một phiên bản** (`configs/<id>.json`) với số liệu riêng (`results/<id>/`) và một bảng so sánh chung (`LEADERBOARD.md`).
+2. **`experiments/`: cấu hình và số liệu của từng phiên bản.** Hai báo cáo tự sinh dùng chung cấu hình và số liệu đã lưu. [Leaderboard](../experiments/LEADERBOARD.md) · [Tiến trình](TIEN_TRINH_THI_NGHIEM.md)
 3. **`submissions/`: bài nộp đóng băng.** Notebook nộp Subtask A được sinh từ bố cục `src/` cũ; không sửa lại sau khi nộp.
 
 ## Tuỳ chọn train (đặt `key=value` sau lệnh `python -m bzrl.methods.mappo setting phút out.pt seed`)
@@ -22,24 +22,32 @@
 
 ## Định danh phiên bản
 
-`vNN[a-z]_<algo>_<ý tưởng>`: `NN` tăng theo thời gian, chữ cái là biến thể cùng đợt (ví dụ `v08a_mappo_lg1`, `v08b_mappo_lg3`).
-Trường `parent` trong config chỉ phiên bản mà nó sửa đổi từ đó, `changes` liệt kê đúng các khác biệt.
+`vNN[a-z]_<algo>_<ý tưởng>` là ID của các phiên bản chính. `x01a–c` thuộc nghiên cứu MAPPO + heuristic dùng code và giao thức riêng.
 
-Trạng thái: `adopted` (đã nộp), `candidate` (ứng viên, làm đối chứng trong benchmark), `rejected`, `over_budget` (vượt 60 phút), `pool` (mô hình cũ làm đối thủ).
+| Trường | Ý nghĩa |
+|---|---|
+| `line`, `order` | Dòng `mappo`, `vdn`, `qmix` hoặc `mappo_heuristic` và thứ tự duy nhất trong dòng. |
+| `parent` | ID của phiên bản cung cấp ý tưởng hoặc đối chứng trước/sau. Có thể thuộc dòng khác. |
+| `init_from` | ID cung cấp checkpoint khởi tạo. Dùng `null` khi train từ đầu hoặc không có thông tin về nguồn khởi tạo. Chuyển Easy → Hard và snapshot trong chính lần chạy được mô tả trong `changes`. |
+| `problem`, `changes`, `verdict`, `next` | Vấn đề cần giải quyết, thay đổi đã thử, quyết định sau đánh giá và hướng tiếp theo. |
+| `train_seeds` | Seed đã ghi nhận. Danh sách cho lượt train cùng pipeline, ánh xạ theo map cho nghiên cứu x01. |
+| `compare` | Danh sách đối đầu. `vs` là ID đối thủ, `file` là đường dẫn JSON tính từ gốc repo, `cand_row` và `opp_row` trỏ tới hàng mô hình cầm đỏ và hàng đối thủ cầm đỏ. `note` ghi giao thức. Dùng JSON Pointer, với `~1` cho dấu gạch chéo trong tên hàng. Dùng `tệp.json#/…` nếu lượt đảo phe nằm ở tệp cùng thư mục. `opp_row: null` ghi nhận lượt một chiều. |
+
+`adopted` là bản đã nộp, `candidate` là ứng viên, `rejected` là bản loại và `over_budget` là bản vượt 60 phút. `pool` giữ checkpoint cũ làm đối chứng. `ablation` ghi lượt đối chứng có chủ đích. `planned` ghi phương án chưa chạy và thời gian dự kiến.
 
 ## Quy trình thêm một ý tưởng
 
 1. Nếu cần code mới: thêm vào `bzrl/` như một tuỳ chọn **mặc định tắt**, chạy thử nhanh trên máy (`n_envs=4`, vài chục giây).
-2. Tạo `experiments/configs/<id>.json` (chép từ phiên bản cha), ghi `summary`, `changes`, `commands`, `train_minutes_total`, `within_60min`.
+2. Tạo `experiments/configs/<id>.json`, ghi dòng và thứ tự, ID bản trước, nguồn khởi tạo, vấn đề, thay đổi, lệnh và ngân sách.
 3. `python experiments/run.py <id>`: train trên Kaggle GPU, rồi `benchmark.py` chạy ngay trong notebook, kết quả về `experiments/results/<id>/benchmark.json`.
-4. `python experiments/leaderboard.py`: bảng so sánh cập nhật với mọi phiên bản và baseline.
-5. Ghi `status` và `verdict` vào config, chạy lại `leaderboard.py`, commit config + results (+ `models/<id>/` nếu giữ trọng số).
+4. Sau khi đo, ghi `compare`, `status`, `verdict` và `next` bằng kết quả đã lưu. Thiếu cặp đấu thì hiển thị “chưa đo”.
+5. Chạy `python experiments/timeline.py` và `python experiments/leaderboard.py` để kiểm tra tham chiếu và sinh lại hai báo cáo.
 
 ## Benchmark chuẩn (`experiments/benchmark.py`)
 
 - Mô hình cầm **đỏ** trên Hard (như Subtask B), 50 trận mỗi cặp, seed riêng 76_000_000 trở đi (không dùng seed chấm).
 - Đối thủ: 3 bot (rush, hold3, retreat) + 5 heuristic + base policy (tuỳ chọn, chỉ tham khảo) + mọi phiên bản `adopted`/`candidate`
-  (thêm `pool` với `--pool`), đấu cả hai phía.
+  (thêm `pool` với `--pool`), đấu cả hai phía. Chọn đối chứng ablation bằng `--refs` tường minh. `run.py` dùng `benchmark_refs` của config cho v09, gồm cả khi thực thi phương án v09e sau này.
 - Điểm một cặp: S = 0.8 (W + 0.5 D) + 0.2 (kill% − death% + 100)/200.
 - Lưu ý từ thí nghiệm: base policy yếu hơn nhiều so với mô hình học được (một bản sụp vẫn thắng base 100%), nên đối đầu với
   các phiên bản khác và heuristic phân biệt tốt hơn; kết quả giữa hai mô hình học được dao động mạnh theo seed (±10% với 30–50 trận).

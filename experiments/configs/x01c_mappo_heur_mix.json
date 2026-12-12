@@ -1,0 +1,29 @@
+{
+  "id": "x01c_mappo_heur_mix",
+  "algo": "mappo",
+  "line": "mappo_heuristic",
+  "order": 3,
+  "parent": "x01a_mappo_heur_fixed",
+  "init_from": null,
+  "train_seeds": {
+    "easy": 123,
+    "hard": 456
+  },
+  "summary": "50% heuristic, 50% snapshot self-play",
+  "changes": [
+    "50% heuristic, 50% snapshot self-play"
+  ],
+  "commands": [],
+  "train_minutes_total": 54.85,
+  "within_60min": true,
+  "kaggle_slug": null,
+  "weights": "models/mappo_heuristic_study/mix_50_50_hard.pt",
+  "weights_easy": "models/mappo_heuristic_study/mix_50_50_easy.pt",
+  "results_dir": "experiments/results/mappo_heuristic_study/mix_50_50",
+  "status": "ablation",
+  "problem": "Bản fixed chỉ gặp một đối thủ trong train.",
+  "verdict": "Điểm Hard chính thức và bổ sung giảm so với fixed trước Staff Base.",
+  "next": "Đối chiếu riêng mức hạ quân và mất quân trước khi đổi tỷ lệ trộn.",
+  "compare": [],
+  "headline": {}
+}

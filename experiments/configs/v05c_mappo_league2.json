@@ -18,11 +18,35 @@
   "weights": "models/v05c_mappo_league2/hard.pt",
   "results_dir": "experiments/results/v05c_mappo_league2",
   "status": "over_budget",
-  "verdict": "Mạnh nhất: thắng v04b 94% (v04b thắng lại 14%), thắng v01 94%. Mất nhiều quân hơn trước base (76%).",
+  "verdict": "Mạnh nhất trong chuỗi đối đầu nội bộ đã đo, vượt giờ. Thắng v04b 94% khi đỏ, thắng 82% khi xanh (v04b thắng lại 14%, hòa 4%). Mất 75,7% quân trước base trong giải riêng.",
   "headline": {
     "heur_S": 0.928,
     "base_S": 0.924,
     "h2h_vs_v01": 0.94,
     "candidate": "/hard_avg"
-  }
+  },
+  "line": "mappo",
+  "order": 9,
+  "init_from": "v04b_mappo_league",
+  "train_seeds": [
+    1
+  ],
+  "problem": "v04b còn yếu trước một số checkpoint cũ và lấy mẫu league cố định.",
+  "next": "Thử đổi tỷ lệ phe với v05d song song; rút thời gian với v06.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v05c_mappo_league2/giai_dau.json",
+      "cand_row": "/candidates/~1hard_avg/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1hard_avg",
+      "note": "Giải đấu cũ"
+    },
+    {
+      "vs": "v04b_mappo_league",
+      "file": "experiments/results/v05c_mappo_league2/giai_dau.json",
+      "cand_row": "/candidates/~1hard_avg/rows/~1lb",
+      "opp_row": "/candidates/~1lb/rows/~1hard_avg",
+      "note": "Giải đấu cũ"
+    }
+  ]
 }

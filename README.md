@@ -4,6 +4,7 @@ Train hai thuật toán MARL bằng self-play cho bài MAgent Battle-Zones. Base
 không dùng để train, khởi tạo hay chọn checkpoint. Mỗi notebook train tối đa **60 phút** (cả Easy và Hard).
 
 - **Bảng so sánh mọi phiên bản:** [`experiments/LEADERBOARD.md`](experiments/LEADERBOARD.md)
+- **Tiến trình và đối đầu theo phe:** [`docs/TIEN_TRINH_THI_NGHIEM.md`](docs/TIEN_TRINH_THI_NGHIEM.md)
 - **Kiến trúc mã và cách thêm một phiên bản mới:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - **Kế hoạch và nhật ký thí nghiệm phần B:** [`docs/KE_HOACH_PHAN_B.md`](docs/KE_HOACH_PHAN_B.md)
 
@@ -31,6 +32,7 @@ battle_field/
 │   ├── run.py                    #   Train một phiên bản trên Kaggle GPU + benchmark chuẩn, tải kết quả về
 │   ├── benchmark.py              #   Benchmark chuẩn: cùng đối thủ, cùng seed cho mọi phiên bản
 │   ├── leaderboard.py            #   Sinh LEADERBOARD.md từ configs + results
+│   ├── timeline.py               #   Sinh tiến trình và tính đối đầu theo phe từ JSON đã lưu
 │   └── LEADERBOARD.md            #   Bảng so sánh (tự sinh)
 │
 ├── models/<id>/                  # Trọng số TorchScript theo phiên bản (xem models/README.md)
@@ -60,18 +62,18 @@ battle_field/
 Policy đề cử phần B: **`mappo_hard.pt`** (S_B xem trước với base 0,974; VDN 0,957). Phần B: trong ô cấu hình của notebook chỉ đặt
 `POLICY_PATHS` và `BASELINE_PATHS`, notebook bỏ qua train và ghi `results_B.json`.
 
-## 3. Lịch sử phiên bản (tóm tắt; đầy đủ ở `experiments/LEADERBOARD.md`)
+## 3. Các mốc thí nghiệm
 
-| Phiên bản | Ý tưởng | ≤ 60' | Thắng v01 (đỏ) | Kết luận |
-|---|---|---|---|---|
-| `v01_mappo` | Self-play + bản cũ | ✔ | — | **Đã nộp** |
-| `v02_vdn` | VDN soft-Q liên tục Easy → Hard | ✔ | — | **Đã nộp** |
-| `v03a/b` | Thêm bot heuristic vào train, thưởng giữ quân | ✔ | 0% | Quá chuyên biệt cho bot |
-| `v04a/b` | Train tiếp v01 với league 5 mô hình cũ | ✘ | 62% / 84% | League có hiệu quả, nhưng vượt giờ |
-| `v05c/d` | League vòng 2, 9 thành viên, PFSP | ✘ | 94% / 74% | Mạnh nhất, vượt giờ |
-| `v06a/b` | 60': league từ snapshot của chính nó | ✔ | — | Không thêm gì |
-| `v07a/b` | 60': 2–3 lần train song song | ✔ | ≤ 57% | Máy 4 CPU, mỗi bản chậm một nửa |
-| `v08a/b` | 60': 30' từ đầu + 15' league 1 / 3 mô hình cũ | ✔ | 48% / **80%** | `v08b` là ứng viên (cần lặp seed) |
+| Mốc | Thay đổi và kết quả |
+|---|---|
+| `v01_mappo`, `v02_vdn` | Hai bản đã nộp. MAPPO train riêng trên mỗi map, VDN nối tiếp Easy → Hard. |
+| `v04a/b` → `v05c` | Mở rộng league và dùng PFSP. v05c thắng v04b 88% qua hai phe trong giải đã lưu, nhưng mất 125,3 phút. |
+| `v06a/b` | Đưa league snapshot về 60 phút. Hai bản thắng v04b lần lượt 60% và 31% gộp. Khi cầm đỏ trước v01, hai bản thắng 86% và 28%. |
+| `v08b` | Ứng viên trong 60 phút. Thắng v01 80% gộp trong giải cũ và 69% khi đo lại trên T4. Một seed, checkpoint league từ ngoài notebook. |
+| `v09a–d` | Đối chứng VDN và QMIX cùng lịch train ở hai seed. VDN thắng 69% trong 400 trận giữa bốn checkpoint. |
+| `v09e`, `x01a–c` | v09e dự kiến kiểm tra `own_loss=0`. x01a–c là nghiên cứu MAPPO + heuristic cùng Staff Base, có giao thức riêng. |
+
+[Xem từng phiên bản, số trận theo phe, Wilson 95% và nguồn JSON](docs/TIEN_TRINH_THI_NGHIEM.md).
 
 ## 4. Cài đặt và chạy
 
@@ -89,6 +91,7 @@ python experiments/benchmark.py v01_mappo --n 50 --base /duong/dan/base_policy_h
 python experiments/qmix_arena.py --quick                                # QMIX Hard gặp attack/defense, 1 trận mỗi phe
 python experiments/run.py <id>                                          # train + benchmark trên Kaggle GPU
 python experiments/leaderboard.py                                       # cập nhật bảng so sánh
+python experiments/timeline.py                                          # cập nhật tiến trình từ kết quả đã lưu
 ```
 
 Đấu trường QMIX lưu kết quả theo phe và SHA-256 checkpoint trong `experiments/results/v00a_qmix/`.

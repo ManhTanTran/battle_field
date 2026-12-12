@@ -15,11 +15,42 @@
   "weights": "models/v09d_qmix_s2/hard.pt",
   "weights_easy": "models/v09d_qmix_s2/easy.pt",
   "results_dir": "experiments/results/v09d_qmix_s2",
-  "status": "candidate",
-  "verdict": "Đã đánh giá trong ablation VDN–QMIX.",
+  "status": "ablation",
+  "verdict": "Chênh lệch theo seed lớn, chưa có kết luận về lợi thế thuật toán trước đối thủ chung.",
   "benchmark_refs": [
     "v01_mappo",
     "v02_vdn",
     "v00a_qmix"
+  ],
+  "line": "qmix",
+  "order": 3,
+  "init_from": null,
+  "train_seeds": [
+    2
+  ],
+  "problem": "Một lần QMIX cùng pipeline chưa phản ánh độ nhạy theo seed.",
+  "next": "Lặp thêm seed để kiểm tra độ ổn định của mixer.",
+  "compare": [
+    {
+      "vs": "v02_vdn",
+      "file": "experiments/results/v09d_qmix_s2/benchmark.json",
+      "cand_row": "/h2h/v02_vdn/red",
+      "opp_row": "/h2h/v02_vdn/blue",
+      "note": "Benchmark chuẩn T4"
+    },
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v09d_qmix_s2/benchmark.json",
+      "cand_row": "/h2h/v01_mappo/red",
+      "opp_row": "/h2h/v01_mappo/blue",
+      "note": "Benchmark chuẩn T4"
+    },
+    {
+      "vs": "v09b_vdn_rerun_s2",
+      "file": "experiments/results/v09_cross/benchmark.json",
+      "cand_row": "/pairs/4/blue",
+      "opp_row": "/pairs/4/red",
+      "note": "Đấu chéo, cùng seed train 2"
+    }
   ]
 }

@@ -3,7 +3,9 @@
   "algo": "mappo",
   "parent": "v07a_mappo_pop2",
   "summary": "3 lần train Hard song song × 40 phút",
-  "changes": [],
+  "changes": [
+    "Chạy 3 lượt Hard song song, mỗi lượt 40 phút"
+  ],
   "commands": [
     "(python -m bzrl.methods.mappo hard 40 p1.pt 1 & python -m bzrl.methods.mappo hard 40 p2.pt 2 & python -m bzrl.methods.mappo hard 40 p3.pt 3 & wait)"
   ],
@@ -13,11 +15,30 @@
   "weights": null,
   "results_dir": "experiments/results/v07b_mappo_pop3",
   "status": "rejected",
-  "verdict": "Mỗi bản chỉ ~1.3M bước; yếu hẳn, một bản sụp (heur S 0.12) nhưng vẫn thắng base 100% → base quá yếu để so sánh.",
+  "verdict": "Không có đấu trực tiếp với v07a. Bản được ghi trong bảng thắng v01 5% gộp; một checkpoint có S heuristic khoảng 0,12 dù vẫn thắng base 100%.",
   "headline": {
     "heur_S": 0.91,
     "base_S": null,
     "h2h_vs_v01": 0.07,
     "candidate": "/p1_avg"
-  }
+  },
+  "line": "mappo",
+  "order": 14,
+  "init_from": null,
+  "train_seeds": [
+    1,
+    2,
+    3
+  ],
+  "problem": "Chưa rõ tăng số seed song song có tìm được checkpoint mạnh hơn.",
+  "next": "Ưu tiên track league một lần chạy ở v08.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v07b_mappo_pop3/giai_dau.json",
+      "cand_row": "/candidates/~1p1_avg/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1p1_avg",
+      "note": "Giải đấu cũ"
+    }
+  ]
 }

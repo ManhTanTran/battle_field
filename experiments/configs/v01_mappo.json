@@ -1,9 +1,11 @@
 {
   "id": "v01_mappo",
   "algo": "mappo",
-  "parent": null,
+  "parent": "v00c_mappo_chain_run2",
   "summary": "MAPPO self-play (75% tự đấu, 25% bản cũ), train riêng Hard 35 + Easy 20 phút từ đầu",
-  "changes": [],
+  "changes": [
+    "Quay về công thức train riêng của v00a"
+  ],
   "commands": [
     "python -m bzrl.methods.mappo hard 35 mappo_hard.pt 1",
     "python -m bzrl.methods.mappo easy 20 mappo_easy.pt 1"
@@ -22,5 +24,22 @@
     "base_death": 25.6,
     "h2h_vs_v01": null,
     "note": "base = đánh giá chính thức H→H 50 trận; heur = 50 trận/heuristic (bz-step6-giai-dau)"
-  }
+  },
+  "line": "mappo",
+  "order": 4,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "v00c thua v00a khoảng 79% số trận đối đầu dù điểm gặp base cao.",
+  "next": "Giữ v01 làm mốc; thử bot (v03a), league (v04a) và nhiều seed song song (v07a).",
+  "compare": [
+    {
+      "vs": "v00a_mappo_hard35_old",
+      "file": "experiments/results/v05c_mappo_league2/cheo.json",
+      "cand_row": "/candidates/mappo_chinh_thuc~1hard/rows/mappo_rieng_cu~1hard",
+      "opp_row": null,
+      "note": "Chỉ có lượt v01 cầm đỏ trong phép đo này"
+    }
+  ]
 }

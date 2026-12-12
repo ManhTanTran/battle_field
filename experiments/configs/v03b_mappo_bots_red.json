@@ -15,11 +15,28 @@
   "weights": null,
   "results_dir": "experiments/results/v03b_mappo_bots_red",
   "status": "rejected",
-  "verdict": "Giỏi trước bot/base (giảm tử vong 10–20 điểm) nhưng thua v01 100% cả hai phía: quá chuyên biệt cho đối thủ kịch bản.",
+  "verdict": "Điểm trước bot viết tay và base cao hơn v03a trong hai giải dùng cùng giao thức; chưa có đấu trực tiếp v03a. Thua v01 cả 100 trận.",
   "headline": {
     "heur_S": 0.927,
     "base_S": 0.987,
     "h2h_vs_v01": 0.0,
     "candidate": "/hard"
-  }
+  },
+  "line": "mappo",
+  "order": 6,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "v03a yếu khi đánh giá cầm đỏ và thua v01.",
+  "next": "Thử league cố định từ v01 ở nhánh v04.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v03b_mappo_bots_red/giai_dau.json",
+      "cand_row": "/candidates/~1hard/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1hard",
+      "note": "Giải đấu cũ"
+    }
+  ]
 }

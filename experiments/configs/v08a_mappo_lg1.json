@@ -16,11 +16,28 @@
   "weights": null,
   "results_dir": "experiments/results/v08a_mappo_lg1",
   "status": "rejected",
-  "verdict": "League 1 mô hình: bản sau league thua s1 (s1 thắng 75%), vẫn thua v00a.",
+  "verdict": "Bản trung bình thua snapshot s1 trong cùng lượt, chưa có đối đầu với v06a bản cuối.",
   "headline": {
     "heur_S": 0.888,
     "base_S": null,
     "h2h_vs_v01": 0.48,
     "candidate": "/hard_avg"
-  }
+  },
+  "line": "mappo",
+  "order": 15,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "League snapshot của v06a chỉ cải thiện ít so với s1.",
+  "next": "Đối chiếu nhánh dùng 3 đối thủ league ở v08b.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v08a_mappo_lg1/giai_dau.json",
+      "cand_row": "/candidates/~1hard_avg/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1hard_avg",
+      "note": "Giải đấu cũ"
+    }
+  ]
 }

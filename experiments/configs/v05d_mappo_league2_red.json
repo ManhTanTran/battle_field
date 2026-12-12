@@ -15,11 +15,35 @@
   "weights": null,
   "results_dir": "experiments/results/v05d_mappo_league2_red",
   "status": "rejected",
-  "verdict": "Thua v05c (c thắng 67.5%, d thắng 27.5%); gần như thua sạch v00a. Cầm đỏ nhiều hơn không có lợi.",
+  "verdict": "Train song song từ v04b. Trong đấu chéo với v05c, v05d thắng 27,5% khi đỏ và 30% khi xanh. Trước v00a chỉ thắng 7,5% khi đỏ trong lượt cục bộ.",
   "headline": {
     "heur_S": 0.927,
     "base_S": 0.926,
     "h2h_vs_v01": 0.74,
     "candidate": "/hard_avg"
-  }
+  },
+  "line": "mappo",
+  "order": 10,
+  "init_from": "v04b_mappo_league",
+  "train_seeds": [
+    1
+  ],
+  "problem": "v05c chưa tách ảnh hưởng của tỷ lệ learner cầm đỏ.",
+  "next": "Giữ v05c làm đối chứng, ưu tiên ngân sách ở v06.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v05d_mappo_league2_red/giai_dau.json",
+      "cand_row": "/candidates/~1hard_avg/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1hard_avg",
+      "note": "Giải đấu cũ"
+    },
+    {
+      "vs": "v05c_mappo_league2",
+      "file": "experiments/results/v05c_mappo_league2/local/cheo_cd.json",
+      "cand_row": "/candidates/~1d_avg/rows/~1c_avg",
+      "opp_row": "/candidates/~1c_avg/rows/~1d_avg",
+      "note": "Đấu chéo cục bộ"
+    }
+  ]
 }

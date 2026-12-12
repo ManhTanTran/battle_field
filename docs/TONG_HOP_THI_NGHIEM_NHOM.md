@@ -1,5 +1,9 @@
 # Luồng cải tiến trên Hard: QMIX → VDN → MAPPO
 
+**QMIX → VDN → MAPPO là thứ tự trình bày.** Quan hệ giữa các lần chạy và kết quả theo từng phe nằm trong [tiến trình thí nghiệm](TIEN_TRINH_THI_NGHIEM.md).
+
+Trong ablation v09, VDN và QMIX dùng cùng lịch Easy 20 → Hard 30 phút. Hai lượt chạy lại VDN thắng v01 khi cầm đỏ lần lượt 4% và 74%. Qua nhóm đối thủ chung, mức chênh giữa hai thuật toán nằm trong dao động quan sát được giữa các seed. Trong 400 trận đấu chéo, VDN thắng 69%, QMIX thắng 29,5% và hòa 1,5% với bốn checkpoint đã thử. [Báo cáo ablation](ABLATION_VDN_QMIX.md) · [JSON đấu chéo](../experiments/results/v09_cross/benchmark.json)
+
 Dùng **QMIX Hard của đồng đội làm mốc**, thử xem cấu hình **VDN Hard** cải thiện ở đâu, rồi đối chiếu với **MAPPO Hard**. Đây là thứ tự trình bày kết quả. Mỗi bước dùng một checkpoint riêng; tài liệu hiện có chưa xác nhận thứ tự phát triển của ba mô hình. [PR #1](https://github.com/ManhTanTran/battle_field/pull/1)
 
 ## 1. QMIX Hard: mốc ban đầu

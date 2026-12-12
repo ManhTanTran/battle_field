@@ -1,9 +1,11 @@
 {
   "id": "v02_vdn",
   "algo": "vdn",
-  "parent": null,
+  "parent": "v00e_vdn_tau003_avg",
   "summary": "VDN soft-Q τ0.03 + Munchausen + V tập trung, liên tục Easy 20 → Hard 30 phút",
-  "changes": [],
+  "changes": [
+    "Giữ lịch Easy 20 → Hard 30 và τ=0,03; chọn checkpoint bằng bot"
+  ],
   "commands": [
     "python -m bzrl.methods.vdn easy,hard 20,30 vdn_easy.pt,vdn_hard.pt 1 temperature=0.03"
   ],
@@ -20,5 +22,14 @@
     "base_win": 1.0,
     "base_death": 39.8,
     "note": "base = đánh giá chính thức H→H; heur = 50 trận/heuristic"
-  }
+  },
+  "line": "vdn",
+  "order": 3,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "Cần huấn luyện và chọn checkpoint riêng cho lượt nộp.",
+  "next": "Chạy lại v02 ở hai seed và dùng cùng quy trình làm đối chứng QMIX.",
+  "compare": []
 }

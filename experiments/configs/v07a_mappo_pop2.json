@@ -3,7 +3,9 @@
   "algo": "mappo",
   "parent": "v01_mappo",
   "summary": "2 lần train Hard song song × 40 phút (seed 1, 2), chọn bản tốt nhất",
-  "changes": [],
+  "changes": [
+    "Chạy 2 lượt Hard song song, mỗi lượt 40 phút"
+  ],
   "commands": [
     "(python -m bzrl.methods.mappo hard 40 p1.pt 1 & python -m bzrl.methods.mappo hard 40 p2.pt 2 & wait)"
   ],
@@ -13,11 +15,29 @@
   "weights": null,
   "results_dir": "experiments/results/v07a_mappo_pop2",
   "status": "rejected",
-  "verdict": "Máy Kaggle 4 CPU: mỗi bản chậm ~1/2 (1.7–2.1M bước); ngang v01, không hơn.",
+  "verdict": "Điểm đối đầu với v01 chưa phân biệt được ở 30 trận mỗi phía. Hai lượt chia sẻ 4 CPU.",
   "headline": {
     "heur_S": 0.917,
     "base_S": null,
     "h2h_vs_v01": 0.57,
     "candidate": "/p1_avg"
-  }
+  },
+  "line": "mappo",
+  "order": 13,
+  "init_from": null,
+  "train_seeds": [
+    1,
+    2
+  ],
+  "problem": "Một lượt v01 chưa phản ánh độ biến động theo seed.",
+  "next": "Tăng từ 2 lên 3 lượt song song ở v07b.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v07a_mappo_pop2/giai_dau.json",
+      "cand_row": "/candidates/~1p1_avg/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1p1_avg",
+      "note": "Giải đấu cũ"
+    }
+  ]
 }

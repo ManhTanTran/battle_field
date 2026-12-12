@@ -1,0 +1,29 @@
+{
+  "id": "x01a_mappo_heur_fixed",
+  "algo": "mappo",
+  "line": "mappo_heuristic",
+  "order": 1,
+  "parent": null,
+  "init_from": null,
+  "train_seeds": {
+    "easy": 123,
+    "hard": 456
+  },
+  "summary": "Heuristic cố định, tắt mask",
+  "changes": [
+    "Heuristic cố định, tắt mask"
+  ],
+  "commands": [],
+  "train_minutes_total": 54.85,
+  "within_60min": true,
+  "kaggle_slug": null,
+  "weights": "models/mappo_heuristic_study/fixed_hard.pt",
+  "weights_easy": "models/mappo_heuristic_study/fixed_easy.pt",
+  "results_dir": "experiments/results/mappo_heuristic_study/fixed",
+  "status": "ablation",
+  "problem": "Cần mốc cho nghiên cứu train với heuristic trong code riêng.",
+  "verdict": "Mốc ablation của nghiên cứu song song.",
+  "next": "Dùng làm đối chứng cho bật mask và trộn đối thủ.",
+  "compare": [],
+  "headline": {}
+}

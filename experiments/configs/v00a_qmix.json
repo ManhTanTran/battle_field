@@ -3,7 +3,9 @@
   "algo": "qmix",
   "parent": null,
   "summary": "Checkpoint QMIX Hard và Easy của nhóm, dùng làm đối thủ đánh giá.",
-  "changes": [],
+  "changes": [
+    "Checkpoint Easy/Hard do đồng đội cung cấp; log và seed train chưa có"
+  ],
   "commands": [],
   "train_minutes_total": null,
   "within_60min": null,
@@ -13,5 +15,12 @@
   "results_dir": "experiments/results/v00a_qmix",
   "status": "pool",
   "verdict": "Dùng để đánh giá. Chưa có log hoặc thời gian huấn luyện.",
-  "headline": {}
+  "headline": {},
+  "line": "qmix",
+  "order": 1,
+  "init_from": null,
+  "train_seeds": null,
+  "problem": "Cần mốc QMIX của đồng đội để đối chiếu checkpoint.",
+  "next": "Tạo QMIX cùng quy trình VDN để đo riêng thay đổi mixer.",
+  "compare": []
 }

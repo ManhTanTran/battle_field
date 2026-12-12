@@ -16,11 +16,35 @@
   "weights": "models/v08b_mappo_lg3/hard.pt",
   "results_dir": "experiments/results/v08b_mappo_lg3",
   "status": "candidate",
-  "verdict": "Tốt nhất trong 60 phút: hard_avg thắng s1 85% (s1 thắng lại 15%), thắng v01 80% (v01 thắng lại 18%). Điểm mù: thắng v00b chỉ 7%. Mới 1 seed; đối thủ league là mô hình train ngoài notebook (cần hỏi giảng viên).",
+  "verdict": "Ứng viên trong 60 phút. Bản trung bình thắng v01 80% gộp ở giải cũ và 69% ở lượt T4; chỉ thắng v00b 2/30 khi đỏ. Một seed; league dùng mô hình train ngoài notebook.",
   "headline": {
     "heur_S": 0.908,
     "base_S": null,
     "h2h_vs_v01": 0.8,
     "candidate": "/hard_avg"
-  }
+  },
+  "line": "mappo",
+  "order": 16,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "Cần đa dạng đối thủ league trong 60 phút.",
+  "next": "Lặp seed và thử league chỉ từ checkpoint trong cùng notebook.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v08b_mappo_lg3/giai_dau.json",
+      "cand_row": "/candidates/~1hard_avg/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1hard_avg",
+      "note": "Giải đấu cũ"
+    },
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/lanchester_check/v08b_vs_v01_t4.json",
+      "cand_row": "/matches/0",
+      "opp_row": "/matches/1",
+      "note": "Đo lại Tesla T4"
+    }
+  ]
 }

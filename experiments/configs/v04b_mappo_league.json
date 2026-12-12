@@ -17,11 +17,35 @@
   "weights": "models/v04b_mappo_league/hard.pt",
   "results_dir": "experiments/results/v04b_mappo_league",
   "status": "over_budget",
-  "verdict": "Thắng v01 84% (v01 thắng lại 18%), heuristic nhỉnh hơn. Chứng minh league có hiệu quả, nhưng vượt 60 phút.",
+  "verdict": "Hơn v04a ở đối đầu (20 trận mỗi phía) và S base (0,966 so với 0,951). S heuristic thấp hơn v04a (0,918 so với 0,923).",
   "headline": {
     "heur_S": 0.918,
     "base_S": 0.966,
     "h2h_vs_v01": 0.84,
     "candidate": "/hard"
-  }
+  },
+  "line": "mappo",
+  "order": 8,
+  "init_from": "v01_mappo",
+  "train_seeds": [
+    1
+  ],
+  "problem": "v04a để mất nhiều quân trước base; cần thử thưởng giữ quân.",
+  "next": "Mở rộng league thành 9 đối thủ ở v05c và đưa pipeline về 60 phút ở v06.",
+  "compare": [
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v04b_mappo_league/giai_dau.json",
+      "cand_row": "/candidates/~1hard/rows/mappo_chinh_thuc~1hard",
+      "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1hard",
+      "note": "Giải đấu cũ"
+    },
+    {
+      "vs": "v04a_mappo_league_plain",
+      "file": "experiments/results/v04b_mappo_league/local/cheo_ba.json",
+      "cand_row": "/candidates/~1league_b/rows/~1league_a",
+      "opp_row": "cheo_a.json#/candidates/~1league_a/rows/~1league_b",
+      "note": "Đấu chéo cục bộ"
+    }
+  ]
 }

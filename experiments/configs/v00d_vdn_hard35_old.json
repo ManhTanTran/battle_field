@@ -12,5 +12,14 @@
   "results_dir": null,
   "status": "pool",
   "verdict": "Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league.",
-  "headline": {}
+  "headline": {},
+  "line": "vdn",
+  "order": 1,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "Cần mốc VDN cấu hình cũ trên Hard.",
+  "next": "Thử V tập trung, Munchausen và dò τ trước v00e.",
+  "compare": []
 }

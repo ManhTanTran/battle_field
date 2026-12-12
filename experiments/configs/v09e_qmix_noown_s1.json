@@ -15,11 +15,18 @@
   "weights": "models/v09e_qmix_noown_s1/hard.pt",
   "weights_easy": "models/v09e_qmix_noown_s1/easy.pt",
   "results_dir": "experiments/results/v09e_qmix_noown_s1",
-  "status": "candidate",
-  "verdict": "Đối chứng tác động của loss riêng từng agent với v09c.",
+  "status": "planned",
+  "verdict": "50 phút là ngân sách dự kiến.",
   "benchmark_refs": [
     "v01_mappo",
     "v02_vdn",
     "v00a_qmix"
-  ]
+  ],
+  "line": "qmix",
+  "order": 4,
+  "init_from": null,
+  "train_seeds": null,
+  "problem": "Chưa cô lập tác động của loss riêng từng agent.",
+  "next": "Chưa chạy; kế hoạch giữ seed 1 và đối chiếu v09c.",
+  "compare": []
 }

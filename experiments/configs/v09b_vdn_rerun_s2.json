@@ -3,7 +3,9 @@
   "algo": "vdn",
   "parent": "v02_vdn",
   "summary": "VDN từ đầu, seed 2, Easy 20 → Hard 30 phút, τ=0.03",
-  "changes": [],
+  "changes": [
+    "Chạy lại cấu hình v02 với seed 2"
+  ],
   "commands": [
     "python -m bzrl.methods.vdn easy,hard 20,30 easy.pt,hard.pt 2 temperature=0.03"
   ],
@@ -13,11 +15,35 @@
   "weights": "models/v09b_vdn_rerun_s2/hard.pt",
   "weights_easy": "models/v09b_vdn_rerun_s2/easy.pt",
   "results_dir": "experiments/results/v09b_vdn_rerun_s2",
-  "status": "candidate",
-  "verdict": "Đã đánh giá trong ablation VDN–QMIX.",
+  "status": "ablation",
+  "verdict": "Mức thắng v01 khác lớn so với v09a.",
   "benchmark_refs": [
     "v01_mappo",
     "v02_vdn",
     "v00a_qmix"
+  ],
+  "line": "vdn",
+  "order": 5,
+  "init_from": null,
+  "train_seeds": [
+    2
+  ],
+  "problem": "Chưa biết kết quả v02 thay đổi ra sao theo seed.",
+  "next": "Tăng số seed độc lập trước khi kết luận về thuật toán.",
+  "compare": [
+    {
+      "vs": "v02_vdn",
+      "file": "experiments/results/v09b_vdn_rerun_s2/benchmark.json",
+      "cand_row": "/h2h/v02_vdn/red",
+      "opp_row": "/h2h/v02_vdn/blue",
+      "note": "Benchmark chuẩn T4"
+    },
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v09b_vdn_rerun_s2/benchmark.json",
+      "cand_row": "/h2h/v01_mappo/red",
+      "opp_row": "/h2h/v01_mappo/blue",
+      "note": "Benchmark chuẩn T4"
+    }
   ]
 }

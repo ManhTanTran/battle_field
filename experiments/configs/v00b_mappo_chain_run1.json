@@ -1,9 +1,11 @@
 {
   "id": "v00b_mappo_chain_run1",
   "algo": "mappo",
-  "parent": null,
+  "parent": "v00a_mappo_hard35_old",
   "summary": "MAPPO liên tục Easy 20 → Hard 30, lần 1 (nhánh MAPPO, mappo/lien_tuc_1)",
-  "changes": [],
+  "changes": [
+    "Easy 20 phút → Hard 30 phút từ chính checkpoint Easy; giữ lịch LR và entropy"
+  ],
   "commands": [],
   "train_minutes_total": null,
   "within_60min": null,
@@ -11,6 +13,15 @@
   "weights": "models/v00b_mappo_chain_run1/hard.pt",
   "results_dir": null,
   "status": "pool",
-  "verdict": "Mô hình phát triển cũ, chỉ dùng làm đối thủ đánh giá / thành viên league.",
-  "headline": {}
+  "verdict": "Giữ làm đối thủ. Trước base Hard, bản cuối thắng 100% nhưng chỉ hạ khoảng 58–62% quân địch nếu tính cả bản trung bình (README nhánh MAPPO).",
+  "headline": {},
+  "line": "mappo",
+  "order": 2,
+  "init_from": null,
+  "train_seeds": [
+    1
+  ],
+  "problem": "Hai lần train riêng không tái sử dụng policy Easy.",
+  "next": "Giảm LR và entropy giai đoạn Hard ở v00c.",
+  "compare": []
 }
