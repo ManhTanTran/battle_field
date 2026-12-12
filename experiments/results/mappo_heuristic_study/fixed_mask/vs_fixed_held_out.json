@@ -1,0 +1,200 @@
+{
+  "seed_range": [
+    20261217,
+    20261241
+  ],
+  "sides": [
+    "red",
+    "blue"
+  ],
+  "sampling": "categorical",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261201,
+  "bootstrap_unit": "environment seed, averaged over both sides",
+  "staff_base_sha256": "fcf3a1a02b07054f3dde45f1ff21887442bd78f248efb16cdea4a938a5d7c195",
+  "results": [
+    {
+      "experiment": "easy_to_easy",
+      "matches_per_policy": 50,
+      "no_mask": {
+        "wins": 0,
+        "draws": 48,
+        "losses": 2,
+        "mean_episode_steps": 500.0
+      },
+      "mask": {
+        "wins": 15,
+        "draws": 30,
+        "losses": 5,
+        "mean_episode_steps": 500.0
+      },
+      "win_rate": {
+        "no_mask": 0.0,
+        "mask": 0.3,
+        "difference_mask_minus_no_mask": 0.3,
+        "paired_seed_95pct_ci": [
+          0.16,
+          0.46
+        ]
+      },
+      "score": {
+        "no_mask": 0.48,
+        "mask": 0.6,
+        "difference_mask_minus_no_mask": 0.12,
+        "paired_seed_95pct_ci": [
+          0.02,
+          0.23
+        ]
+      },
+      "kill_pct": {
+        "no_mask": 0.0,
+        "mask": 1.1851851851851851,
+        "difference_mask_minus_no_mask": 1.1851851851851851,
+        "paired_seed_95pct_ci": [
+          0.4938271604938271,
+          2.049382716049383
+        ]
+      },
+      "death_pct": {
+        "no_mask": 0.04938271604938271,
+        "mask": 0.7160493827160493,
+        "difference_mask_minus_no_mask": 0.6666666666666665,
+        "paired_seed_95pct_ci": [
+          0.24691358024691357,
+          1.1604938271604939
+        ]
+      },
+      "staff_base_sb_proxy": {
+        "no_mask": 0.4839506172839506,
+        "mask": 0.5804691358024692,
+        "difference_mask_minus_no_mask": 0.09651851851851853,
+        "paired_seed_95pct_ci": [
+          0.016344444444444457,
+          0.18493827160493828
+        ]
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "matches_per_policy": 50,
+      "no_mask": {
+        "wins": 16,
+        "draws": 30,
+        "losses": 4,
+        "mean_episode_steps": 500.0
+      },
+      "mask": {
+        "wins": 4,
+        "draws": 29,
+        "losses": 17,
+        "mean_episode_steps": 500.0
+      },
+      "win_rate": {
+        "no_mask": 0.32,
+        "mask": 0.08,
+        "difference_mask_minus_no_mask": -0.24,
+        "paired_seed_95pct_ci": [
+          -0.44,
+          -0.04
+        ]
+      },
+      "score": {
+        "no_mask": 0.62,
+        "mask": 0.37,
+        "difference_mask_minus_no_mask": -0.25,
+        "paired_seed_95pct_ci": [
+          -0.41,
+          -0.09
+        ]
+      },
+      "kill_pct": {
+        "no_mask": 6.962962962962963,
+        "mask": 0.8148148148148148,
+        "difference_mask_minus_no_mask": -6.148148148148148,
+        "paired_seed_95pct_ci": [
+          -11.729012345679013,
+          -1.5302469135802559
+        ]
+      },
+      "death_pct": {
+        "no_mask": 1.1604938271604937,
+        "mask": 1.5308641975308643,
+        "difference_mask_minus_no_mask": 0.3703703703703704,
+        "paired_seed_95pct_ci": [
+          -0.6919753086419749,
+          1.5308641975308641
+        ]
+      },
+      "staff_base_sb_proxy": {
+        "no_mask": 0.6018024691358025,
+        "mask": 0.39528395061728394,
+        "difference_mask_minus_no_mask": -0.20651851851851852,
+        "paired_seed_95pct_ci": [
+          -0.33471604938271604,
+          -0.07681296296296299
+        ]
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "matches_per_policy": 50,
+      "no_mask": {
+        "wins": 0,
+        "draws": 50,
+        "losses": 0,
+        "mean_episode_steps": 500.0
+      },
+      "mask": {
+        "wins": 8,
+        "draws": 29,
+        "losses": 13,
+        "mean_episode_steps": 500.0
+      },
+      "win_rate": {
+        "no_mask": 0.0,
+        "mask": 0.16,
+        "difference_mask_minus_no_mask": 0.16,
+        "paired_seed_95pct_ci": [
+          0.06,
+          0.28
+        ]
+      },
+      "score": {
+        "no_mask": 0.5,
+        "mask": 0.45,
+        "difference_mask_minus_no_mask": -0.05,
+        "paired_seed_95pct_ci": [
+          -0.16,
+          0.06
+        ]
+      },
+      "kill_pct": {
+        "no_mask": 0.0,
+        "mask": 0.9629629629629628,
+        "difference_mask_minus_no_mask": 0.9629629629629628,
+        "paired_seed_95pct_ci": [
+          0.3950617283950617,
+          1.6790123456790127
+        ]
+      },
+      "death_pct": {
+        "no_mask": 0.0,
+        "mask": 1.1604938271604939,
+        "difference_mask_minus_no_mask": 1.1604938271604939,
+        "paired_seed_95pct_ci": [
+          0.5679012345679011,
+          1.851851851851852
+        ]
+      },
+      "staff_base_sb_proxy": {
+        "no_mask": 0.5,
+        "mask": 0.45980246913580247,
+        "difference_mask_minus_no_mask": -0.04019753086419753,
+        "paired_seed_95pct_ci": [
+          -0.12871604938271605,
+          0.048247530864197544
+        ]
+      }
+    }
+  ]
+}

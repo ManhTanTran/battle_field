@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "comparison": "mappo_heuristic_vs_selfplay_entropy_0_01",
+  "evaluation_only": true,
+  "opponent": "Staff Base Policy",
+  "provided_baselines_used_for_training": false,
+  "protocol": {
+    "evaluation_seeds": {
+      "start": 20261217,
+      "end": 20261241,
+      "count": 25
+    },
+    "learner_sides": [
+      "red",
+      "blue"
+    ],
+    "max_cycles": 500,
+    "matches_per_condition": 50,
+    "action_mode": "sample",
+    "opponent_action_mode": "sample",
+    "score": "win + 0.5 * draw",
+    "subtask_b_formula_diagnostic": "0.8 * (win + 0.5 * draw) + 0.2 * (kill_pct - death_pct + 100) / 200",
+    "subtask_b_formula_note": "Applied to the Staff Base held-out sample only as a diagnostic; this is not the official Subtask B score across all released baselines.",
+    "interval": "95% paired environment-seed percentile bootstrap interval",
+    "bootstrap_resamples": 10000,
+    "bootstrap_rng_seed": 20261201
+  },
+  "policies": {
+    "mappo_selfplay_entropy_0_01": {
+      "easy_path": "artifacts/policies/mappo_easy.pt",
+      "easy_sha256": "604cc426a8870150de924de73fb43b12a2b32b509892b82d390c6e0f4fd752a1",
+      "hard_path": "artifacts/policies/mappo_hard.pt",
+      "hard_sha256": "b57e44aa293699ee9be253076910e98aeae590ed59061d12e9d00b6ea58ffe0c"
+    },
+    "mappo_custom_heuristic": {
+      "easy_path": "artifacts/policies/mappo_heuristic_easy.pt",
+      "easy_sha256": "6ab6b3afbf0cb34cdfe0d016398cfa495f25f29b2a11f8b58c2fffeb27f6c0c1",
+      "hard_path": "artifacts/policies/mappo_heuristic_hard.pt",
+      "hard_sha256": "caa95339bd3c1519946c200a6c46d8cbc60cd5e0c2304596729b1586d905611"
+    },
+    "staff_base_sha256": "fcf3a1a02b07054f3dde45f1ff21887442bd78f248efb16cdea4a938a5d7c195"
+  },
+  "conditions": [
+    {
+      "experiment": "easy_to_easy",
+      "selfplay": {
+        "wins": 16,
+        "draws": 24,
+        "losses": 10,
+        "win_rate": 0.32,
+        "score": 0.56,
+        "subtask_b_formula_diagnostic_from_staff_base": 0.5489876543209877,
+        "score_ci_95": [0.46, 0.66]
+      },
+      "custom_heuristic": {
+        "wins": 0,
+        "draws": 48,
+        "losses": 2,
+        "win_rate": 0.0,
+        "score": 0.48,
+        "subtask_b_formula_diagnostic_from_staff_base": 0.48395061728395063,
+        "score_ci_95": [0.44, 0.5],
+        "mean_kill_pct": 0.0,
+        "mean_death_pct": 0.04938271604938271,
+        "mean_episode_steps": 500.0
+      },
+      "win_rate_delta_heuristic_minus_selfplay": -0.32,
+      "win_rate_delta_ci_95": [-0.48, -0.18],
+      "subtask_b_formula_delta_heuristic_minus_selfplay": -0.06503703703703699,
+      "subtask_b_formula_delta_ci_95": [-0.13795, 0.00052],
+      "score_delta_heuristic_minus_selfplay": -0.08,
+      "score_delta_ci_95": [-0.17, 0.0]
+    },
+    {
+      "experiment": "hard_to_hard",
+      "selfplay": {
+        "wins": 23,
+        "draws": 2,
+        "losses": 25,
+        "win_rate": 0.46,
+        "score": 0.48,
+        "subtask_b_formula_diagnostic_from_staff_base": 0.482395061728395,
+        "score_ci_95": [0.31, 0.64]
+      },
+      "custom_heuristic": {
+        "wins": 16,
+        "draws": 30,
+        "losses": 4,
+        "win_rate": 0.32,
+        "score": 0.62,
+        "subtask_b_formula_diagnostic_from_staff_base": 0.6018024691358025,
+        "score_ci_95": [0.51, 0.73],
+        "mean_kill_pct": 6.962962962962963,
+        "mean_death_pct": 1.1604938271604939,
+        "mean_episode_steps": 500.0
+      },
+      "win_rate_delta_heuristic_minus_selfplay": -0.14,
+      "win_rate_delta_ci_95": [-0.4, 0.12],
+      "subtask_b_formula_delta_heuristic_minus_selfplay": 0.1194074074074075,
+      "subtask_b_formula_delta_ci_95": [-0.05084, 0.29381],
+      "score_delta_heuristic_minus_selfplay": 0.14,
+      "score_delta_ci_95": [-0.06, 0.34025]
+    },
+    {
+      "experiment": "easy_to_hard",
+      "selfplay": {
+        "wins": 9,
+        "draws": 24,
+        "losses": 17,
+        "win_rate": 0.18,
+        "score": 0.42,
+        "subtask_b_formula_diagnostic_from_staff_base": 0.4352345679012346,
+        "score_ci_95": [0.32, 0.52]
+      },
+      "custom_heuristic": {
+        "wins": 0,
+        "draws": 50,
+        "losses": 0,
+        "win_rate": 0.0,
+        "score": 0.5,
+        "subtask_b_formula_diagnostic_from_staff_base": 0.5,
+        "score_ci_95": [0.5, 0.5],
+        "mean_kill_pct": 0.0,
+        "mean_death_pct": 0.0,
+        "mean_episode_steps": 500.0
+      },
+      "win_rate_delta_heuristic_minus_selfplay": -0.18,
+      "win_rate_delta_ci_95": [-0.32, -0.06],
+      "subtask_b_formula_delta_heuristic_minus_selfplay": 0.06476543209876539,
+      "subtask_b_formula_delta_ci_95": [-0.01583, 0.14541],
+      "score_delta_heuristic_minus_selfplay": 0.08,
+      "score_delta_ci_95": [-0.02, 0.18]
+    }
+  ],
+  "source_evaluations": {
+    "mappo_selfplay": "artifacts/results/mappo_generalization_eval_seed25_20261217.json",
+    "mappo_custom_heuristic": "artifacts/results/mappo_heuristic_20261201/generalization_seed25_20261217.json"
+  }
+}

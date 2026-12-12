@@ -1,0 +1,170 @@
+[
+  {
+    "experiment": "easy_to_easy",
+    "opponent": "random",
+    "episodes": 20,
+    "heuristic": {
+      "setting": "easy",
+      "episodes": 20,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 8.82716049382716,
+      "death_pct": 0.0,
+      "kd_ratio": 143.0,
+      "mean_len": 500.0
+    },
+    "mix": {
+      "setting": "easy",
+      "episodes": 20,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 0.0,
+      "kd_ratio": 1620.0,
+      "mean_len": 122.9
+    },
+    "score_delta": 0.0
+  },
+  {
+    "experiment": "easy_to_easy",
+    "opponent": "base_policy",
+    "episodes": 20,
+    "heuristic": {
+      "setting": "easy",
+      "episodes": 20,
+      "win": 0.0,
+      "draw": 0.95,
+      "loss": 0.05,
+      "kill_pct": 0.12345679012345678,
+      "death_pct": 0.37037037037037035,
+      "kd_ratio": 0.3333333333333333,
+      "mean_len": 500.0
+    },
+    "mix": {
+      "setting": "easy",
+      "episodes": 20,
+      "win": 0.1,
+      "draw": 0.0,
+      "loss": 0.9,
+      "kill_pct": 63.95061728395062,
+      "death_pct": 90.49382716049382,
+      "kd_ratio": 0.7066848567530696,
+      "mean_len": 500.0
+    },
+    "score_delta": -0.375
+  },
+  {
+    "experiment": "hard_to_hard",
+    "opponent": "random",
+    "episodes": 50,
+    "heuristic": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 19.382716049382715,
+      "death_pct": 0.0,
+      "kd_ratio": 785.0,
+      "mean_len": 500.0
+    },
+    "mix": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 0.04938271604938271,
+      "kd_ratio": 2025.0,
+      "mean_len": 90.02
+    },
+    "score_delta": 0.0
+  },
+  {
+    "experiment": "hard_to_hard",
+    "opponent": "base_policy",
+    "episodes": 50,
+    "heuristic": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 0.34,
+      "draw": 0.62,
+      "loss": 0.04,
+      "kill_pct": 4.419753086419753,
+      "death_pct": 1.6296296296296295,
+      "kd_ratio": 2.712121212121212,
+      "mean_len": 500.0
+    },
+    "mix": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 0.4,
+      "draw": 0.02,
+      "loss": 0.58,
+      "kill_pct": 89.62962962962963,
+      "death_pct": 90.79012345679013,
+      "kd_ratio": 0.9872178406309492,
+      "mean_len": 453.92
+    },
+    "score_delta": -0.24
+  },
+  {
+    "experiment": "easy_to_hard",
+    "opponent": "random",
+    "episodes": 50,
+    "heuristic": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 8.271604938271604,
+      "death_pct": 0.0,
+      "kd_ratio": 335.0,
+      "mean_len": 500.0
+    },
+    "mix": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 1.0,
+      "draw": 0.0,
+      "loss": 0.0,
+      "kill_pct": 100.0,
+      "death_pct": 0.07407407407407407,
+      "kd_ratio": 1350.0,
+      "mean_len": 144.14
+    },
+    "score_delta": 0.0
+  },
+  {
+    "experiment": "easy_to_hard",
+    "opponent": "base_policy",
+    "episodes": 50,
+    "heuristic": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 0.0,
+      "draw": 0.96,
+      "loss": 0.04,
+      "kill_pct": 0.0,
+      "death_pct": 0.07407407407407407,
+      "kd_ratio": 0.0,
+      "mean_len": 500.0
+    },
+    "mix": {
+      "setting": "hard",
+      "episodes": 50,
+      "win": 0.22,
+      "draw": 0.0,
+      "loss": 0.78,
+      "kill_pct": 74.24691358024691,
+      "death_pct": 87.53086419753086,
+      "kd_ratio": 0.8482369534555713,
+      "mean_len": 500.0
+    },
+    "score_delta": -0.26
+  }
+]

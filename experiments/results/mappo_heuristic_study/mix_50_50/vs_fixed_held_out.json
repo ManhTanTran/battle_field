@@ -1,0 +1,305 @@
+{
+  "seed_start": 20261217,
+  "seed_end": 20261241,
+  "both_sides": true,
+  "action_mode": "sample",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261201,
+  "bootstrap_unit": "environment seed paired and averaged over two sides",
+  "policies_sha256": {
+    "easy": "cf89261c4679d58560339e348cdb391f773e1a10ac136cf3521b305eabfed566",
+    "hard": "32cded06eeac1597ce0e053cdbad084c1d0258f9c8b7d2ba5d30e7bdcc1e8779",
+    "staff_base": "fcf3a1a02b07054f3dde45f1ff21887442bd78f248efb16cdea4a938a5d7c195"
+  },
+  "elapsed_seconds": 195.6,
+  "rows": [
+    {
+      "experiment": "easy_to_easy",
+      "heuristic": {
+        "episodes": 50,
+        "seed_count": 25,
+        "sides_per_seed": [
+          "blue",
+          "red"
+        ],
+        "wins": 0,
+        "draws": 48,
+        "losses": 2,
+        "win_rate": 0.0,
+        "draw_rate": 0.96,
+        "loss_rate": 0.04,
+        "score_win_plus_half_draw": 0.48,
+        "score_95pct_paired_seed_bootstrap_ci": [
+          0.44,
+          0.5
+        ],
+        "mean_learner_kill_pct": 0.0,
+        "mean_learner_death_pct": 0.04938271604938271,
+        "mean_learner_alive": 80.96,
+        "mean_episode_steps": 500.0
+      },
+      "mix": {
+        "episodes": 50,
+        "seed_count": 25,
+        "sides_per_seed": [
+          "blue",
+          "red"
+        ],
+        "wins": 1,
+        "draws": 1,
+        "losses": 48,
+        "win_rate": 0.02,
+        "draw_rate": 0.02,
+        "loss_rate": 0.96,
+        "score_win_plus_half_draw": 0.03,
+        "score_95pct_paired_seed_bootstrap_ci": [
+          0.0,
+          0.08
+        ],
+        "mean_learner_kill_pct": 63.20987654320987,
+        "mean_learner_death_pct": 91.01234567901233,
+        "mean_learner_alive": 7.28,
+        "mean_episode_steps": 500.0
+      },
+      "metrics": {
+        "win_rate": {
+          "delta": 0.02,
+          "ci95": [
+            0.0,
+            0.06
+          ],
+          "heuristic": 0.0,
+          "mix": 0.02
+        },
+        "score": {
+          "delta": -0.45,
+          "ci95": [
+            -0.5,
+            -0.39
+          ],
+          "heuristic": 0.48,
+          "mix": 0.03
+        },
+        "kill_pct": {
+          "delta": 63.20987654320987,
+          "ci95": [
+            60.46913580246915,
+            65.95123456790124
+          ],
+          "heuristic": 0.0,
+          "mix": 63.20987654320987
+        },
+        "death_pct": {
+          "delta": 90.96296296296296,
+          "ci95": [
+            89.53086419753089,
+            92.27160493827161
+          ],
+          "heuristic": 0.04938271604938271,
+          "mix": 91.01234567901234
+        },
+        "staff_base_sb_proxy": {
+          "delta": -0.38775308641975315,
+          "ci95": [
+            -0.42856790123456784,
+            -0.33617098765432096
+          ],
+          "heuristic": 0.4839506172839506,
+          "mix": 0.09619753086419752
+        }
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "heuristic": {
+        "episodes": 50,
+        "seed_count": 25,
+        "sides_per_seed": [
+          "blue",
+          "red"
+        ],
+        "wins": 16,
+        "draws": 30,
+        "losses": 4,
+        "win_rate": 0.32,
+        "draw_rate": 0.6,
+        "loss_rate": 0.08,
+        "score_win_plus_half_draw": 0.62,
+        "score_95pct_paired_seed_bootstrap_ci": [
+          0.51,
+          0.73
+        ],
+        "mean_learner_kill_pct": 6.962962962962963,
+        "mean_learner_death_pct": 1.1604938271604939,
+        "mean_learner_alive": 80.06,
+        "mean_episode_steps": 500.0
+      },
+      "mix": {
+        "episodes": 50,
+        "seed_count": 25,
+        "sides_per_seed": [
+          "blue",
+          "red"
+        ],
+        "wins": 14,
+        "draws": 1,
+        "losses": 35,
+        "win_rate": 0.28,
+        "draw_rate": 0.02,
+        "loss_rate": 0.7,
+        "score_win_plus_half_draw": 0.29,
+        "score_95pct_paired_seed_bootstrap_ci": [
+          0.17,
+          0.42
+        ],
+        "mean_learner_kill_pct": 87.38271604938271,
+        "mean_learner_death_pct": 91.08641975308643,
+        "mean_learner_alive": 7.22,
+        "mean_episode_steps": 452.1
+      },
+      "metrics": {
+        "win_rate": {
+          "delta": -0.04,
+          "ci95": [
+            -0.2,
+            0.12
+          ],
+          "heuristic": 0.32,
+          "mix": 0.28
+        },
+        "score": {
+          "delta": -0.33,
+          "ci95": [
+            -0.45,
+            -0.2
+          ],
+          "heuristic": 0.62,
+          "mix": 0.29
+        },
+        "kill_pct": {
+          "delta": 80.41975308641975,
+          "ci95": [
+            75.50617283950618,
+            84.91358024691357
+          ],
+          "heuristic": 6.962962962962963,
+          "mix": 87.38271604938272
+        },
+        "death_pct": {
+          "delta": 89.92592592592592,
+          "ci95": [
+            88.46913580246911,
+            91.25925925925925
+          ],
+          "heuristic": 1.1604938271604937,
+          "mix": 91.08641975308643
+        },
+        "staff_base_sb_proxy": {
+          "delta": -0.2735061728395062,
+          "ci95": [
+            -0.37133456790123465,
+            -0.16693765432098762
+          ],
+          "heuristic": 0.6018024691358025,
+          "mix": 0.3282962962962963
+        }
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "heuristic": {
+        "episodes": 50,
+        "seed_count": 25,
+        "sides_per_seed": [
+          "blue",
+          "red"
+        ],
+        "wins": 0,
+        "draws": 50,
+        "losses": 0,
+        "win_rate": 0.0,
+        "draw_rate": 1.0,
+        "loss_rate": 0.0,
+        "score_win_plus_half_draw": 0.5,
+        "score_95pct_paired_seed_bootstrap_ci": [
+          0.5,
+          0.5
+        ],
+        "mean_learner_kill_pct": 0.0,
+        "mean_learner_death_pct": 0.0,
+        "mean_learner_alive": 81.0,
+        "mean_episode_steps": 500.0
+      },
+      "mix": {
+        "episodes": 50,
+        "seed_count": 25,
+        "sides_per_seed": [
+          "blue",
+          "red"
+        ],
+        "wins": 8,
+        "draws": 0,
+        "losses": 42,
+        "win_rate": 0.16,
+        "draw_rate": 0.0,
+        "loss_rate": 0.84,
+        "score_win_plus_half_draw": 0.16,
+        "score_95pct_paired_seed_bootstrap_ci": [
+          0.06,
+          0.28
+        ],
+        "mean_learner_kill_pct": 69.58024691358025,
+        "mean_learner_death_pct": 89.13580246913578,
+        "mean_learner_alive": 8.8,
+        "mean_episode_steps": 500.0
+      },
+      "metrics": {
+        "win_rate": {
+          "delta": 0.16,
+          "ci95": [
+            0.06,
+            0.3
+          ],
+          "heuristic": 0.0,
+          "mix": 0.16
+        },
+        "score": {
+          "delta": -0.34,
+          "ci95": [
+            -0.44,
+            -0.2
+          ],
+          "heuristic": 0.5,
+          "mix": 0.16
+        },
+        "kill_pct": {
+          "delta": 69.58024691358025,
+          "ci95": [
+            65.18518518518518,
+            73.97592592592594
+          ],
+          "heuristic": 0.0,
+          "mix": 69.58024691358025
+        },
+        "death_pct": {
+          "delta": 89.13580246913581,
+          "ci95": [
+            86.79012345679011,
+            91.23456790123458
+          ],
+          "heuristic": 0.0,
+          "mix": 89.13580246913581
+        },
+        "staff_base_sb_proxy": {
+          "delta": -0.29155555555555557,
+          "ci95": [
+            -0.3796802469135804,
+            -0.1764438271604938
+          ],
+          "heuristic": 0.5,
+          "mix": 0.20844444444444446
+        }
+      }
+    }
+  ]
+}

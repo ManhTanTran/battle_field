@@ -1,0 +1,328 @@
+{
+  "algorithm": "mappo_opponent_mix",
+  "family": "policy-based",
+  "mode": "official",
+  "device": "cuda",
+  "training_seconds": 3290.855833511,
+  "training_seconds_by_setting": {
+    "easy": 1495.605475203,
+    "hard": 1795.2503583080002
+  },
+  "train_seeds": {
+    "easy": 123,
+    "hard": 456
+  },
+  "eval_seed": 20261216,
+  "training_config": {
+    "max_cycles": 500,
+    "rollout_len": 128,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "lr": 0.0003,
+    "epochs": 4,
+    "minibatch": 2048,
+    "clip": 0.2,
+    "entropy_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "reward_args": {
+      "step_reward": 0.0,
+      "dead_penalty": -1.0,
+      "attack_penalty": -0.02
+    },
+    "approach_coef": 0.05,
+    "print_every": 10
+  },
+  "training_protocol": "fresh_initialization_vs_heuristic_and_same_run_snapshots",
+  "training_opponent_mode": "heuristic_snapshot_mix",
+  "training_opponent_name": "user_heuristic_or_same_run_actor_snapshot",
+  "training_opponent_config": {
+    "heuristic": {
+      "low_hp": 0.4,
+      "odds": 0.8,
+      "seed_offset": 100000
+    },
+    "mix": {
+      "heuristic_probability": 0.5,
+      "snapshot_milestones": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "choice_seed_offset": 200000,
+      "action_seed_offset": 300000
+    }
+  },
+  "training_opponent_tie_break_seeds": {
+    "easy": 100123,
+    "hard": 100456
+  },
+  "provided_baselines_used_for_training": false,
+  "self_play_snapshots_used": true,
+  "opponent_diagnostics": {
+    "easy": {
+      "started": {
+        "heuristic": 251,
+        "snapshot": 234
+      },
+      "completed": {
+        "heuristic": {
+          "episodes": 251,
+          "wins": 0,
+          "draws": 0,
+          "losses": 251,
+          "kill_pct": 24.902857704982537,
+          "death_pct": 97.11770203138065
+        },
+        "snapshot": {
+          "episodes": 233,
+          "wins": 219,
+          "draws": 0,
+          "losses": 14,
+          "kill_pct": 89.54061357494834,
+          "death_pct": 20.45249827796323
+        }
+      },
+      "snapshot_events": [
+        {
+          "snapshot_id": 0,
+          "milestone": 0.0,
+          "env_steps": 0,
+          "elapsed_seconds": 0.0
+        },
+        {
+          "snapshot_id": 1,
+          "milestone": 0.2,
+          "crossed_milestones": [
+            0.2
+          ],
+          "env_steps": 30222,
+          "elapsed_seconds": 299.333365107
+        },
+        {
+          "snapshot_id": 2,
+          "milestone": 0.4,
+          "crossed_milestones": [
+            0.4
+          ],
+          "env_steps": 61263,
+          "elapsed_seconds": 598.762098508
+        },
+        {
+          "snapshot_id": 3,
+          "milestone": 0.6,
+          "crossed_milestones": [
+            0.6
+          ],
+          "env_steps": 94978,
+          "elapsed_seconds": 898.2729069500001
+        },
+        {
+          "snapshot_id": 4,
+          "milestone": 0.8,
+          "crossed_milestones": [
+            0.8
+          ],
+          "env_steps": 130950,
+          "elapsed_seconds": 1196.2281228650002
+        }
+      ],
+      "env_steps": 167040,
+      "choice_seed": 200123,
+      "snapshot_action_seed": 300123
+    },
+    "hard": {
+      "started": {
+        "heuristic": 375,
+        "snapshot": 368
+      },
+      "completed": {
+        "heuristic": {
+          "episodes": 374,
+          "wins": 0,
+          "draws": 0,
+          "losses": 374,
+          "kill_pct": 30.917013269954445,
+          "death_pct": 98.54426619132501
+        },
+        "snapshot": {
+          "episodes": 368,
+          "wins": 311,
+          "draws": 1,
+          "losses": 56,
+          "kill_pct": 85.54079441760601,
+          "death_pct": 26.117149758454108
+        }
+      },
+      "snapshot_events": [
+        {
+          "snapshot_id": 0,
+          "milestone": 0.0,
+          "env_steps": 0,
+          "elapsed_seconds": 0.0
+        },
+        {
+          "snapshot_id": 1,
+          "milestone": 0.2,
+          "crossed_milestones": [
+            0.2
+          ],
+          "env_steps": 38703,
+          "elapsed_seconds": 360.56275107400006
+        },
+        {
+          "snapshot_id": 2,
+          "milestone": 0.4,
+          "crossed_milestones": [
+            0.4
+          ],
+          "env_steps": 81005,
+          "elapsed_seconds": 724.2164990010001
+        },
+        {
+          "snapshot_id": 3,
+          "milestone": 0.6,
+          "crossed_milestones": [
+            0.6
+          ],
+          "env_steps": 124056,
+          "elapsed_seconds": 1080.482454435
+        },
+        {
+          "snapshot_id": 4,
+          "milestone": 0.8,
+          "crossed_milestones": [
+            0.8
+          ],
+          "env_steps": 168339,
+          "elapsed_seconds": 1442.4359678219998
+        }
+      ],
+      "env_steps": 211072,
+      "choice_seed": 200456,
+      "snapshot_action_seed": 300456
+    }
+  },
+  "evaluation_baselines": [
+    "random",
+    "base_policy"
+  ],
+  "staff_base_policy_sha256": "fcf3a1a02b07054f3dde45f1ff21887442bd78f248efb16cdea4a938a5d7c195",
+  "rows": [
+    {
+      "experiment": "easy_to_easy",
+      "setting": "easy",
+      "opponent": "random",
+      "episodes": 20,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 100.0,
+        "death_pct": 0.0,
+        "kd_ratio": 1620.0,
+        "mean_len": 122.9
+      }
+    },
+    {
+      "experiment": "easy_to_easy",
+      "setting": "easy",
+      "opponent": "base_policy",
+      "episodes": 20,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "easy",
+        "episodes": 20,
+        "win": 0.1,
+        "draw": 0.0,
+        "loss": 0.9,
+        "kill_pct": 63.95061728395062,
+        "death_pct": 90.49382716049382,
+        "kd_ratio": 0.7066848567530696,
+        "mean_len": 500.0
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "setting": "hard",
+      "opponent": "random",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 100.0,
+        "death_pct": 0.04938271604938271,
+        "kd_ratio": 2025.0,
+        "mean_len": 90.02
+      }
+    },
+    {
+      "experiment": "hard_to_hard",
+      "setting": "hard",
+      "opponent": "base_policy",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.4,
+        "draw": 0.02,
+        "loss": 0.58,
+        "kill_pct": 89.62962962962963,
+        "death_pct": 90.79012345679013,
+        "kd_ratio": 0.9872178406309492,
+        "mean_len": 453.92
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "setting": "hard",
+      "opponent": "random",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 1.0,
+        "draw": 0.0,
+        "loss": 0.0,
+        "kill_pct": 100.0,
+        "death_pct": 0.07407407407407407,
+        "kd_ratio": 1350.0,
+        "mean_len": 144.14
+      }
+    },
+    {
+      "experiment": "easy_to_hard",
+      "setting": "hard",
+      "opponent": "base_policy",
+      "episodes": 50,
+      "eval_seed": 20261216,
+      "status": "evaluated",
+      "metrics": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.22,
+        "draw": 0.0,
+        "loss": 0.78,
+        "kill_pct": 74.24691358024691,
+        "death_pct": 87.53086419753086,
+        "kd_ratio": 0.8482369534555713,
+        "mean_len": 500.0
+      }
+    }
+  ]
+}

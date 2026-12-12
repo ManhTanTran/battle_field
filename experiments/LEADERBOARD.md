@@ -1,6 +1,6 @@
 # Bảng so sánh các phiên bản
 
-Tự sinh bởi `python experiments/leaderboard.py`, đừng sửa tay. Mọi số đo trên Hard, mô hình cầm **đỏ** (như Subtask B).
+Tự sinh bởi `python experiments/leaderboard.py`, đừng sửa tay. Bảng phiên bản dưới đây dùng số đo trên Hard, mô hình cầm **đỏ** (như Subtask B).
 S = 0.8 (W + 0.5 D) + 0.2 (kill% − death% + 100)/200. *S heuristic*: trung bình 5 heuristic (focus, phalanx, kite, ambush, flank).
 *Thắng v01*: tỉ lệ thắng khi cầm đỏ trước bản MAPPO đã nộp (cầm xanh). Base policy chỉ để tham khảo, không dùng để chọn.
 Cột *Nguồn*: `benchmark.json` = benchmark chuẩn (so được trực tiếp); còn lại là giải đấu riêng của từng lần chạy (seed/đối thủ khác nhau).
@@ -29,3 +29,20 @@ Cột *Nguồn*: `benchmark.json` = benchmark chuẩn (so được trực tiếp
 | `v08b_mappo_lg3` | MAPPO | Hard 30 phút từ đầu, rồi 15 phút league 3 mô hình cũ (+ Easy 15 phút) | 60 | ✔ | 0.908 | 0.972 | 80% | 🔶 ứng viên | giai_dau.json /hard_avg | Tốt nhất trong 60 phút: hard_avg thắng s1 85% (s1 thắng lại 15%), thắng v01 80% (v01 thắng lại 18%). Điểm mù: thắng v00b chỉ 7%. Mới 1 seed; đối thủ league là mô hình train ngoài notebook (cần hỏi giảng viên). |
 
 Chi tiết từng phiên bản (lệnh train, Kaggle slug, trọng số): `experiments/configs/<id>.json`; số liệu gốc: `experiments/results/<id>/`.
+
+## MAPPO train với heuristic — đánh giá Hard
+
+Cả ba bản train Hard khoảng 30 phút từ đầu với seed `456`. Đối thủ đánh giá là cùng checkpoint Staff Base.
+Bộ chính thức gồm 50 trận cầm đỏ, seed đầu `20261216`. Bộ bổ sung gồm 25 seed kế tiếp, mỗi seed chơi cả hai phía.
+Tỷ lệ quân sống tính trên toàn bộ trận. Điểm bằng tỷ lệ thắng cộng nửa tỷ lệ hòa.
+
+| Cấu hình | Bộ đánh giá | Thắng / hòa / thua (trận) | Win rate | Quân sống | Điểm |
+|---|---|---:|---:|---:|---:|
+| Heuristic cố định, tắt mask | [Chính thức](results/mappo_heuristic_study/fixed/official.json) | 17 / 31 / 2 | 34.0% | 98.37% | 0.650 |
+| Heuristic cố định, tắt mask | [Bổ sung](results/mappo_heuristic_study/fixed/held_out_episodes.csv) | 16 / 30 / 4 | 32.0% | 98.84% | 0.620 |
+| Heuristic cố định, bật mask | [Chính thức](results/mappo_heuristic_study/fixed_mask/official.json) | 7 / 29 / 14 | 14.0% | 96.44% | 0.430 |
+| Heuristic cố định, bật mask | [Bổ sung](results/mappo_heuristic_study/fixed_mask/held_out_episodes.csv) | 4 / 29 / 17 | 8.0% | 98.47% | 0.370 |
+| 50% heuristic, 50% snapshot self-play | [Chính thức](results/mappo_heuristic_study/mix_50_50/official.json) | 20 / 1 / 29 | 40.0% | 9.21% | 0.410 |
+| 50% heuristic, 50% snapshot self-play | [Bổ sung](results/mappo_heuristic_study/mix_50_50/held_out_episodes.csv) | 14 / 1 / 35 | 28.0% | 8.91% | 0.290 |
+
+[Kết quả Easy, phân tích theo seed và checkpoint](results/mappo_heuristic_study/README.md).
