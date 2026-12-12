@@ -355,6 +355,23 @@ def vdn_vs_qmix():
     return f"VDN thắng {outcome_text(wins, n)} trong đấu chéo. {result_link(file, '../', 'JSON đấu chéo')}"
 
 
+def qmix_vs_mappo():
+    """Đối đầu hai phía giữa checkpoint QMIX v09c và các bản MAPPO, seed đánh giá 77000000."""
+    file = f"{RESULTS}/v09c_qmix_s1/vs_mappo.json"
+    lines = [
+        "| Đối thủ MAPPO | v09c cầm đỏ thắng | Đối thủ cầm đỏ thắng | v09c cầm xanh thắng | v09c thắng TB |",
+        "|---|---|---|---|---|",
+    ]
+    for i, pair in enumerate(read_json(file)["pairs"]):
+        red, reverse = (match_at(file, f"/pairs/{i}/{side}") for side in ("red", "blue"))
+        lines.append(
+            f"| `{pair['second']}` | {outcome_text(red.wins, red.episodes)} | "
+            f"{outcome_text(reverse.wins, reverse.episodes)} | {outcome_text(reverse.losses, reverse.episodes)} | "
+            f"{balanced_text(red, reverse)} |"
+        )
+    return lines + ["", result_link(file, "../", "JSON 400 trận")]
+
+
 def snapshot_comparisons():
     """Hiển thị trận gặp checkpoint giữa chặng với đúng tên trong log."""
     lines = []
@@ -478,7 +495,7 @@ def rung_table(family, by_id):
              "S heuristic giảm từ 0,923 xuống 0,918. Chưa tách đóng góp từng thay đổi.", "có đối chứng"),
             ("v05c_mappo_league2", "v04b còn yếu trước một số checkpoint cũ.",
              comparison_text(by_id["v05c_mappo_league2"], "v04b_mappo_league", "../"),
-             "League 9 thành viên và PFSP đi cùng thêm thời gian train. Checkpoint mạnh nhất trong chuỗi đo; "
+             "League 9 thành viên và PFSP đi cùng thêm thời gian train. Checkpoint mạnh nhất trong mạch chính MAPPO; "
              "125,3 phút vượt ngân sách.", "phù hợp với số liệu"),
         ]
     lines = [
@@ -564,6 +581,7 @@ def family_report(configs, family, by_id):
             "[Kết quả trước hai heuristic](../experiments/results/v00a_qmix/arena_hard_50_per_side_seed76000000.json)",
             f"- Qua đối thủ chung, ablation VDN–QMIX chưa phân biệt được theo ngưỡng hai seed. {vdn_vs_qmix()} "
             "Kết quả đấu chéo đại diện cho bốn checkpoint đã chạy. [Báo cáo ablation](ABLATION_VDN_QMIX.md)",
+            "- v09c đấu thêm 400 trận với v01, v04b, v05c và v08b. [Bảng QMIX v09c gặp MAPPO](TIEN_TRINH_THI_NGHIEM.md#qmix-v09c-gặp-mappo)",
             "- `v09e` vẫn ở trạng thái `planned`, dùng để kiểm tra `own_loss=0` khi có kết quả.",
             "",
         ]
@@ -615,7 +633,7 @@ def index_report(by_id):
         "- [Value-based](TIEN_TRINH_VALUE_BASED.md). VDN cấu hình cũ, bước chẩn đoán τ=0,1, τ=0,03 và v02 đã nộp. "
         "QMIX đồng đội là mốc ngoài, còn các lượt v09 là đối chứng.",
         "- [Policy-based](TIEN_TRINH_POLICY_BASED.md). Từ x01c và MAPPO nối tiếp đến v01 đã nộp, rồi các lượt league. "
-        "v05c mạnh nhất trong chuỗi đối đầu đã đo và vượt 60 phút; v08b là ứng viên trong 60 phút.", "",
+        "v05c mạnh nhất trong mạch chính MAPPO và vượt 60 phút; v08b là ứng viên trong 60 phút.", "",
         "## So sánh hai nhánh", "",
         "So sánh checkpoint đã nộp v01 và v02. Hard → Hard trước Staff Base lấy từ Subtask A, cầm đỏ với 50 trận "
         "mỗi checkpoint và seed bắt đầu `20261216`. Hai cột S dùng nguồn riêng đã ghi trong bảng.", "",
@@ -633,6 +651,19 @@ def index_report(by_id):
         "",
         "League mới được thử ở policy-based trong tập thí nghiệm này. Bảng mô tả hai checkpoint cụ thể. "
         "Một seed train mỗi checkpoint và các quy trình train khác nhau giới hạn kết luận ở hai bản đã nộp.",
+        "",
+        "## QMIX v09c gặp MAPPO", "",
+        "Hard, 50 trận mỗi phía, seed bản đồ bắt đầu `77000000`, suy luận trên CPU. "
+        "v09c là checkpoint QMIX tốt hơn trong hai seed train đã chạy.", "",
+        *qmix_vs_mappo(), "",
+        "- **Trước v01:** benchmark T4 với seed bản đồ khác cho kết quả cùng chiều. "
+        f"{comparison_text(by_id['v09c_qmix_s1'], V01, '../').split('<br>')[0]}",
+        "- **Thứ hạng không bắc cầu.** v05c thắng v08b và v08b thắng v09c, "
+        "còn v09c và v05c chưa phân biệt được. Cần đánh giá trên nhiều đối thủ thay vì một thứ hạng duy nhất.",
+        "- **Chưa phải kết luận QMIX tốt hơn MAPPO.** v09d cùng công thức nhưng seed 2 cho kết quả trước v01: "
+        f"{comparison_text(by_id['v09d_qmix_s2'], V01, '../')}. "
+        "v09c cũng có S heuristic thấp hơn v01 và mất nhiều quân hơn trước Staff Base, "
+        "dù S heuristic của hai bản đến từ hai lượt đo khác seed. Bản nộp giữ nguyên.",
         "",
     ]
     return lines

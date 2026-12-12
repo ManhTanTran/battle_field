@@ -26,6 +26,14 @@ class TimelineTests(unittest.TestCase):
         self.assertIn("80% (64/80", result)
         self.assertIn("69% (69/100", result)
 
+    def test_v09c_against_mappo_counts_both_sides(self):
+        config = next(c for c in load_configs() if c["id"] == "v09c_qmix_s1")
+        for opponent, outcome in (
+            (V01, "63% (63/100"), ("v04b_mappo_league", "87% (87/100"),
+            ("v05c_mappo_league2", "59% (59/100"), ("v08b_mappo_lg3", "22% (22/100"),
+        ):
+            self.assertIn(f"thắng TB {outcome}", comparison_text(config, opponent, "../"))
+
     def test_wilson_for_no_wins_in_fifty_games(self):
         lower, upper = wilson(0, 50)
         self.assertAlmostEqual(lower, 0)

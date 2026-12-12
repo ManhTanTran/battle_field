@@ -1,0 +1,130 @@
+{
+  "setting": "hard",
+  "seed": 77000000,
+  "matches_per_side": 50,
+  "max_cycles": 500,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "method": "bzrl.eval.measure.play; \"red\": v09c cầm đỏ; \"blue\": đối thủ cầm đỏ, v09c cầm xanh. Số liệu mỗi hàng tính từ phía đỏ.",
+  "checkpoint_sha256": {
+    "v09c_qmix_s1": "a0fa9fc928bd2387bb5cc1b30e5f8586a14e3ab08aef790c6561757f8dd21415",
+    "v01_mappo": "651154f190ff33de52f3d2d36e5bd81ff6c2bb5aeeedc0265f459caf2c1cc95d",
+    "v04b_mappo_league": "cadbe6f786e2c0b209d15358f7ade42f2d7813480cb4f21b400828d25a2f03ca",
+    "v05c_mappo_league2": "7daa26ba13c1fc2c2bd9879334d59f3506abed3e1351dbd206118953ed4bc052",
+    "v08b_mappo_lg3": "382c04bb182d48d914c8acd654a6b0f08632f6412d71838bf74423733d34b681"
+  },
+  "pairs": [
+    {
+      "first": "v09c_qmix_s1",
+      "second": "v01_mappo",
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.54,
+        "draw": 0.08,
+        "loss": 0.38,
+        "kill_pct": 77.18518518518519,
+        "death_pct": 75.45679012345678,
+        "kd_ratio": 1.0229057591623036,
+        "mean_len": 500.0,
+        "score": 0.5657283950617285
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.2,
+        "draw": 0.08,
+        "loss": 0.72,
+        "kill_pct": 73.55555555555556,
+        "death_pct": 77.45679012345678,
+        "kd_ratio": 0.9496334077143768,
+        "mean_len": 500.0,
+        "score": 0.28809876543209884
+      }
+    },
+    {
+      "first": "v09c_qmix_s1",
+      "second": "v04b_mappo_league",
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.84,
+        "draw": 0.02,
+        "loss": 0.14,
+        "kill_pct": 94.66666666666667,
+        "death_pct": 78.39506172839506,
+        "kd_ratio": 1.2075590551181103,
+        "mean_len": 355.42,
+        "score": 0.7962716049382716
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.1,
+        "draw": 0.0,
+        "loss": 0.9,
+        "kill_pct": 77.25925925925925,
+        "death_pct": 94.81481481481481,
+        "kd_ratio": 0.81484375,
+        "mean_len": 361.9,
+        "score": 0.16244444444444447
+      }
+    },
+    {
+      "first": "v09c_qmix_s1",
+      "second": "v05c_mappo_league2",
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.58,
+        "draw": 0.0,
+        "loss": 0.42,
+        "kill_pct": 94.41975308641975,
+        "death_pct": 87.4320987654321,
+        "kd_ratio": 1.079920926292008,
+        "mean_len": 147.68,
+        "score": 0.5709876543209876
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.4,
+        "draw": 0.0,
+        "loss": 0.6,
+        "kill_pct": 84.0246913580247,
+        "death_pct": 93.23456790123457,
+        "kd_ratio": 0.901218220338983,
+        "mean_len": 132.9,
+        "score": 0.4107901234567902
+      }
+    },
+    {
+      "first": "v09c_qmix_s1",
+      "second": "v08b_mappo_lg3",
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.18,
+        "draw": 0.0,
+        "loss": 0.82,
+        "kill_pct": 83.85185185185185,
+        "death_pct": 97.53086419753086,
+        "kd_ratio": 0.859746835443038,
+        "mean_len": 153.48,
+        "score": 0.23032098765432096
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.74,
+        "draw": 0.0,
+        "loss": 0.26,
+        "kill_pct": 97.1358024691358,
+        "death_pct": 85.75308641975309,
+        "kd_ratio": 1.1327382666282753,
+        "mean_len": 161.08,
+        "score": 0.7033827160493826
+      }
+    }
+  ]
+}

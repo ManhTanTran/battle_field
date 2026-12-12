@@ -16,7 +16,7 @@
   "weights_easy": "models/v09c_qmix_s1/easy.pt",
   "results_dir": "experiments/results/v09c_qmix_s1",
   "status": "ablation",
-  "verdict": "So với VDN cùng seed, kết quả phụ thuộc đối thủ và checkpoint.",
+  "verdict": "Thắng v01 và v04b, chưa phân biệt được với v05c, thua v08b khi đối đầu. Kết quả phụ thuộc đối thủ và không lặp lại ở seed 2 (v09d).",
   "benchmark_refs": [
     "v01_mappo",
     "v02_vdn",
@@ -51,6 +51,34 @@
       "cand_row": "/pairs/1/blue",
       "opp_row": "/pairs/1/red",
       "note": "Đấu chéo, cùng seed train 1"
+    },
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v09c_qmix_s1/vs_mappo.json",
+      "cand_row": "/pairs/0/red",
+      "opp_row": "/pairs/0/blue",
+      "note": "Đấu với MAPPO, CPU, seed 77000000"
+    },
+    {
+      "vs": "v04b_mappo_league",
+      "file": "experiments/results/v09c_qmix_s1/vs_mappo.json",
+      "cand_row": "/pairs/1/red",
+      "opp_row": "/pairs/1/blue",
+      "note": "Đấu với MAPPO, CPU, seed 77000000"
+    },
+    {
+      "vs": "v05c_mappo_league2",
+      "file": "experiments/results/v09c_qmix_s1/vs_mappo.json",
+      "cand_row": "/pairs/2/red",
+      "opp_row": "/pairs/2/blue",
+      "note": "Đấu với MAPPO, CPU, seed 77000000"
+    },
+    {
+      "vs": "v08b_mappo_lg3",
+      "file": "experiments/results/v09c_qmix_s1/vs_mappo.json",
+      "cand_row": "/pairs/3/red",
+      "opp_row": "/pairs/3/blue",
+      "note": "Đấu với MAPPO, CPU, seed 77000000"
     }
   ],
   "family": "value_based",

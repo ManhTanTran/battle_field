@@ -50,6 +50,19 @@ Trong 400 trận VDN gặp QMIX, tính cả hai phía, VDN thắng **69.0%**, QM
 
 [Notebook đấu chéo](https://www.kaggle.com/code/tung12122006/bz-step-v09-cross)
 
+## v09c gặp các bản MAPPO
+
+Hard, 50 trận mỗi phía, seed bản đồ từ `77_000_000`, suy luận trên CPU. Thắng TB là trung bình tỉ lệ thắng của v09c ở hai phía, kèm khoảng Wilson 95%.
+
+| Đối thủ | v09c đỏ thắng | v09c xanh thắng | Thắng TB | Kết luận |
+| --- | --- | --- | --- | --- |
+| v01 MAPPO đã nộp | 54% | 72% | 63% (53,2–71,8%) | v09c tốt hơn |
+| v04b league 5 | 84% | 90% | 87% (79,0–92,2%) | v09c tốt hơn |
+| v05c league 9 | 58% | 60% | 59% (49,2–68,1%) | Chưa phân biệt được |
+| v08b league 3, trong 60 phút | 18% | 26% | 22% (15,0–31,1%) | v08b tốt hơn |
+
+Đây là kết quả của một checkpoint. v09d cùng công thức, seed 2, cầm đỏ chỉ thắng v01 42% và thua 64% khi v01 cầm đỏ. [JSON 400 trận](../experiments/results/v09c_qmix_s1/vs_mappo.json)
+
 ## Subtask A
 
 Tỉ lệ thắng khi cầm đỏ theo seed chính thức.
