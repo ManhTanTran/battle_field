@@ -28,5 +28,8 @@
   "train_seeds": null,
   "problem": "Chưa cô lập tác động của loss riêng từng agent.",
   "next": "Chưa chạy; kế hoạch giữ seed 1 và đối chiếu v09c.",
-  "compare": []
+  "compare": [],
+  "family": "value_based",
+  "ladder_rank": null,
+  "ladder_role": "ablation"
 }

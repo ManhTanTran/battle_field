@@ -23,5 +23,8 @@
   ],
   "problem": "Cần một mốc self-play Hard.",
   "next": "Thử chuyển trọng số Easy sang Hard ở v00b.",
-  "compare": []
+  "compare": [],
+  "family": "policy_based",
+  "ladder_rank": null,
+  "ladder_role": "outlier"
 }

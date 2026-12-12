@@ -1,10 +1,13 @@
 """Sinh tiến trình thí nghiệm từ cấu hình và các báo cáo đã lưu."""
 
+import csv
 import json
 import sys
+from collections import Counter
 from functools import cache
 from math import isclose, sqrt
 from pathlib import Path
+from statistics import mean
 from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +26,21 @@ STATUS = {
     "ablation": "Ablation",
     "planned": "Chưa chạy",
 }
+FAMILIES = {
+    "value_based": ("Value-based", "TIEN_TRINH_VALUE_BASED.md", "v02_vdn"),
+    "policy_based": ("Policy-based", "TIEN_TRINH_POLICY_BASED.md", "v01_mappo"),
+}
+LADDER_ROLES = {
+    "main": "Mạch chính",
+    "external_ref": "Mốc ngoài",
+    "failed": "Hướng đã loại",
+    "ablation": "Thử nghiệm đối chứng",
+    "epilogue": "Ứng viên sau mạch chính",
+    "outlier": "Ngoại lệ",
+}
+LEAGUE_VERSIONS = (
+    "v06a_mappo_l60_30_15", "v06b_mappo_l60_25_20", "v08a_mappo_lg1", "v08b_mappo_lg3",
+)
 MISSING = "chưa đo"
 V01 = "v01_mappo"
 RESULTS = "experiments/results"
@@ -140,6 +158,7 @@ def comparison_text(cfg, opponent, prefix, *, name=False):
 def load_configs():
     configs = {}
     orders = set()
+    ranks = set()
     for path in sorted((ROOT / "experiments/configs").glob("*.json")):
         cfg = read_json(path)
         version = cfg["id"]
@@ -150,6 +169,16 @@ def load_configs():
             raise ValueError(f"Thứ tự không hợp lệ hoặc bị trùng: {version}")
         if cfg["status"] not in STATUS or not cfg["problem"] or not cfg["next"]:
             raise ValueError(f"Thiếu trạng thái hoặc mô tả tiến trình: {version}")
+        family, rank, role = (cfg[key] for key in ("family", "ladder_rank", "ladder_role"))
+        expected_family = "value_based" if line in ("vdn", "qmix") else "policy_based"
+        if family != expected_family or role not in LADDER_ROLES:
+            raise ValueError(f"Family hoặc vai trò trình bày không hợp lệ: {version}")
+        if (role == "main") != (rank is not None):
+            raise ValueError(f"Chỉ phiên bản trong mạch chính có bậc: {version}")
+        if rank is not None:
+            if type(rank) is not int or rank < 1 or (family, rank) in ranks:
+                raise ValueError(f"Bậc trong family không hợp lệ hoặc bị trùng: {version}")
+            ranks.add((family, rank))
         orders.add((line, order))
         configs[version] = cfg
     for cfg in configs.values():
@@ -181,6 +210,25 @@ def load_configs():
     return sorted(configs.values(), key=lambda cfg: (list(LINES).index(cfg["line"]), cfg["order"]))
 
 
+def family_configs(configs, family):
+    return sorted(
+        (cfg for cfg in configs if cfg["family"] == family),
+        key=lambda cfg: (cfg["ladder_rank"] is None, cfg["ladder_rank"] or 0, cfg["order"], cfg["id"]),
+    )
+
+
+def official_hard(cfg):
+    directory = cfg["results_dir"]
+    submitted = cfg["status"] == "adopted"
+    file = f"{directory}/{'results_A.json' if submitted else 'official.json'}"
+    report = read_json(file)
+    model = next(model for model in report["algorithms"] if model["algorithm"] == cfg["algo"]) if submitted else report
+    row = next(row for row in model["rows"] if row["experiment"] == "hard_to_hard" and row["opponent"] == "base_policy")
+    checksum = (row.get("staff_base_policy_sha256") or model.get("staff_base_policy_sha256")
+                or report.get("staff_base_policy_sha256"))
+    return row, checksum, file
+
+
 def metrics(cfg):
     """Trả điểm riêng theo từng giao thức, kèm đường dẫn nguồn của mỗi cột."""
     directory = cfg["results_dir"]
@@ -201,9 +249,8 @@ def metrics(cfg):
         file = f"{directory}/heuristic_50.json"
         label = "mappo" if cfg["id"] == V01 else "vdn"
         candidate = read_json(file)["candidates"][f"{label}_chinh_thuc/hard"]
-        official = f"{directory}/results_A.json"
-        base = next(row["metrics"] for alg in read_json(official)["algorithms"] if alg["algorithm"] == label
-                    for row in alg["rows"] if row["experiment"] == "hard_to_hard" and row["opponent"] == "base_policy")
+        row, _, official = official_hard(cfg)
+        base = row["metrics"]
         score = 0.8 * (base["win"] + 0.5 * base["draw"]) + 0.2 * (base["kill_pct"] - base["death_pct"] + 100) / 200
         return ((candidate["mean_S_heuristics"], file, "Bộ 5 heuristic"),
                 (score, official, "Subtask A"))
@@ -235,19 +282,22 @@ def minutes_text(cfg):
 
 def mermaid(configs):
     colors = ("#c9f2d6", "#ffdf9b", "#f4cccc", "#f9d1ab", "#d9e7f7", "#e3d4f2", "#dddddd")
+    versions = {cfg["id"] for cfg in configs}
     text = ["```mermaid", "flowchart TD"]
     for line, title in LINES.items():
+        members = [cfg for cfg in configs if cfg["line"] == line]
+        if not members:
+            continue
         text.append(f'    subgraph {line}_line["{title}"]')
-        for cfg in configs:
-            if cfg["line"] == line:
-                version = cfg["id"]
-                text.append(f'        {version}["{version}"]:::{cfg["status"]}')
+        for cfg in members:
+            version = cfg["id"]
+            text.append(f'        {version}["{version}"]:::{cfg["status"]}')
         text.append("    end")
     for cfg in configs:
         version, parent, init = (cfg[k] for k in ("id", "parent", "init_from"))
-        if parent:
+        if parent in versions:
             text.append(f"    {parent} --> {version}")
-        if init and init != parent:
+        if init in versions and init != parent:
             text.append(f"    {init} -.-> {version}")
     for status, color in zip(STATUS, colors):
         text.append(f"    classDef {status} fill:{color},stroke:#555,color:#111")
@@ -271,23 +321,25 @@ def study_comparison(cfg, prefix):
             f"{result_link(file, prefix, '50 trận bổ sung mỗi checkpoint, đổi phe')}")
 
 
-def table(configs):
+def table(configs, reference):
     text = [
-        "| Version | Vấn đề bản trước | Thay đổi | So với bản trước | So với v01 | S heuristic | S base | Phút train | Kết luận | Hướng tiếp theo |",
+        f"| Version | Vấn đề bản trước | Thay đổi | So với parent | So với {reference} | S heuristic | S base | Phút train | Kết luận | Hướng tiếp theo |",
         "|---|---|---|---|---|---|---|---:|---|---|",
     ]
     for cfg in configs:
         version = cfg["id"]
         parent = comparison_text(cfg, cfg["parent"], "../", name=True) + study_comparison(cfg, "../")
-        against_v01 = comparison_text(cfg, V01, "../") if version != V01 else "Mốc v01"
-        if cfg["parent"] == V01:
-            against_v01 = "Xem cột bản trước"
-        other = list(dict.fromkeys(cmp["vs"] for cmp in cfg["compare"] if cmp["vs"] not in (V01, cfg["parent"])))
+        against_ref = comparison_text(cfg, reference, "../") if version != reference else "Mốc đã nộp"
+        if cfg["parent"] == reference:
+            against_ref = "Xem cột parent"
+        other = list(dict.fromkeys(
+            cmp["vs"] for cmp in cfg["compare"] if cmp["vs"] not in (V01, reference, cfg["parent"])
+        ))
         extra = "".join("<br>" + comparison_text(cfg, ref, "../", name=True) for ref in other)
         changes = ", ".join(cfg["changes"]) or cfg["summary"]
         heuristic, base = (score_text(m, "../") for m in metrics(cfg))
         text.append(f"| [`{version}`](../experiments/configs/{version}.json) · {seed_text(cfg)} "
-                    f"| {cfg['problem']} | {changes} | {parent} | {against_v01} | {heuristic} | {base} "
+                    f"| {cfg['problem']} | {changes} | {parent} | {against_ref} | {heuristic} | {base} "
                     f"| {minutes_text(cfg)} | **{STATUS[cfg['status']]}**. {cfg['verdict']}{extra} | {cfg['next']} |")
     return text
 
@@ -319,85 +371,283 @@ def snapshot_comparisons():
     return lines
 
 
+
+def official_win(row):
+    return outcome_text(round(row["episodes"] * row["metrics"]["win"]), row["episodes"])
+
+
+def same_official_base(first, second):
+    row, checksum, _ = first
+    other, other_checksum, _ = second
+    return bool(checksum and checksum == other_checksum and row["eval_seed"] == other["eval_seed"])
+
+
+def x01c_official_context(by_id):
+    mix = official_hard(by_id["x01c_mappo_heur_mix"])
+    submitted = official_hard(by_id[V01])
+    row, checksum, file = mix
+    links = (result_link(file, "../", "H→H x01c") + " · "
+             + result_link(submitted[2], "../", "H→H v01"))
+    if same_official_base(mix, submitted):
+        result = (f"Cùng seed {row['eval_seed']} và SHA-256 Staff Base. Cầm đỏ, x01c thắng {official_win(row)}, "
+                  f"v01 thắng {official_win(submitted[0])}. Hai checkpoint được đo riêng trước Staff Base.")
+    else:
+        result = (f"Seed H→H của x01c và v01 lần lượt là `{row['eval_seed']}` và "
+                  f"`{submitted[0]['eval_seed']}`. SHA-256 Staff Base của x01c là `{checksum or 'chưa có'}`; "
+                  f"SHA-256 của v01 là `{submitted[1] or 'chưa có'}`. "
+                  f"So sánh x01c với v01 chưa đủ điều kiện. Riêng x01c thắng {official_win(row)} khi cầm đỏ trước Staff Base.")
+    return (result + " Hai pipeline còn khác code và cấu hình train, nên tỷ lệ thắng không cô lập tác động "
+            f"của loại đối thủ. {links}")
+
+
+def league_stage_table():
+    lines = [
+        "| Phiên bản | Sau league cầm đỏ thắng | s1 cầm đỏ thắng | Sau league cầm xanh thắng | Thắng TB | Nguồn |",
+        "|---|---|---|---|---|---|",
+    ]
+    for version in LEAGUE_VERSIONS:
+        file = f"{RESULTS}/{version}/giai_dau.json"
+        red = match_at(file, "/candidates/~1hard_avg/rows/~1s1")
+        reverse = match_at(file, "/candidates/~1s1/rows/~1hard_avg")
+        lines.append(
+            f"| `{version}` | {outcome_text(red.wins, red.episodes)} | {outcome_text(reverse.wins, reverse.episodes)} | "
+            f"{outcome_text(reverse.losses, reverse.episodes)} | {balanced_text(red, reverse)} "
+            f"| {result_link(file, '../', 'Giải cùng lần chạy')} |"
+        )
+    return lines
+
+
+PRESENTATION = (
+    "**Đây là thứ tự trình bày theo sức mạnh trong phạm vi dữ liệu đã đo.** "
+    "Thứ tự thời gian và quan hệ kế thừa trọng số được mô tả riêng. "
+    "Một số bậc là mốc chẩn đoán hoặc bản chính thức cùng công thức, với thứ tự sức mạnh chưa xác định."
+)
+MATCH_METHOD = (
+    "Thắng TB tính bằng trung bình tỷ lệ thắng khi mô hình cầm đỏ và tỷ lệ thua khi đối thủ cầm đỏ. "
+    "Trận hòa không được tính là thắng. KTC là Wilson 95% cho mỗi hướng hoặc cho tổng số trận "
+    "khi hai hướng có cùng cỡ mẫu. KTC phản ánh số trận đánh giá, còn các lượt có thể dùng lại seed bản đồ. "
+    "Độ dao động giữa các lần train cần nhiều seed train riêng."
+)
+VDN_SOURCE = "[README nhánh VDN](https://github.com/ManhTanTran/battle_field/blob/90a7957/README.md)"
+MAPPO_SOURCE = "[README nhánh MAPPO](https://github.com/ManhTanTran/battle_field/blob/6f421bf/README.md)"
+
+
+def rung_table(family, by_id):
+    if family == "value_based":
+        rows = [
+            ("v00d_vdn_hard35_old", "Cần mốc Hard với VDN cũ.",
+             "Mốc đầu của dòng.", "Checkpoint cũ để đối chiếu. Giữ riêng kết quả khi gặp bot và khi gặp Staff Base.",
+             "phù hợp với số liệu"),
+            (None, "v00d yếu trước một số bot. Cần kiểm tra V tập trung và Munchausen.",
+             f"Đối đầu v00d: {MISSING}. Trên Easy trước Staff Base, cả bản cuối và bản trung bình thắng "
+             f"{outcome_text(0, 20)} khi cầm đỏ. Cầm xanh: {MISSING}. {VDN_SOURCE}",
+             "Bước chẩn đoán: log ghi Q âm và tránh giao tranh. Kết quả Easy sụp không xác lập bậc mạnh hơn v00d.",
+             "phù hợp với số liệu"),
+            ("v00e_vdn_tau003_avg", "Munchausen τ=0,1 làm cấu hình Easy sụp trong lượt trên.",
+             f"Đối đầu τ=0,1: {MISSING}. Trước Staff Base trên Easy, bản trung bình τ=0,03 thắng "
+             f"{outcome_text(17, 20)} khi đỏ; bản trung bình τ=0,1 thắng {outcome_text(0, 20)} khi đỏ. "
+             f"Cầm xanh: {MISSING}. {VDN_SOURCE}",
+             "Hạ τ làm giảm độ lớn phần thưởng Munchausen. Số trước Staff Base phù hợp với cách giải thích này; "
+             "lượt dò còn thử các thay đổi khác, với một seed mỗi cấu hình.", "phù hợp với số liệu"),
+            ("v02_vdn", "Cần chọn checkpoint và lưu kết quả của lần chạy chính thức.",
+             comparison_text(by_id["v02_vdn"], "v00e_vdn_tau003_avg", "../", name=True),
+             "Lần chạy chính thức của công thức v00e. Chưa xác định bản nào mạnh hơn trong đấu đối đầu.",
+             "giả thuyết"),
+        ]
+    else:
+        rows = [
+            ("x01c_mappo_heur_mix", "Cần mốc MAPPO dùng trộn heuristic và snapshot trong nghiên cứu riêng.",
+             "Mốc đầu. Đối chiếu điều kiện H→H với v01 ở mục bên dưới.",
+             "Code, cấu hình train và giao thức của nghiên cứu riêng khác mạch MAPPO self-play.", "phù hợp với số liệu"),
+            ("v00c_mappo_chain_run2", "Mốc x01c chưa thiết lập được cầu nối sang self-play của mạch chính.",
+             comparison_text(by_id["v00c_mappo_chain_run2"], "x01c_mappo_heur_mix", "../", name=True),
+             f"v00c thử dùng lại checkpoint Easy và giảm LR, entropy khi sang Hard. {MAPPO_SOURCE}",
+             "giả thuyết"),
+            (V01, "v00c thua bản train riêng cũ trong đấu chéo Hard.",
+             f"Đối đầu v00c: {MISSING}. Nguồn cũ ghi v00a thắng v00c bản cuối khoảng 79% trên 80 trận; "
+             f"số từng phía và Wilson: {MISSING}. {MAPPO_SOURCE}",
+             "Quay về công thức v00a. Kết quả của v00a chỉ giải thích lựa chọn công thức cho v01.",
+             "phù hợp với số liệu"),
+            ("v04a_mappo_league_plain", "v01 chỉ gặp self-play và bản cũ của chính lần train.",
+             comparison_text(by_id["v04a_mappo_league_plain"], V01, "../"),
+             "Checkpoint sau league đấu tốt hơn v01 trong giao thức này. v04a có thêm khoảng 35 phút train "
+             "nên chưa tách được tác động riêng của league.", "phù hợp với số liệu"),
+            ("v04b_mappo_league", "v04a mất nhiều quân trước base.",
+             comparison_text(by_id["v04b_mappo_league"], "v04a_mappo_league_plain", "../"),
+             "Thêm bot, thưởng giữ quân và đổi phạt chết trong cùng lượt. Đối đầu và S base tăng; "
+             "S heuristic giảm từ 0,923 xuống 0,918. Chưa tách đóng góp từng thay đổi.", "có đối chứng"),
+            ("v05c_mappo_league2", "v04b còn yếu trước một số checkpoint cũ.",
+             comparison_text(by_id["v05c_mappo_league2"], "v04b_mappo_league", "../"),
+             "League 9 thành viên và PFSP đi cùng thêm thời gian train. Checkpoint mạnh nhất trong chuỗi đo; "
+             "125,3 phút vượt ngân sách.", "phù hợp với số liệu"),
+        ]
+    lines = [
+        "| Bậc | Phiên bản | Vấn đề bậc trước | Thay đổi | Kết quả so với bậc trước | Giải thích | Mức bằng chứng |",
+        "|---:|---|---|---|---|---|---|",
+    ]
+    for rank, (version, problem, comparison, explanation, evidence) in enumerate(rows, 1):
+        if version is None:
+            label = "VDN Munchausen τ=0,1 (mốc chưa có ID)"
+            change = "Easy 20 → Hard 30 phút; dùng V tập trung và Munchausen τ=0,1."
+        else:
+            cfg = by_id[version]
+            if cfg["family"] != family or cfg["ladder_rank"] != rank:
+                raise ValueError(f"Bậc trình bày không khớp config: {version}")
+            label = f"[`{version}`](../experiments/configs/{version}.json)"
+            change = ", ".join(cfg["changes"]) or cfg["summary"]
+        lines.append(f"| {rank} | {label} | {problem} | {change} | {comparison} | {explanation} | {evidence} |")
+    return lines
+
+
+def heuristic_study():
+    study = Path("experiments/results/mappo_heuristic_study")
+    root = ROOT / study
+    lines = [
+        "",
+        "## MAPPO train với heuristic — đánh giá Hard",
+        "",
+        "Cả ba bản train Hard khoảng 30 phút từ đầu với seed `456`. "
+        "Đối thủ đánh giá là cùng checkpoint Staff Base.",
+        "Bộ chính thức gồm 50 trận cầm đỏ, seed đầu `20261216`. "
+        "Bộ bổ sung gồm 25 seed kế tiếp, mỗi seed chơi cả hai phía.",
+        "Tỷ lệ quân sống tính trên toàn bộ trận. Điểm bằng tỷ lệ thắng cộng nửa tỷ lệ hòa.",
+        "",
+        "| Cấu hình | Bộ đánh giá | Thắng / hòa / thua (trận) | Win rate | Quân sống | Điểm |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    variants = (
+        ("fixed", "Heuristic cố định, tắt mask"),
+        ("fixed_mask", "Heuristic cố định, bật mask"),
+        ("mix_50_50", "50% heuristic, 50% snapshot self-play"),
+    )
+    for variant, label in variants:
+        folder = root / variant
+        official = read_json(study / variant / "official.json")
+        base = next(row["metrics"] for row in official["rows"]
+                    if row["experiment"] == "hard_to_hard" and row["opponent"] == "base_policy")
+        episodes = base["episodes"]
+        wdl = " / ".join(str(round(episodes * base[key])) for key in ("win", "draw", "loss"))
+        score = base["win"] + 0.5 * base["draw"]
+        lines.append(
+            f"| {label} | [Chính thức](../{study.as_posix()}/{variant}/official.json) | {wdl} | "
+            f"{base['win']:.1%} | {100 - base['death_pct']:.2f}% | {score:.3f} |"
+        )
+        with (folder / "held_out_episodes.csv").open(encoding="utf-8-sig", newline="") as stream:
+            hard = [row for row in csv.DictReader(stream) if row["experiment"] == "hard_to_hard"]
+        outcomes = Counter(row["outcome"] for row in hard)
+        wdl = " / ".join(str(outcomes[key]) for key in ("win", "draw", "loss"))
+        win = outcomes["win"] / len(hard)
+        score = win + 0.5 * outcomes["draw"] / len(hard)
+        survival = 100 - mean(float(row["learner_death_pct"]) for row in hard)
+        lines.append(
+            f"| {label} | [Bổ sung](../{study.as_posix()}/{variant}/held_out_episodes.csv) | {wdl} | "
+            f"{win:.1%} | {survival:.2f}% | {score:.3f} |"
+        )
+    lines += ["", f"[Kết quả Easy, phân tích theo seed và checkpoint](../{study.as_posix()}/README.md)."]
+    return lines
+
+
+def family_report(configs, family, by_id):
+    title, _, reference = FAMILIES[family]
+    lines = [
+        f"# Tiến trình {title}", "", PRESENTATION, "",
+        "Tự sinh bằng `python experiments/timeline.py`. [So sánh hai nhánh](TIEN_TRINH_THI_NGHIEM.md).", "",
+        "## Các bậc trình bày", "", MATCH_METHOD, "",
+        "Mức bằng chứng «có đối chứng» nói về kết quả của checkpoint trong giao thức đo chung. "
+        "Giải thích nguyên nhân được giới hạn theo những yếu tố đã thay đổi trong từng lượt.", "",
+        *rung_table(family, by_id), "",
+    ]
+    if family == "value_based":
+        lines += [
+            "## Mốc ngoài và ablation", "",
+            "- `v00a_qmix` là checkpoint đồng đội, chưa có log train. Thứ tự sức mạnh so với v00d: **chưa đo**. "
+            "[Kết quả trước hai heuristic](../experiments/results/v00a_qmix/arena_hard_50_per_side_seed76000000.json)",
+            f"- Qua đối thủ chung, ablation VDN–QMIX chưa phân biệt được theo ngưỡng hai seed. {vdn_vs_qmix()} "
+            "Kết quả đấu chéo đại diện cho bốn checkpoint đã chạy. [Báo cáo ablation](ABLATION_VDN_QMIX.md)",
+            "- `v09e` vẫn ở trạng thái `planned`, dùng để kiểm tra `own_loss=0` khi có kết quả.",
+            "",
+        ]
+    else:
+        lines += [
+            "## Đối chiếu x01c và v01 qua Staff Base", "", x01c_official_context(by_id), "",
+            "## Trước và sau giai đoạn league", "",
+            "Mỗi cặp so checkpoint `/hard_avg` sau league với `/s1` ngay trước league, trong cùng lượt huấn luyện. "
+            "Phép đo ghi nhận tổng thay đổi sau giai đoạn này, gồm cả thời gian train thêm.", "",
+            *league_stage_table(), "",
+            "## Ứng viên và các hướng đã loại", "",
+            "v08b là ứng viên sau mạch chính. Giải cũ và lượt T4 trước v01 được giữ riêng. "
+            "v08a/v08b từng đấu với `s1a`: SHA-256 của checkpoint lưu cục bộ khớp `s1.pt` sau 30 phút đầu của v06a. "
+            "Chưa đo đối đầu với v06a bản cuối. "
+            "[Log v06a](../experiments/results/v06a_mappo_l60_30_15/kaggle_log.txt) · "
+            "[Log v08b](../experiments/results/v08b_mappo_lg3/kaggle_log.txt)", "",
+            *snapshot_comparisons(), "",
+            *heuristic_study(), "",
+            "Các hướng v03a/b, v05d, v06a/b, v07a/b và v08a được giữ để đối chiếu. "
+            "Chưa đo trực tiếp v03b–v03a và v07b–v07a.", "",
+            "**Ngoại lệ v00a.** Cùng công thức với v01, v00a thắng 24/30 khi cầm xanh trước v01. "
+            "Chiều v00a cầm đỏ: chưa đo ở lượt này. [Giải đấu một chiều](../experiments/results/v05c_mappo_league2/cheo.json)", "",
+            "## Giới hạn và kiểm chứng phụ", "",
+            "- Thời gian train khác nhau: v01 55,3 phút, v04a/b 90,3 phút và v05c 125,3 phút. "
+            "Chưa có đối chứng train thêm cùng thời gian mà không dùng league. v04b thay nhiều yếu tố cùng lúc.",
+            "- Đa số phiên bản có một seed train. v08b có một seed, dùng các checkpoint league train ngoài notebook "
+            "và chỉ thắng v00b 2/30 khi cầm đỏ. [Đấu chéo v08b](../experiments/results/v08b_mappo_lg3/cheo.json)",
+            "- Lanchester là kiểm chứng phụ. Bốn mô hình thắng 600/600 khi cầm đỏ trước ba preset nội bộ "
+            "trong commit `c72353d`. Chưa xác nhận ai viết preset hoặc chúng có tương ứng với heuristic của đồng đội. "
+            "[Mã preset](../bzrl/baselines/lanchester.py) · [Báo cáo CPU và T4](../experiments/results/lanchester_check/lanchester.md)", "",
+        ]
+    lines += [
+        "## Chi tiết từng phiên bản", "",
+        "Bảng chi tiết đối chiếu theo `parent` và mốc đã nộp của family. S heuristic và S base có nguồn riêng. "
+        "Chỉ so S giữa các lượt dùng cùng giao thức.", "",
+        *table(configs, reference), "",
+        "## Quan hệ ý tưởng và trọng số", "",
+        "Sơ đồ này dùng quan hệ trong config. Nét liền là `parent`; nét đứt là `init_from` khác parent.", "",
+        *mermaid(configs), "",
+    ]
+    return lines
+
+
+def index_report(by_id):
+    lines = [
+        "# Tiến trình thí nghiệm Battle Field", "", PRESENTATION, "",
+        "Tự sinh bằng `python experiments/timeline.py`.", "",
+        "## Tóm tắt", "",
+        "- [Value-based](TIEN_TRINH_VALUE_BASED.md). VDN cấu hình cũ, bước chẩn đoán τ=0,1, τ=0,03 và v02 đã nộp. "
+        "QMIX đồng đội là mốc ngoài, còn các lượt v09 là đối chứng.",
+        "- [Policy-based](TIEN_TRINH_POLICY_BASED.md). Từ x01c và MAPPO nối tiếp đến v01 đã nộp, rồi các lượt league. "
+        "v05c mạnh nhất trong chuỗi đối đầu đã đo và vượt 60 phút; v08b là ứng viên trong 60 phút.", "",
+        "## So sánh hai nhánh", "",
+        "So sánh checkpoint đã nộp v01 và v02. Hard → Hard trước Staff Base lấy từ Subtask A, cầm đỏ với 50 trận "
+        "mỗi checkpoint và seed bắt đầu `20261216`. Hai cột S dùng nguồn riêng đã ghi trong bảng.", "",
+        "| Nhánh | Bản nộp | Trước Staff Base H→H, cầm đỏ | Mất quân H→H | S heuristic | S base H→H | Phút train |",
+        "|---|---|---|---:|---|---|---:|",
+    ]
+    for title, _, version in FAMILIES.values():
+        cfg = by_id[version]
+        row, _, file = official_hard(cfg)
+        heuristic, base = (score_text(score, "../") for score in metrics(cfg))
+        death = pct(row["metrics"]["death_pct"] / 100)
+        lines.append(f"| {title} | `{version}` | {official_win(row)} {result_link(file, '../', 'Subtask A')} "
+                     f"| {death} | {heuristic} | {base} | {minutes_text(cfg)} |")
+    lines += [
+        "",
+        "League mới được thử ở policy-based trong tập thí nghiệm này. Bảng mô tả hai checkpoint cụ thể. "
+        "Một seed train mỗi checkpoint và các quy trình train khác nhau giới hạn kết luận ở hai bản đã nộp.",
+        "",
+    ]
+    return lines
+
+
 def main():
     configure_stdout()
     configs = load_configs()
-    ablation = [match_at(f"{RESULTS}/{version}/benchmark.json", f"/h2h/{V01}/red")
-                for version in ("v09a_vdn_rerun_s1", "v09b_vdn_rerun_s2")]
-    seed_win = " và ".join(pct(row.wins / row.episodes) for row in ablation)
-    lines = [
-        "# Tiến trình thí nghiệm Battle Field", "",
-        "Tự sinh bằng `python experiments/timeline.py` từ cấu hình và kết quả đã lưu.", "",
-        "## Tóm tắt", "",
-        "- Bài nộp dùng `v01_mappo` và `v02_vdn` cho Phần A. Checkpoint Hard của v01 là policy đề cử Phần B.",
-        "- Trong chuỗi đối đầu MAPPO đã đo, `v05c_mappo_league2` mạnh nhất. Tổng thời gian 125,3 phút vượt giới hạn 60 phút.",
-        "- `v08b_mappo_lg3` là ứng viên trong 60 phút. Lượt T4 thắng v01 69/100. Bản này có một seed train và dùng đối thủ league train ngoài notebook.",
-        "- Cùng công thức train riêng, v00a thắng v01 khi v01 cầm đỏ trong các phép đo một chiều đã lưu. Chưa đo chiều còn lại. "
-        "[Đối chiếu một lượt 30 trận](../experiments/results/v05c_mappo_league2/cheo.json)",
-        f"- Chạy lại cấu hình v02 với hai seed cho mức thắng v01 khi cầm đỏ là {seed_win}. Chênh lệch giữa các lần train lớn.",
-        f"- VDN và QMIX cùng pipeline chưa phân biệt được qua nhóm đối thủ chung theo ngưỡng hai seed. {vdn_vs_qmix()}",
-        "- Dòng MAPPO + heuristic là nghiên cứu song song với giao thức riêng.", "",
-        "## Quan hệ giữa các phiên bản", "",
-        "Mũi tên liền là `parent`. Nét đứt là `init_from` khi lấy trọng số từ một bản khác parent.", "",
-        "Màu theo thứ tự: xanh lá đã nộp, vàng ứng viên, đỏ loại, cam vượt giờ, xanh lam đối chứng cũ, tím ablation, xám chưa chạy.", "",
-        *mermaid(configs), "",
-        "## Kết quả theo từng dòng", "",
-        "Mỗi hướng đối đầu dùng số trận và tỷ lệ của hàng JSON gốc. Thắng TB là trung bình giữa tỷ lệ thắng khi mô hình cầm đỏ "
-        "và tỷ lệ thua khi đối thủ cầm đỏ. Trận hòa không được tính là thắng. Khoảng Wilson 95% (KTC) tính trên số trận từng hướng và "
-        "trên tổng số trận khi hai hướng có cùng cỡ mẫu. Nhãn so với 50% dùng KTC gộp. "
-        "Khoảng này chỉ mô tả độ bất định theo số trận; hai hướng có thể dùng lại seed bản đồ, và khoảng không đo biến động giữa các lần train.", "",
-        "S heuristic và S base có nguồn riêng. Giải đấu cũ, benchmark chuẩn T4, Subtask A và nghiên cứu MAPPO + heuristic có lịch "
-        "seed hoặc giao thức riêng. Bảng không dùng chênh lệch S giữa các giao thức để xếp hạng.", "",
-    ]
-    for line, title in LINES.items():
-        lines += [f"### {title}", ""]
-        if line == "vdn":
-            lines += ["Mốc không có ID giữa v00d và v00e: Munchausen τ=0,1 thắng base 0% trên Easy. "
-                      "Thử bỏ Munchausen, tăng thưởng tiếp cận, kéo dài khám phá và hạ τ. "
-                      "τ=0,03 đạt 70,0% trước ba bot trên Easy ở lượt dò; dùng cấu hình đó cho bước kế tiếp. "
-                      "[Nguồn nhánh VDN](https://github.com/ManhTanTran/battle_field/blob/90a7957/README.md)", ""]
-        if line == "mappo":
-            lines += ["Lịch train và cặp đối đầu cũ v00a–v00c được ghi ở "
-                      "[README nhánh MAPPO](https://github.com/ManhTanTran/battle_field/blob/6f421bf/README.md). "
-                      "Nguồn ghi 80 trận mỗi cặp và chỉ công bố tỷ lệ gộp đã làm tròn cho v00a gặp v00c. "
-                      "Chi tiết theo phe và Wilson: chưa đo.", ""]
-        if line == "mappo_heuristic":
-            lines += ["Phép so sánh với bản fixed dùng kết quả trước cùng Staff Base. Đấu trực tiếp giữa các checkpoint: chưa đo. "
-                      "[Giao thức và kết quả gốc](../experiments/results/mappo_heuristic_study/README.md)", ""]
-        lines += table([cfg for cfg in configs if cfg["line"] == line]) + [""]
-    lines += [
-        "## Bài học từ số liệu", "",
-        "- **Đấu chéo tách được hiệu ứng phe.** v04b thắng v04a 67,5% gộp trên 40 trận, trong khi S heuristic giảm từ 0,923 xuống 0,918."
-        " Hai con số trả lời hai câu hỏi khác nhau. [Đối đầu cục bộ](../experiments/results/v04b_mappo_league/local/cheo_ba.json)",
-        "- **Ép learner cầm đỏ không bảo đảm checkpoint mạnh hơn.** v03b thua v01 ở cả hai lượt; "
-        "v05d thắng 28,75% gộp trước v05c. [JSON v03b](../experiments/results/v03b_mappo_bots_red/giai_dau.json) · "
-        "[JSON v05c–v05d](../experiments/results/v05c_mappo_league2/local/cheo_cd.json)",
-        "- **Chi phí của league và độ ổn định cần đo riêng.** Hai lịch v06 thắng v04b 60% và 31% gộp. "
-        "v08b thắng v01 ở cả hai phép đo, nhưng chỉ thắng v00b 2/30 khi cầm đỏ. "
-        "[JSON v06a](../experiments/results/v06a_mappo_l60_30_15/giai_dau.json) · "
-        "[JSON v06b](../experiments/results/v06b_mappo_l60_25_20/giai_dau.json) · "
-        "[JSON v08b](../experiments/results/v08b_mappo_lg3/cheo.json)",
-        f"- **Kết quả ablation phụ thuộc checkpoint.** {vdn_vs_qmix()} Phép đo này dùng bốn checkpoint cụ thể. "
-        "[Đối chiếu trước đối thủ chung](ABLATION_VDN_QMIX.md)", "",
-        "### Đối đầu với checkpoint s1a", "",
-        "`s1a.pt` của v08a và v08b trùng SHA-256 với `s1.pt` ở mốc Hard 30 phút của v06a trong bản lưu cục bộ. "
-        "Checksum MD5 `dbbea644252a5248d03c8691113c2edb` cũng khớp cả hai log v08. "
-        "[Log v06a](../experiments/results/v06a_mappo_l60_30_15/kaggle_log.txt) · "
-        "[Log v08a](../experiments/results/v08a_mappo_lg1/kaggle_log.txt) · "
-        "[Log v08b](../experiments/results/v08b_mappo_lg3/kaggle_log.txt)", "",
-        *snapshot_comparisons(), "",
-        "## Kiểm chứng phụ Lanchester", "",
-        "Đây là phép đánh giá riêng với ba preset `cautious`, `balanced`, `aggressive`. Bốn mô hình thắng **600/600** khi cầm đỏ. "
-        "Ba preset thuộc mã đánh giá nội bộ do commit `c72353d` của Tran Manh Tan đưa vào. Repo chưa xác nhận ai viết mã hoặc đối chiếu với heuristic của đồng đội, "
-        "nên kết luận chỉ áp dụng cho ba preset đã chạy. [Mã preset](../bzrl/baselines/lanchester.py) · "
-        "[Báo cáo CPU và T4](../experiments/results/lanchester_check/lanchester.md)", "",
-        "## Việc chưa làm", "",
-        "- Chưa có đấu trực tiếp v03b–v03a, v07b–v07a, v08a–v06a hay v08b–v06a bản cuối.",
-        "- Chưa chạy v09e. Chưa có log train cho QMIX đồng đội. Cần nhiều seed train hơn để đánh giá v08b và khái quát ablation.",
-        "- Các cặp trước/sau chưa có nguồn hai chiều được ghi «chưa đo».", "",
-    ]
-    (ROOT / "docs/TIEN_TRINH_THI_NGHIEM.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"Đã sinh tiến trình cho {len(configs)} phiên bản.")
+    by_id = {cfg["id"]: cfg for cfg in configs}
+    reports = {"TIEN_TRINH_THI_NGHIEM.md": index_report(by_id)}
+    for family, (_, filename, _) in FAMILIES.items():
+        reports[filename] = family_report(family_configs(configs, family), family, by_id)
+    for filename, lines in reports.items():
+        (ROOT / "docs" / filename).write_text("\n".join(lines), encoding="utf-8")
+    print(f"Đã sinh {len(reports)} tài liệu cho {len(configs)} phiên bản.")
 
 
 if __name__ == "__main__":

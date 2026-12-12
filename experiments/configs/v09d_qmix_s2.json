@@ -52,5 +52,8 @@
       "opp_row": "/pairs/4/red",
       "note": "Đấu chéo, cùng seed train 2"
     }
-  ]
+  ],
+  "family": "value_based",
+  "ladder_rank": null,
+  "ladder_role": "ablation"
 }

@@ -25,5 +25,8 @@
   "verdict": "Điểm Hard bổ sung giảm so với fixed trước Staff Base.",
   "next": "Giữ fixed làm mốc Hard; phân tích riêng theo map.",
   "compare": [],
-  "headline": {}
+  "headline": {},
+  "family": "policy_based",
+  "ladder_rank": null,
+  "ladder_role": "ablation"
 }

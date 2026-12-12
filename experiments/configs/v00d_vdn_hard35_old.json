@@ -21,5 +21,8 @@
   ],
   "problem": "Cần mốc VDN cấu hình cũ trên Hard.",
   "next": "Thử V tập trung, Munchausen và dò τ trước v00e.",
-  "compare": []
+  "compare": [],
+  "family": "value_based",
+  "ladder_rank": 1,
+  "ladder_role": "main"
 }

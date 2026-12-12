@@ -41,5 +41,8 @@
       "opp_row": null,
       "note": "Chỉ có lượt v01 cầm đỏ trong phép đo này"
     }
-  ]
+  ],
+  "family": "policy_based",
+  "ladder_rank": 3,
+  "ladder_role": "main"
 }

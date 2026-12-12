@@ -22,5 +22,8 @@
   "train_seeds": null,
   "problem": "Cần mốc QMIX của đồng đội để đối chiếu checkpoint.",
   "next": "Tạo QMIX cùng quy trình VDN để đo riêng thay đổi mixer.",
-  "compare": []
+  "compare": [],
+  "family": "value_based",
+  "ladder_rank": null,
+  "ladder_role": "external_ref"
 }

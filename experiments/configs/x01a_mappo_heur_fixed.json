@@ -25,5 +25,8 @@
   "verdict": "Mốc ablation của nghiên cứu song song.",
   "next": "Dùng làm đối chứng cho bật mask và trộn đối thủ.",
   "compare": [],
-  "headline": {}
+  "headline": {},
+  "family": "policy_based",
+  "ladder_rank": null,
+  "ladder_role": "ablation"
 }

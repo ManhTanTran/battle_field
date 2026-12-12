@@ -31,5 +31,8 @@
   ],
   "problem": "Cần huấn luyện và chọn checkpoint riêng cho lượt nộp.",
   "next": "Chạy lại v02 ở hai seed và dùng cùng quy trình làm đối chứng QMIX.",
-  "compare": []
+  "compare": [],
+  "family": "value_based",
+  "ladder_rank": 4,
+  "ladder_role": "main"
 }

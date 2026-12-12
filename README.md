@@ -64,16 +64,40 @@ Policy đề cử phần B: **`mappo_hard.pt`** (S_B xem trước với base 0,9
 
 ## 3. Các mốc thí nghiệm
 
-| Mốc | Thay đổi và kết quả |
-|---|---|
-| `v01_mappo`, `v02_vdn` | Hai bản đã nộp. MAPPO train riêng trên mỗi map, VDN nối tiếp Easy → Hard. |
-| `v04a/b` → `v05c` | Mở rộng league và dùng PFSP. v05c thắng v04b 88% qua hai phe trong giải đã lưu, nhưng mất 125,3 phút. |
-| `v06a/b` | Đưa league snapshot về 60 phút. Hai bản thắng v04b lần lượt 60% và 31% gộp. Khi cầm đỏ trước v01, hai bản thắng 86% và 28%. |
-| `v08b` | Ứng viên trong 60 phút. Thắng v01 80% gộp trong giải cũ và 69% khi đo lại trên T4. Một seed, checkpoint league từ ngoài notebook. |
-| `v09a–d` | Đối chứng VDN và QMIX cùng lịch train ở hai seed. VDN thắng 69% trong 400 trận giữa bốn checkpoint. |
-| `v09e`, `x01a–c` | v09e dự kiến kiểm tra `own_loss=0`. x01a–c là nghiên cứu MAPPO + heuristic cùng Staff Base, có giao thức riêng. |
+Đây là thứ tự trình bày theo sức mạnh trong phạm vi kết quả đã đo. Thứ tự thời gian và quan hệ khởi tạo được ghi riêng. [Tổng quan và phương pháp](docs/TIEN_TRINH_THI_NGHIEM.md)
 
-[Xem từng phiên bản, số trận theo phe, Wilson 95% và nguồn JSON](docs/TIEN_TRINH_THI_NGHIEM.md).
+### Value-based
+
+| Bậc | Mốc | Kết quả hoặc giới hạn |
+|---:|---|---|
+| 1 | `v00d` | VDN cấu hình cũ trên Hard. |
+| 2 | VDN Munchausen τ=0,1 | Chẩn đoán Easy sụp. Chưa xác định mạnh hơn v00d. |
+| 3 | `v00e` | Hạ τ xuống 0,03. Bản trung bình thắng base 17/20 khi đỏ trên Easy, so với 0/20 ở τ=0,1. |
+| 4 | `v02` | Lần chạy chính thức của công thức v00e. Đối đầu v00e chưa đo. |
+
+QMIX đồng đội là mốc ngoài, chưa đo thứ tự sức mạnh trước v00d. v09a–d là ablation, v09e chưa chạy. [Tiến trình value-based](docs/TIEN_TRINH_VALUE_BASED.md)
+
+### Policy-based
+
+| Bậc | Mốc | Kết quả hoặc giới hạn |
+|---:|---|---|
+| 1 | `x01c` | Trộn heuristic và snapshot, dùng pipeline riêng. Chưa xác nhận SHA-256 Staff Base của v01 để so H→H. |
+| 2 | `v00c` | MAPPO nối tiếp, giảm LR và entropy ở Hard. Đối đầu x01c chưa đo. |
+| 3 | `v01` | Quay về công thức train riêng và nộp bài. Đối đầu v00c chưa đo. |
+| 4 | `v04a` | League 5 mô hình. Thắng v01 65% qua hai phe. |
+| 5 | `v04b` | Thêm bot, thưởng giữ quân và đổi phạt chết. Thắng v04a 67,5% qua hai phe, S heuristic giảm từ 0,923 xuống 0,918. |
+| 6 | `v05c` | League 9 thành viên, PFSP. Thắng v04b 88% qua hai phe và tốn 125,3 phút. |
+
+v08b là ứng viên trong 60 phút. Thắng v01 80% qua hai phe trong giải cũ và 69% khi đo lại trên T4. [Tiến trình policy-based](docs/TIEN_TRINH_POLICY_BASED.md)
+
+### Hai checkpoint đã nộp
+
+| Bản | Nhánh | Thắng Staff Base H→H khi đỏ | Mất quân | Phút train |
+|---|---|---:|---:|---:|
+| `v01` | Policy-based | 50/50 | 25,63% | 55,3 |
+| `v02` | Value-based | 50/50 | 39,80% | 50,2 |
+
+League chỉ được thử ở policy-based trong tập thí nghiệm này. Hai dòng trên mô tả hai checkpoint đã nộp. [Giao thức đo và khoảng Wilson](docs/TIEN_TRINH_THI_NGHIEM.md#so-sánh-hai-nhánh)
 
 ## 4. Cài đặt và chạy
 

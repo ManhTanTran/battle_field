@@ -40,5 +40,8 @@
       "opp_row": "/candidates/mappo_chinh_thuc~1hard/rows/~1p1_avg",
       "note": "Giải đấu cũ"
     }
-  ]
+  ],
+  "family": "policy_based",
+  "ladder_rank": null,
+  "ladder_role": "failed"
 }

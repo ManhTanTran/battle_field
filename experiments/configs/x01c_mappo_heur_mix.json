@@ -25,5 +25,8 @@
   "verdict": "Điểm Hard chính thức và bổ sung giảm so với fixed trước Staff Base.",
   "next": "Đối chiếu riêng mức hạ quân và mất quân trước khi đổi tỷ lệ trộn.",
   "compare": [],
-  "headline": {}
+  "headline": {},
+  "family": "policy_based",
+  "ladder_rank": 1,
+  "ladder_role": "main"
 }

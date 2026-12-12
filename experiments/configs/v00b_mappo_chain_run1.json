@@ -23,5 +23,8 @@
   ],
   "problem": "Hai lần train riêng không tái sử dụng policy Easy.",
   "next": "Giảm LR và entropy giai đoạn Hard ở v00c.",
-  "compare": []
+  "compare": [],
+  "family": "policy_based",
+  "ladder_rank": null,
+  "ladder_role": "ablation"
 }

@@ -27,6 +27,8 @@
 | Trường | Ý nghĩa |
 |---|---|
 | `line`, `order` | Dòng `mappo`, `vdn`, `qmix` hoặc `mappo_heuristic` và thứ tự duy nhất trong dòng. |
+| `family` | Nhánh trình bày `value_based` cho VDN/QMIX, `policy_based` cho MAPPO, gồm cả x01. |
+| `ladder_rank`, `ladder_role` | Bậc trình bày, dùng `null` ngoài mạch chính. Vai trò gồm `main`, `external_ref`, `failed`, `ablation`, `epilogue` và `outlier`. Mốc VDN τ=0,1 chiếm bậc 2 ở tài liệu và chưa có config. |
 | `parent` | ID của phiên bản cung cấp ý tưởng hoặc đối chứng trước/sau. Có thể thuộc dòng khác. |
 | `init_from` | ID cung cấp checkpoint khởi tạo. Dùng `null` khi train từ đầu hoặc không có thông tin về nguồn khởi tạo. Chuyển Easy → Hard và snapshot trong chính lần chạy được mô tả trong `changes`. |
 | `problem`, `changes`, `verdict`, `next` | Vấn đề cần giải quyết, thay đổi đã thử, quyết định sau đánh giá và hướng tiếp theo. |
@@ -41,7 +43,7 @@
 2. Tạo `experiments/configs/<id>.json`, ghi dòng và thứ tự, ID bản trước, nguồn khởi tạo, vấn đề, thay đổi, lệnh và ngân sách.
 3. `python experiments/run.py <id>`: train trên Kaggle GPU, rồi `benchmark.py` chạy ngay trong notebook, kết quả về `experiments/results/<id>/benchmark.json`.
 4. Sau khi đo, ghi `compare`, `status`, `verdict` và `next` bằng kết quả đã lưu. Thiếu cặp đấu thì hiển thị “chưa đo”.
-5. Chạy `python experiments/timeline.py` và `python experiments/leaderboard.py` để kiểm tra tham chiếu và sinh lại hai báo cáo.
+5. Chạy `python experiments/timeline.py` để sinh trang tổng quan và hai tiến trình theo family. Chạy `python experiments/leaderboard.py` để sinh bảng theo family, sắp bậc trước và `order` sau.
 
 ## Benchmark chuẩn (`experiments/benchmark.py`)
 

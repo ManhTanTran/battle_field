@@ -46,5 +46,8 @@
       "opp_row": "/matches/1",
       "note": "Đo lại Tesla T4"
     }
-  ]
+  ],
+  "family": "policy_based",
+  "ladder_rank": null,
+  "ladder_role": "epilogue"
 }

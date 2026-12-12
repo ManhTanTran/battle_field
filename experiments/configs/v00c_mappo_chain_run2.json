@@ -23,5 +23,8 @@
   ],
   "problem": "Bản nối tiếp đầu tiên kéo dài trận gặp base.",
   "next": "Quay về công thức train riêng ở v01.",
-  "compare": []
+  "compare": [],
+  "family": "policy_based",
+  "ladder_rank": 2,
+  "ladder_role": "main"
 }

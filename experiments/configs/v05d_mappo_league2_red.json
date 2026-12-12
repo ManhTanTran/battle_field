@@ -45,5 +45,8 @@
       "opp_row": "/candidates/~1c_avg/rows/~1d_avg",
       "note": "Đấu chéo cục bộ"
     }
-  ]
+  ],
+  "family": "policy_based",
+  "ladder_rank": null,
+  "ladder_role": "failed"
 }

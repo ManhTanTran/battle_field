@@ -47,5 +47,8 @@
       "opp_row": "cheo_a.json#/candidates/~1league_a/rows/~1league_b",
       "note": "Đấu chéo cục bộ"
     }
-  ]
+  ],
+  "family": "policy_based",
+  "ladder_rank": 5,
+  "ladder_role": "main"
 }

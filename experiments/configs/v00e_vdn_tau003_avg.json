@@ -23,5 +23,8 @@
   ],
   "problem": "Bản cũ yếu khi gặp bot; thử nghiệm trung gian Munchausen τ=0,1 sụp trên Easy.",
   "next": "Chọn τ=0,03 và kiểm tra lại checkpoint trong lượt nộp v02.",
-  "compare": []
+  "compare": [],
+  "family": "value_based",
+  "ladder_rank": 3,
+  "ladder_role": "main"
 }

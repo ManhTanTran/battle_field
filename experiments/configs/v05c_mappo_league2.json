@@ -48,5 +48,8 @@
       "opp_row": "/candidates/~1lb/rows/~1hard_avg",
       "note": "Giải đấu cũ"
     }
-  ]
+  ],
+  "family": "policy_based",
+  "ladder_rank": 6,
+  "ladder_role": "main"
 }

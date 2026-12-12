@@ -45,5 +45,8 @@
       "opp_row": "/h2h/v01_mappo/blue",
       "note": "Benchmark chuẩn T4"
     }
-  ]
+  ],
+  "family": "value_based",
+  "ladder_rank": null,
+  "ladder_role": "ablation"
 }
