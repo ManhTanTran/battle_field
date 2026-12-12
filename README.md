@@ -75,7 +75,7 @@ Policy đề cử phần B: **`mappo_hard.pt`** (S_B xem trước với base 0,9
 | 3 | `v00e` | Hạ τ xuống 0,03. Bản trung bình thắng base 17/20 khi đỏ trên Easy, so với 0/20 ở τ=0,1. |
 | 4 | `v02` | Lần chạy chính thức của công thức v00e. Đối đầu v00e chưa đo. |
 
-QMIX đồng đội là mốc ngoài, chưa đo thứ tự sức mạnh trước v00d. v09a–d là ablation, v09e chưa chạy. v09c thắng v01 63% nhưng thua v08b (22%) qua hai phe; kết quả này không lặp lại ở seed 2. [v09c gặp MAPPO](docs/TIEN_TRINH_THI_NGHIEM.md#qmix-v09c-gặp-mappo). [Tiến trình value-based](docs/TIEN_TRINH_VALUE_BASED.md)
+QMIX đồng đội là mốc ngoài, chưa đo thứ tự sức mạnh trước v00d. v09a–e là ablation. v09e bỏ loss riêng từng agent làm QMIX sụp ở seed 1 (S heuristic 0,851 → 0,045). v09c thắng v01 63% nhưng thua v08b (22%) qua hai phe; kết quả này không lặp lại ở seed 2. [v09c gặp MAPPO](docs/TIEN_TRINH_THI_NGHIEM.md#qmix-v09c-gặp-mappo). [Tiến trình value-based](docs/TIEN_TRINH_VALUE_BASED.md)
 
 ### Policy-based
 

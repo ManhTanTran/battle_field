@@ -9,14 +9,14 @@
   "commands": [
     "python -m bzrl.methods.qmix easy,hard 20,30 easy.pt,hard.pt 1 temperature=0.03 own_loss=0"
   ],
-  "train_minutes_total": 50,
+  "train_minutes_total": 50.09,
   "within_60min": true,
   "kaggle_slug": "bz-step-v09e-qmix-noown-s1",
   "weights": "models/v09e_qmix_noown_s1/hard.pt",
   "weights_easy": "models/v09e_qmix_noown_s1/easy.pt",
   "results_dir": "experiments/results/v09e_qmix_noown_s1",
-  "status": "planned",
-  "verdict": "50 phút là ngân sách dự kiến.",
+  "status": "ablation",
+  "verdict": "Bỏ own_loss làm QMIX sụp ở seed 1: thắng 0% trước bot, base, v01 và v02. Cuối self-play, trận kéo dài 500 lượt và không hạ được quân nào. Mới có 1 seed.",
   "benchmark_refs": [
     "v01_mappo",
     "v02_vdn",
@@ -25,10 +25,27 @@
   "line": "qmix",
   "order": 4,
   "init_from": null,
-  "train_seeds": null,
+  "train_seeds": [
+    1
+  ],
   "problem": "Chưa cô lập tác động của loss riêng từng agent.",
-  "next": "Chưa chạy; kế hoạch giữ seed 1 và đối chiếu v09c.",
-  "compare": [],
+  "next": "Chưa chạy VDN với own_loss=0, nên chưa kết luận chỉ QMIX cần loss riêng.",
+  "compare": [
+    {
+      "vs": "v02_vdn",
+      "file": "experiments/results/v09e_qmix_noown_s1/benchmark.json",
+      "cand_row": "/h2h/v02_vdn/red",
+      "opp_row": "/h2h/v02_vdn/blue",
+      "note": "Benchmark chuẩn T4"
+    },
+    {
+      "vs": "v01_mappo",
+      "file": "experiments/results/v09e_qmix_noown_s1/benchmark.json",
+      "cand_row": "/h2h/v01_mappo/red",
+      "opp_row": "/h2h/v01_mappo/blue",
+      "note": "Benchmark chuẩn T4"
+    }
+  ],
   "family": "value_based",
   "ladder_rank": null,
   "ladder_role": "ablation"

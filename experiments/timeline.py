@@ -582,7 +582,10 @@ def family_report(configs, family, by_id):
             f"- Qua đối thủ chung, ablation VDN–QMIX chưa phân biệt được theo ngưỡng hai seed. {vdn_vs_qmix()} "
             "Kết quả đấu chéo đại diện cho bốn checkpoint đã chạy. [Báo cáo ablation](ABLATION_VDN_QMIX.md)",
             "- v09c đấu thêm 400 trận với v01, v04b, v05c và v08b. [Bảng QMIX v09c gặp MAPPO](TIEN_TRINH_THI_NGHIEM.md#qmix-v09c-gặp-mappo)",
-            "- `v09e` vẫn ở trạng thái `planned`, dùng để kiểm tra `own_loss=0` khi có kết quả.",
+            "- `v09e` bỏ loss riêng từng agent (`own_loss=0`) so với v09c, cùng seed train 1. S heuristic giảm từ "
+            f"{metrics(by_id['v09c_qmix_s1'])[0][0]:.3f} xuống {metrics(by_id['v09e_qmix_noown_s1'])[0][0]:.3f}. "
+            "Chưa đo đối đầu trực tiếp với v09c và chưa chạy VDN với `own_loss=0`. "
+            "[Bảng đối chiếu](ABLATION_VDN_QMIX.md#qmix-seed-1-với-own_loss0)",
             "",
         ]
     else:

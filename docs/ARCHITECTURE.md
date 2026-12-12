@@ -49,7 +49,7 @@
 
 - Mô hình cầm **đỏ** trên Hard (như Subtask B), 50 trận mỗi cặp, seed riêng 76_000_000 trở đi (không dùng seed chấm).
 - Đối thủ: 3 bot (rush, hold3, retreat) + 5 heuristic + base policy (tuỳ chọn, chỉ tham khảo) + mọi phiên bản `adopted`/`candidate`
-  (thêm `pool` với `--pool`), đấu cả hai phía. Chọn đối chứng ablation bằng `--refs` tường minh. `run.py` dùng `benchmark_refs` của config cho v09, gồm cả khi thực thi phương án v09e sau này.
+  (thêm `pool` với `--pool`), đấu cả hai phía. Chọn đối chứng ablation bằng `--refs` tường minh. `run.py` dùng `benchmark_refs` của config cho v09.
 - Điểm một cặp: S = 0.8 (W + 0.5 D) + 0.2 (kill% − death% + 100)/200.
 - Lưu ý từ thí nghiệm: base policy yếu hơn nhiều so với mô hình học được (một bản sụp vẫn thắng base 100%), nên đối đầu với
   các phiên bản khác và heuristic phân biệt tốt hơn; kết quả giữa hai mô hình học được dao động mạnh theo seed (±10% với 30–50 trận).
