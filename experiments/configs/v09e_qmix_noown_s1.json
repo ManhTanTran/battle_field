@@ -9,14 +9,14 @@
   "commands": [
     "python -m bzrl.methods.qmix easy,hard 20,30 easy.pt,hard.pt 1 temperature=0.03 own_loss=0"
   ],
-  "train_minutes_total": 50,
+  "train_minutes_total": 50.09,
   "within_60min": true,
   "kaggle_slug": "bz-step-v09e-qmix-noown-s1",
   "weights": "models/v09e_qmix_noown_s1/hard.pt",
   "weights_easy": "models/v09e_qmix_noown_s1/easy.pt",
   "results_dir": "experiments/results/v09e_qmix_noown_s1",
   "status": "candidate",
-  "verdict": "Đối chứng tác động của loss riêng từng agent với v09c.",
+  "verdict": "Thắng 0% ở vòng chọn checkpoint bằng bot trên Easy và Hard.",
   "benchmark_refs": [
     "v01_mappo",
     "v02_vdn",

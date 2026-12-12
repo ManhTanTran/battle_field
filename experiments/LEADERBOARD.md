@@ -31,5 +31,6 @@ Cột *Nguồn*: `benchmark.json` = benchmark chuẩn (so được trực tiếp
 | `v09b_vdn_rerun_s2` | VDN | VDN từ đầu, seed 2, Easy 20 → Hard 30 phút, τ=0.03 | 50.1 | ✔ | 0.823 | 0.934 | 74% | 🔶 ứng viên | benchmark.json | Đã đánh giá trong ablation VDN–QMIX. |
 | `v09c_qmix_s1` | QMIX | QMIX từ đầu, seed 1, Easy 20 → Hard 30 phút, τ=0.03 | 50.2 | ✔ | 0.851 | 0.939 | 62% | 🔶 ứng viên | benchmark.json | Đã đánh giá trong ablation VDN–QMIX. |
 | `v09d_qmix_s2` | QMIX | QMIX từ đầu, seed 2, Easy 20 → Hard 30 phút, τ=0.03 | 50.13 | ✔ | 0.706 | 0.890 | 42% | 🔶 ứng viên | benchmark.json | Đã đánh giá trong ablation VDN–QMIX. |
+| `v09e_qmix_noown_s1` | QMIX | QMIX seed 1, Easy 20 → Hard 30 phút, τ=0.03, own_loss=0 | 50.09 | ✔ | 0.045 | 0.145 | 0% | 🔶 ứng viên | benchmark.json | Thắng 0% ở vòng chọn checkpoint bằng bot trên Easy và Hard. |
 
 Chi tiết từng phiên bản (lệnh train, Kaggle slug, trọng số): `experiments/configs/<id>.json`; số liệu gốc: `experiments/results/<id>/`.

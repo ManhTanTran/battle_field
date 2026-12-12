@@ -61,6 +61,46 @@ Tỉ lệ thắng khi cầm đỏ theo seed chính thức.
 | QMIX seed 1 | 100% | 80% | 100% | 72% | 100% | 98% | final / final |
 | QMIX seed 2 | 100% | 100% | 100% | 100% | 100% | 100% | average / average |
 
+## QMIX seed 1 với `own_loss=0`
+
+`v09e` dùng cùng seed, ngân sách Easy/Hard, lịch self-play và đối thủ như `v09c`. Thay đổi duy nhất trong lệnh train là `own_loss=0`. Mỗi stage vẫn chọn checkpoint bằng bot.
+
+Kết quả dưới đây đo trên cùng bộ đối thủ. Một seed cho mỗi cấu hình chỉ cho thấy tác động trong cặp chạy này.
+
+| Chỉ số Hard | v09c · own_loss=1 | v09e · own_loss=0 | Chênh lệch v09e − v09c |
+| --- | --- | --- | --- |
+| S heuristic | 0,851 | 0,045 | -0,805 |
+| S bot | 0,846 | 0,000 | -0,846 |
+| S base | 0,939 | 0,145 | -0,793 |
+| Đỏ thắng v01_mappo | 62% | 0% | -62 điểm % |
+| Xanh thắng v01_mappo | 62% | 0% | -62 điểm % |
+| Đỏ thắng v02_vdn | 88% | 0% | -88 điểm % |
+| Xanh thắng v02_vdn | 88% | 0% | -88 điểm % |
+| Đỏ thắng v00a_qmix | 96% | 0% | -96 điểm % |
+| Xanh thắng v00a_qmix | 90% | 0% | -90 điểm % |
+
+Log cuối Easy và Hard của v09e ghi 0 quân bị hạ ở cả hai đội trong self-play và độ dài trung bình 500 lượt. Ở bước chọn checkpoint, bản cuối và bản trung bình đều thắng 0% trước bot trên cả Easy lẫn Hard, nên giữ bản cuối theo quy tắc hòa.
+
+Số ms/bước đo toàn bộ quá trình huấn luyện. Trận kéo dài và nhiều agent còn sống thay đổi khối lượng tính toán, nên con số này không tách riêng chi phí tính loss.
+
+| Lượt | Phút train | Bước Easy | Bước Hard | ms/bước | Checkpoint Easy / Hard |
+| --- | --- | --- | --- | --- | --- |
+| v09c_qmix_s1 | 50,20 | 1.349.632 | 1.845.248 | 0,943 | final / final |
+| v09e_qmix_noown_s1 | 50,09 | 759.808 | 1.165.312 | 1,561 | final / final |
+
+Subtask A, tỉ lệ thắng khi cầm đỏ
+
+| Giai đoạn | Đối thủ | v09c | v09e |
+| --- | --- | --- | --- |
+| easy→easy | random | 100% | 55% |
+| easy→easy | base | 80% | 0% |
+| hard→hard | random | 100% | 54% |
+| hard→hard | base | 98% | 0% |
+| easy→hard | random | 100% | 50% |
+| easy→hard | base | 72% | 0% |
+
+[Notebook v09e](https://www.kaggle.com/code/tung12122006/bz-step-v09e-qmix-noown-s1) · [Kết quả gốc](../experiments/results/v09e_qmix_noown_s1/benchmark.json)
+
 ## Kiểm tra CPU
 
 Smoke test Hard với ngân sách 0,3 phút, `n_envs=4` và 4 tiến trình môi trường trên Windows chạy một rollout, tương đương 128 bước môi trường. Vòng lặp hoàn thành rollout đã bắt đầu nên log làm tròn thời gian thành 0,4 phút. `official_eval.load_policy` nạp checkpoint và trả logits kích thước `(7, 21)` cho batch 7 quan sát.
@@ -75,6 +115,7 @@ python experiments/run.py v09b_vdn_rerun_s2
 python experiments/run.py v09c_qmix_s1
 python experiments/run.py v09d_qmix_s2
 python experiments/run.py v09_cross
+python experiments/run.py v09e_qmix_noown_s1
 python experiments/leaderboard.py
 ```
 

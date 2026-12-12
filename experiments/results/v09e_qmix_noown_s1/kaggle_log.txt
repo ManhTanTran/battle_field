@@ -1,0 +1,325 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+GPU: Tesla T4
+python 3.13.16 | CPU: 4
+Writing bzrl/__init__.py
+Writing bzrl/baselines/__init__.py
+Writing bzrl/baselines/arena.py
+Writing bzrl/baselines/bots.py
+Writing bzrl/baselines/Heuristic_attack.py
+Writing bzrl/baselines/Heuristic_defend.py
+Writing bzrl/baselines/heuristics.py
+Writing bzrl/env/__init__.py
+Writing bzrl/env/fast_env.py
+Writing bzrl/env/par_env.py
+Writing bzrl/eval/__init__.py
+Writing bzrl/eval/measure.py
+Writing bzrl/eval/official_eval.py
+Writing bzrl/eval/select_ckpt.py
+Writing bzrl/eval/subtask_a.py
+Writing bzrl/eval/subtask_b.py
+Writing bzrl/eval/tournament.py
+Writing bzrl/methods/__init__.py
+Writing bzrl/methods/mappo.py
+Writing bzrl/methods/qmix.py
+Writing bzrl/methods/selfplay.py
+Writing bzrl/methods/vdn.py
+Writing tests/bots_vs_base.py
+Writing tests/policy_vs_base.py
+Writing tests/temperature.py
+Writing tests/test_arena_heuristics.py
+Writing tests/test_arena_perspective.py
+Writing tests/test_measure.py
+Writing tests/test_parity.py
+Writing tests/test_qmix.py
+Writing tests/test_qmix_arena.py
+Writing experiments_benchmark.py
+Writing experiments/configs/v00a_mappo_hard35_old.json
+Writing experiments/configs/v00a_qmix.json
+Writing experiments/configs/v00b_mappo_chain_run1.json
+Writing experiments/configs/v00c_mappo_chain_run2.json
+Writing experiments/configs/v00d_vdn_hard35_old.json
+Writing experiments/configs/v00e_vdn_tau003_avg.json
+Writing experiments/configs/v01_mappo.json
+Writing experiments/configs/v02_vdn.json
+Writing experiments/configs/v03a_mappo_bots.json
+Writing experiments/configs/v03b_mappo_bots_red.json
+Writing experiments/configs/v04a_mappo_league_plain.json
+Writing experiments/configs/v04b_mappo_league.json
+Writing experiments/configs/v05c_mappo_league2.json
+Writing experiments/configs/v05d_mappo_league2_red.json
+Writing experiments/configs/v06a_mappo_l60_30_15.json
+Writing experiments/configs/v06b_mappo_l60_25_20.json
+Writing experiments/configs/v07a_mappo_pop2.json
+Writing experiments/configs/v07b_mappo_pop3.json
+Writing experiments/configs/v08a_mappo_lg1.json
+Writing experiments/configs/v08b_mappo_lg3.json
+Writing experiments/configs/v09a_vdn_rerun_s1.json
+Writing experiments/configs/v09b_vdn_rerun_s2.json
+Writing experiments/configs/v09c_qmix_s1.json
+Writing experiments/configs/v09d_qmix_s2.json
+Writing experiments/configs/v09e_qmix_noown_s1.json
+  0.5m it 1 steps 2048 | eps 0.878 own_loss 0.304 q_max -0.097 q_gap 0.331 qmix_loss 0.385 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot nan | league  | time env 16% act 55% learn 30%
+  0.5m it 1 steps 2048 | eps 0.878 own_loss 0.304 q_max -0.097 q_gap 0.331 qmix_loss 0.385 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot nan | league  | time env 16% act 55% learn 30%
+  1.0m it 11 steps 22528 | eps 0.685 own_loss 2.165 q_max -0.713 q_gap 0.174 qmix_loss 0.598 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot nan | league  | time env 33% act 24% learn 43%
+  1.0m it 11 steps 22528 | eps 0.685 own_loss 2.165 q_max -0.713 q_gap 0.174 qmix_loss 0.598 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot nan | league  | time env 33% act 24% learn 43%
+  1.6m it 21 steps 43008 | eps 0.515 own_loss 1.747 q_max -0.663 q_gap 0.189 qmix_loss 0.145 | mirror: red win 0.42 kills 0.04/0.04 len 500 | vs past nan | vs bot nan | league  | time env 35% act 20% learn 44%
+  1.6m it 21 steps 43008 | eps 0.515 own_loss 1.747 q_max -0.663 q_gap 0.189 qmix_loss 0.145 | mirror: red win 0.42 kills 0.04/0.04 len 500 | vs past nan | vs bot nan | league  | time env 35% act 20% learn 44%
+  2.1m it 31 steps 63488 | eps 0.344 own_loss 1.080 q_max -0.697 q_gap 0.172 qmix_loss 0.005 | mirror: red win 0.42 kills 0.04/0.04 len 500 | vs past nan | vs bot nan | league  | time env 36% act 19% learn 45%
+  2.1m it 31 steps 63488 | eps 0.344 own_loss 1.080 q_max -0.697 q_gap 0.172 qmix_loss 0.005 | mirror: red win 0.42 kills 0.04/0.04 len 500 | vs past nan | vs bot nan | league  | time env 36% act 19% learn 45%
+  2.7m it 41 steps 83968 | eps 0.177 own_loss 0.736 q_max -0.631 q_gap 0.206 qmix_loss 0.002 | mirror: red win 0.24 kills 0.02/0.02 len 500 | vs past 0.00 | vs bot nan | league  | time env 37% act 19% learn 45%
+  2.7m it 41 steps 83968 | eps 0.177 own_loss 0.736 q_max -0.631 q_gap 0.206 qmix_loss 0.002 | mirror: red win 0.24 kills 0.02/0.02 len 500 | vs past 0.00 | vs bot nan | league  | time env 37% act 19% learn 45%
+  3.2m it 51 steps 104448 | eps 0.050 own_loss 0.192 q_max -1.350 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.06 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 37% act 18% learn 44%
+  3.2m it 51 steps 104448 | eps 0.050 own_loss 0.192 q_max -1.350 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.06 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 37% act 18% learn 44%
+  3.7m it 61 steps 124928 | eps 0.050 own_loss 0.184 q_max -1.333 q_gap 0.679 qmix_loss 0.002 | mirror: red win 0.06 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 37% act 18% learn 44%
+  3.7m it 61 steps 124928 | eps 0.050 own_loss 0.184 q_max -1.333 q_gap 0.679 qmix_loss 0.002 | mirror: red win 0.06 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 37% act 18% learn 44%
+  4.2m it 71 steps 145408 | eps 0.050 own_loss 0.189 q_max -1.332 q_gap 0.679 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  4.2m it 71 steps 145408 | eps 0.050 own_loss 0.189 q_max -1.332 q_gap 0.679 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  4.8m it 81 steps 165888 | eps 0.050 own_loss 0.185 q_max -1.345 q_gap 0.679 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  4.8m it 81 steps 165888 | eps 0.050 own_loss 0.185 q_max -1.345 q_gap 0.679 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  5.3m it 91 steps 186368 | eps 0.050 own_loss 0.192 q_max -1.326 q_gap 0.679 qmix_loss 0.002 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  5.3m it 91 steps 186368 | eps 0.050 own_loss 0.192 q_max -1.326 q_gap 0.679 qmix_loss 0.002 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  5.8m it 101 steps 206848 | eps 0.050 own_loss 0.186 q_max -1.343 q_gap 0.679 qmix_loss 0.012 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  5.8m it 101 steps 206848 | eps 0.050 own_loss 0.186 q_max -1.343 q_gap 0.679 qmix_loss 0.012 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  6.3m it 111 steps 227328 | eps 0.050 own_loss 0.183 q_max -1.355 q_gap 0.678 qmix_loss 0.028 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  6.3m it 111 steps 227328 | eps 0.050 own_loss 0.183 q_max -1.355 q_gap 0.678 qmix_loss 0.028 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  6.9m it 121 steps 247808 | eps 0.050 own_loss 0.189 q_max -1.330 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  6.9m it 121 steps 247808 | eps 0.050 own_loss 0.189 q_max -1.330 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  7.4m it 131 steps 268288 | eps 0.050 own_loss 0.187 q_max -1.337 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  7.4m it 131 steps 268288 | eps 0.050 own_loss 0.187 q_max -1.337 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  7.9m it 141 steps 288768 | eps 0.050 own_loss 0.341 q_max -1.346 q_gap 0.678 qmix_loss 1.631 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  7.9m it 141 steps 288768 | eps 0.050 own_loss 0.341 q_max -1.346 q_gap 0.678 qmix_loss 1.631 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  8.4m it 151 steps 309248 | eps 0.050 own_loss 0.187 q_max -1.330 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  8.4m it 151 steps 309248 | eps 0.050 own_loss 0.187 q_max -1.330 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  9.0m it 161 steps 329728 | eps 0.050 own_loss 0.188 q_max -1.340 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  9.0m it 161 steps 329728 | eps 0.050 own_loss 0.188 q_max -1.340 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  9.5m it 171 steps 350208 | eps 0.050 own_loss 0.188 q_max -1.324 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+  9.5m it 171 steps 350208 | eps 0.050 own_loss 0.188 q_max -1.324 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 10.0m it 181 steps 370688 | eps 0.050 own_loss 0.187 q_max -1.331 q_gap 0.679 qmix_loss 0.008 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 10.0m it 181 steps 370688 | eps 0.050 own_loss 0.187 q_max -1.331 q_gap 0.679 qmix_loss 0.008 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 10.5m it 191 steps 391168 | eps 0.050 own_loss 0.188 q_max -1.343 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 10.5m it 191 steps 391168 | eps 0.050 own_loss 0.188 q_max -1.343 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 11.1m it 201 steps 411648 | eps 0.050 own_loss 0.184 q_max -1.326 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 11.1m it 201 steps 411648 | eps 0.050 own_loss 0.184 q_max -1.326 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 11.6m it 211 steps 432128 | eps 0.050 own_loss 0.185 q_max -1.334 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 11.6m it 211 steps 432128 | eps 0.050 own_loss 0.185 q_max -1.334 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 12.1m it 221 steps 452608 | eps 0.050 own_loss 0.187 q_max -1.347 q_gap 0.678 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 12.1m it 221 steps 452608 | eps 0.050 own_loss 0.187 q_max -1.347 q_gap 0.678 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 12.6m it 231 steps 473088 | eps 0.050 own_loss 0.183 q_max -1.327 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 12.6m it 231 steps 473088 | eps 0.050 own_loss 0.183 q_max -1.327 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 13.2m it 241 steps 493568 | eps 0.050 own_loss 0.183 q_max -1.344 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 13.2m it 241 steps 493568 | eps 0.050 own_loss 0.183 q_max -1.344 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 13.7m it 251 steps 514048 | eps 0.050 own_loss 0.179 q_max -1.371 q_gap 0.678 qmix_loss 0.018 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 13.7m it 251 steps 514048 | eps 0.050 own_loss 0.179 q_max -1.371 q_gap 0.678 qmix_loss 0.018 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 14.2m it 261 steps 534528 | eps 0.050 own_loss 0.187 q_max -1.328 q_gap 0.679 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 14.2m it 261 steps 534528 | eps 0.050 own_loss 0.187 q_max -1.328 q_gap 0.679 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 14.7m it 271 steps 555008 | eps 0.050 own_loss 0.192 q_max -1.339 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 14.7m it 271 steps 555008 | eps 0.050 own_loss 0.192 q_max -1.339 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 15.3m it 281 steps 575488 | eps 0.050 own_loss 0.187 q_max -1.324 q_gap 0.679 qmix_loss 0.012 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 15.3m it 281 steps 575488 | eps 0.050 own_loss 0.187 q_max -1.324 q_gap 0.679 qmix_loss 0.012 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 15.8m it 291 steps 595968 | eps 0.050 own_loss 0.187 q_max -1.330 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 15.8m it 291 steps 595968 | eps 0.050 own_loss 0.187 q_max -1.330 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 16.3m it 301 steps 616448 | eps 0.050 own_loss 0.183 q_max -1.342 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 16.3m it 301 steps 616448 | eps 0.050 own_loss 0.183 q_max -1.342 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 16.8m it 311 steps 636928 | eps 0.050 own_loss 0.189 q_max -1.325 q_gap 0.679 qmix_loss 0.014 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 16.8m it 311 steps 636928 | eps 0.050 own_loss 0.189 q_max -1.325 q_gap 0.679 qmix_loss 0.014 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 18% learn 44%
+ 17.4m it 321 steps 657408 | eps 0.050 own_loss 0.190 q_max -1.333 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 17.4m it 321 steps 657408 | eps 0.050 own_loss 0.190 q_max -1.333 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 17.9m it 331 steps 677888 | eps 0.050 own_loss 0.185 q_max -1.345 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 17.9m it 331 steps 677888 | eps 0.050 own_loss 0.185 q_max -1.345 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 18.4m it 341 steps 698368 | eps 0.050 own_loss 0.190 q_max -1.326 q_gap 0.679 qmix_loss 0.011 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 18.4m it 341 steps 698368 | eps 0.050 own_loss 0.190 q_max -1.326 q_gap 0.679 qmix_loss 0.011 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 18.9m it 351 steps 718848 | eps 0.050 own_loss 0.188 q_max -1.335 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 18.9m it 351 steps 718848 | eps 0.050 own_loss 0.188 q_max -1.335 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 19.5m it 361 steps 739328 | eps 0.050 own_loss 0.182 q_max -1.352 q_gap 0.678 qmix_loss 0.010 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 19.5m it 361 steps 739328 | eps 0.050 own_loss 0.182 q_max -1.352 q_gap 0.678 qmix_loss 0.010 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 20.0m it 371 steps 759808 | eps 0.050 own_loss 0.188 q_max -1.328 q_gap 0.679 qmix_loss 0.012 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 20.0m it 371 steps 759808 | eps 0.050 own_loss 0.188 q_max -1.328 q_gap 0.679 qmix_loss 0.012 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+saved easy.pt {'temperature': 0.03, 'own_loss': 0}
+saved easy.pt {'temperature': 0.03, 'own_loss': 0}
+  0.5m it 8 steps 16384 | eps 0.050 own_loss 0.188 q_max -1.320 q_gap 0.679 qmix_loss 0.004 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot nan | league  | time env 37% act 16% learn 48%
+  0.5m it 8 steps 16384 | eps 0.050 own_loss 0.188 q_max -1.320 q_gap 0.679 qmix_loss 0.004 | mirror: red win nan kills nan/nan len nan | vs past nan | vs bot nan | league  | time env 37% act 16% learn 48%
+  1.1m it 18 steps 36864 | eps 0.050 own_loss 0.185 q_max -1.333 q_gap 0.678 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past nan | vs bot nan | league  | time env 37% act 15% learn 48%
+  1.1m it 18 steps 36864 | eps 0.050 own_loss 0.185 q_max -1.333 q_gap 0.678 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past nan | vs bot nan | league  | time env 37% act 15% learn 48%
+  1.6m it 28 steps 57344 | eps 0.050 own_loss 0.192 q_max -1.313 q_gap 0.679 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past nan | vs bot nan | league  | time env 37% act 15% learn 48%
+  1.6m it 28 steps 57344 | eps 0.050 own_loss 0.192 q_max -1.313 q_gap 0.679 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past nan | vs bot nan | league  | time env 37% act 15% learn 48%
+  2.1m it 38 steps 77824 | eps 0.050 own_loss 0.188 q_max -1.323 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 16% learn 47%
+  2.1m it 38 steps 77824 | eps 0.050 own_loss 0.188 q_max -1.323 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 16% learn 47%
+  2.7m it 48 steps 98304 | eps 0.050 own_loss 0.182 q_max -1.351 q_gap 0.678 qmix_loss 0.021 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 16% learn 46%
+  2.7m it 48 steps 98304 | eps 0.050 own_loss 0.182 q_max -1.351 q_gap 0.678 qmix_loss 0.021 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 16% learn 46%
+  3.2m it 58 steps 118784 | eps 0.050 own_loss 0.186 q_max -1.316 q_gap 0.679 qmix_loss 0.010 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 16% learn 46%
+  3.2m it 58 steps 118784 | eps 0.050 own_loss 0.186 q_max -1.316 q_gap 0.679 qmix_loss 0.010 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 16% learn 46%
+  3.7m it 68 steps 139264 | eps 0.050 own_loss 0.189 q_max -1.325 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  3.7m it 68 steps 139264 | eps 0.050 own_loss 0.189 q_max -1.325 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  4.2m it 78 steps 159744 | eps 0.050 own_loss 0.188 q_max -1.311 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  4.2m it 78 steps 159744 | eps 0.050 own_loss 0.188 q_max -1.311 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  4.8m it 88 steps 180224 | eps 0.050 own_loss 0.188 q_max -1.319 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  4.8m it 88 steps 180224 | eps 0.050 own_loss 0.188 q_max -1.319 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  5.3m it 98 steps 200704 | eps 0.050 own_loss 0.190 q_max -1.327 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  5.3m it 98 steps 200704 | eps 0.050 own_loss 0.190 q_max -1.327 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  5.8m it 108 steps 221184 | eps 0.050 own_loss 0.185 q_max -1.312 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  5.8m it 108 steps 221184 | eps 0.050 own_loss 0.185 q_max -1.312 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 45%
+  6.3m it 118 steps 241664 | eps 0.050 own_loss 0.187 q_max -1.318 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  6.3m it 118 steps 241664 | eps 0.050 own_loss 0.187 q_max -1.318 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  6.9m it 128 steps 262144 | eps 0.050 own_loss 0.188 q_max -1.331 q_gap 0.678 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  6.9m it 128 steps 262144 | eps 0.050 own_loss 0.188 q_max -1.331 q_gap 0.678 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  7.4m it 138 steps 282624 | eps 0.050 own_loss 0.189 q_max -1.313 q_gap 0.679 qmix_loss 0.015 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  7.4m it 138 steps 282624 | eps 0.050 own_loss 0.189 q_max -1.313 q_gap 0.679 qmix_loss 0.015 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  7.9m it 148 steps 303104 | eps 0.050 own_loss 0.192 q_max -1.321 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  7.9m it 148 steps 303104 | eps 0.050 own_loss 0.192 q_max -1.321 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  8.4m it 158 steps 323584 | eps 0.050 own_loss 0.184 q_max -1.337 q_gap 0.678 qmix_loss 0.011 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  8.4m it 158 steps 323584 | eps 0.050 own_loss 0.184 q_max -1.337 q_gap 0.678 qmix_loss 0.011 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  9.0m it 168 steps 344064 | eps 0.050 own_loss 0.190 q_max -1.316 q_gap 0.679 qmix_loss 0.011 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  9.0m it 168 steps 344064 | eps 0.050 own_loss 0.190 q_max -1.316 q_gap 0.679 qmix_loss 0.011 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 38% act 17% learn 44%
+  9.5m it 178 steps 364544 | eps 0.050 own_loss 0.189 q_max -1.323 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+  9.5m it 178 steps 364544 | eps 0.050 own_loss 0.189 q_max -1.323 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 10.0m it 188 steps 385024 | eps 0.050 own_loss 0.343 q_max -1.338 q_gap 0.678 qmix_loss 1.163 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 10.0m it 188 steps 385024 | eps 0.050 own_loss 0.343 q_max -1.338 q_gap 0.678 qmix_loss 1.163 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 10.5m it 198 steps 405504 | eps 0.050 own_loss 0.192 q_max -1.317 q_gap 0.679 qmix_loss 0.011 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 10.5m it 198 steps 405504 | eps 0.050 own_loss 0.192 q_max -1.317 q_gap 0.679 qmix_loss 0.011 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 11.1m it 208 steps 425984 | eps 0.050 own_loss 0.187 q_max -1.328 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 11.1m it 208 steps 425984 | eps 0.050 own_loss 0.187 q_max -1.328 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 11.6m it 218 steps 446464 | eps 0.050 own_loss 0.183 q_max -1.313 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 11.6m it 218 steps 446464 | eps 0.050 own_loss 0.183 q_max -1.313 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 12.1m it 228 steps 466944 | eps 0.050 own_loss 0.186 q_max -1.317 q_gap 0.679 qmix_loss 0.008 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 12.1m it 228 steps 466944 | eps 0.050 own_loss 0.186 q_max -1.317 q_gap 0.679 qmix_loss 0.008 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 12.6m it 238 steps 487424 | eps 0.050 own_loss 0.187 q_max -1.329 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 12.6m it 238 steps 487424 | eps 0.050 own_loss 0.187 q_max -1.329 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 13.2m it 248 steps 507904 | eps 0.050 own_loss 0.188 q_max -1.312 q_gap 0.679 qmix_loss 0.015 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 13.2m it 248 steps 507904 | eps 0.050 own_loss 0.188 q_max -1.312 q_gap 0.679 qmix_loss 0.015 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 13.7m it 258 steps 528384 | eps 0.050 own_loss 0.188 q_max -1.322 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 13.7m it 258 steps 528384 | eps 0.050 own_loss 0.188 q_max -1.322 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 14.2m it 268 steps 548864 | eps 0.050 own_loss 0.189 q_max -1.332 q_gap 0.678 qmix_loss 0.008 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 14.2m it 268 steps 548864 | eps 0.050 own_loss 0.189 q_max -1.332 q_gap 0.678 qmix_loss 0.008 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 17% learn 44%
+ 14.7m it 278 steps 569344 | eps 0.050 own_loss 0.190 q_max -1.314 q_gap 0.679 qmix_loss 0.015 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 14.7m it 278 steps 569344 | eps 0.050 own_loss 0.190 q_max -1.314 q_gap 0.679 qmix_loss 0.015 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 15.3m it 288 steps 589824 | eps 0.050 own_loss 0.188 q_max -1.323 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 15.3m it 288 steps 589824 | eps 0.050 own_loss 0.188 q_max -1.323 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 15.8m it 298 steps 610304 | eps 0.050 own_loss 0.178 q_max -1.351 q_gap 0.678 qmix_loss 0.019 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 15.8m it 298 steps 610304 | eps 0.050 own_loss 0.178 q_max -1.351 q_gap 0.678 qmix_loss 0.019 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 16.3m it 308 steps 630784 | eps 0.050 own_loss 0.187 q_max -1.316 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 16.3m it 308 steps 630784 | eps 0.050 own_loss 0.187 q_max -1.316 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 16.8m it 318 steps 651264 | eps 0.050 own_loss 0.185 q_max -1.325 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 16.8m it 318 steps 651264 | eps 0.050 own_loss 0.185 q_max -1.325 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 17.4m it 328 steps 671744 | eps 0.050 own_loss 0.190 q_max -1.312 q_gap 0.679 qmix_loss 0.021 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 17.4m it 328 steps 671744 | eps 0.050 own_loss 0.190 q_max -1.312 q_gap 0.679 qmix_loss 0.021 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 17.9m it 338 steps 692224 | eps 0.050 own_loss 0.186 q_max -1.317 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 17.9m it 338 steps 692224 | eps 0.050 own_loss 0.186 q_max -1.317 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 18.4m it 348 steps 712704 | eps 0.050 own_loss 0.190 q_max -1.329 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 18.4m it 348 steps 712704 | eps 0.050 own_loss 0.190 q_max -1.329 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 18.9m it 358 steps 733184 | eps 0.050 own_loss 0.192 q_max -1.313 q_gap 0.679 qmix_loss 0.019 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 18.9m it 358 steps 733184 | eps 0.050 own_loss 0.192 q_max -1.313 q_gap 0.679 qmix_loss 0.019 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 19.5m it 368 steps 753664 | eps 0.050 own_loss 0.190 q_max -1.321 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 19.5m it 368 steps 753664 | eps 0.050 own_loss 0.190 q_max -1.321 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 20.0m it 378 steps 774144 | eps 0.050 own_loss 0.189 q_max -1.331 q_gap 0.678 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 20.0m it 378 steps 774144 | eps 0.050 own_loss 0.189 q_max -1.331 q_gap 0.678 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 20.5m it 388 steps 794624 | eps 0.050 own_loss 0.192 q_max -1.314 q_gap 0.679 qmix_loss 0.019 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 20.5m it 388 steps 794624 | eps 0.050 own_loss 0.192 q_max -1.314 q_gap 0.679 qmix_loss 0.019 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 21.0m it 398 steps 815104 | eps 0.050 own_loss 0.194 q_max -1.322 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 21.0m it 398 steps 815104 | eps 0.050 own_loss 0.194 q_max -1.322 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 21.5m it 408 steps 835584 | eps 0.050 own_loss 0.189 q_max -1.335 q_gap 0.678 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 21.5m it 408 steps 835584 | eps 0.050 own_loss 0.189 q_max -1.335 q_gap 0.678 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 22.1m it 418 steps 856064 | eps 0.050 own_loss 0.190 q_max -1.314 q_gap 0.679 qmix_loss 0.012 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 22.1m it 418 steps 856064 | eps 0.050 own_loss 0.190 q_max -1.314 q_gap 0.679 qmix_loss 0.012 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 22.6m it 428 steps 876544 | eps 0.050 own_loss 0.192 q_max -1.324 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 22.6m it 428 steps 876544 | eps 0.050 own_loss 0.192 q_max -1.324 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 23.1m it 438 steps 897024 | eps 0.050 own_loss 0.344 q_max -1.338 q_gap 0.678 qmix_loss 1.134 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 23.1m it 438 steps 897024 | eps 0.050 own_loss 0.344 q_max -1.338 q_gap 0.678 qmix_loss 1.134 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 23.6m it 448 steps 917504 | eps 0.050 own_loss 0.188 q_max -1.317 q_gap 0.679 qmix_loss 0.010 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 23.6m it 448 steps 917504 | eps 0.050 own_loss 0.188 q_max -1.317 q_gap 0.679 qmix_loss 0.010 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 24.2m it 458 steps 937984 | eps 0.050 own_loss 0.188 q_max -1.327 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 24.2m it 458 steps 937984 | eps 0.050 own_loss 0.188 q_max -1.327 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 24.7m it 468 steps 958464 | eps 0.050 own_loss 0.190 q_max -1.312 q_gap 0.679 qmix_loss 0.018 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 24.7m it 468 steps 958464 | eps 0.050 own_loss 0.190 q_max -1.312 q_gap 0.679 qmix_loss 0.018 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 25.2m it 478 steps 978944 | eps 0.050 own_loss 0.186 q_max -1.320 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 25.2m it 478 steps 978944 | eps 0.050 own_loss 0.186 q_max -1.320 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 25.7m it 488 steps 999424 | eps 0.050 own_loss 0.192 q_max -1.331 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 25.7m it 488 steps 999424 | eps 0.050 own_loss 0.192 q_max -1.331 q_gap 0.679 qmix_loss 0.007 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 26.3m it 498 steps 1019904 | eps 0.050 own_loss 0.187 q_max -1.314 q_gap 0.679 qmix_loss 0.017 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 26.3m it 498 steps 1019904 | eps 0.050 own_loss 0.187 q_max -1.314 q_gap 0.679 qmix_loss 0.017 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 26.8m it 508 steps 1040384 | eps 0.050 own_loss 0.190 q_max -1.320 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 26.8m it 508 steps 1040384 | eps 0.050 own_loss 0.190 q_max -1.320 q_gap 0.679 qmix_loss 0.006 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 27.3m it 518 steps 1060864 | eps 0.050 own_loss 0.193 q_max -1.331 q_gap 0.678 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 27.3m it 518 steps 1060864 | eps 0.050 own_loss 0.193 q_max -1.331 q_gap 0.678 qmix_loss 0.009 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 27.8m it 528 steps 1081344 | eps 0.050 own_loss 0.190 q_max -1.312 q_gap 0.679 qmix_loss 0.018 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 27.8m it 528 steps 1081344 | eps 0.050 own_loss 0.190 q_max -1.312 q_gap 0.679 qmix_loss 0.018 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 28.3m it 538 steps 1101824 | eps 0.050 own_loss 0.185 q_max -1.323 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 28.3m it 538 steps 1101824 | eps 0.050 own_loss 0.185 q_max -1.323 q_gap 0.679 qmix_loss 0.004 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 28.9m it 548 steps 1122304 | eps 0.050 own_loss 0.179 q_max -1.353 q_gap 0.678 qmix_loss 0.015 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 28.9m it 548 steps 1122304 | eps 0.050 own_loss 0.179 q_max -1.353 q_gap 0.678 qmix_loss 0.015 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 29.4m it 558 steps 1142784 | eps 0.050 own_loss 0.186 q_max -1.317 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 29.4m it 558 steps 1142784 | eps 0.050 own_loss 0.186 q_max -1.317 q_gap 0.679 qmix_loss 0.013 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 29.9m it 568 steps 1163264 | eps 0.050 own_loss 0.189 q_max -1.327 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 29.9m it 568 steps 1163264 | eps 0.050 own_loss 0.189 q_max -1.327 q_gap 0.679 qmix_loss 0.005 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 30.0m it 569 steps 1165312 | eps 0.050 own_loss 0.188 q_max -1.325 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+ 30.0m it 569 steps 1165312 | eps 0.050 own_loss 0.188 q_max -1.325 q_gap 0.679 qmix_loss 0.003 | mirror: red win 0.00 kills 0.00/0.00 len 500 | vs past 0.00 | vs bot nan | league  | time env 39% act 18% learn 44%
+saved hard.pt {'temperature': 0.03, 'own_loss': 0}
+saved hard.pt {'temperature': 0.03, 'own_loss': 0}
+[easy] easy.pt final  : mean win vs bots   0.0% | red/blue rush 0/0 hold3 0/0 retreat 0/0
+[easy] easy.pt final  : mean win vs bots   0.0% | red/blue rush 0/0 hold3 0/0 retreat 0/0
+[easy] easy.pt average: mean win vs bots   0.0% | red/blue rush 0/0 hold3 0/0 retreat 0/0
+easy.pt <- final
+[easy] easy.pt average: mean win vs bots   0.0% | red/blue rush 0/0 hold3 0/0 retreat 0/0
+easy.pt <- final
+[hard] hard.pt final  : mean win vs bots   0.0% | red/blue rush 0/0 hold3 0/0 retreat 0/0
+[hard] hard.pt final  : mean win vs bots   0.0% | red/blue rush 0/0 hold3 0/0 retreat 0/0
+[hard] hard.pt average: mean win vs bots   0.0% | red/blue rush 0/0 hold3 0/0 retreat 0/0
+hard.pt <- final
+[hard] hard.pt average: mean win vs bots   0.0% | red/blue rush 0/0 hold3 0/0 retreat 0/0
+hard.pt <- final
+  v09e_qmix_noown_s1 vs rush                     win   0.0% death  99.9% S 0.000  [10s]
+  v09e_qmix_noown_s1 vs rush                     win   0.0% death  99.9% S 0.000  [10s]
+  v09e_qmix_noown_s1 vs hold3                    win   0.0% death 100.0% S 0.000  [29s]
+  v09e_qmix_noown_s1 vs hold3                    win   0.0% death 100.0% S 0.000  [29s]
+  v09e_qmix_noown_s1 vs retreat                  win   0.0% death  99.9% S 0.000  [39s]
+  v09e_qmix_noown_s1 vs retreat                  win   0.0% death  99.9% S 0.000  [39s]
+  v09e_qmix_noown_s1 vs focus                    win   0.0% death  99.8% S 0.000  [55s]
+  v09e_qmix_noown_s1 vs focus                    win   0.0% death  99.8% S 0.000  [55s]
+  v09e_qmix_noown_s1 vs phalanx                  win   0.0% death 100.0% S 0.000  [75s]
+  v09e_qmix_noown_s1 vs phalanx                  win   0.0% death 100.0% S 0.000  [75s]
+  v09e_qmix_noown_s1 vs kite                     win   0.0% death  99.9% S 0.000  [88s]
+  v09e_qmix_noown_s1 vs kite                     win   0.0% death  99.9% S 0.000  [88s]
+  v09e_qmix_noown_s1 vs ambush                   win   0.0% death   1.1% S 0.227  [162s]
+  v09e_qmix_noown_s1 vs ambush                   win   0.0% death   1.1% S 0.227  [162s]
+  v09e_qmix_noown_s1 vs flank                    win   0.0% death 100.0% S 0.000  [171s]
+  v09e_qmix_noown_s1 vs flank                    win   0.0% death 100.0% S 0.000  [171s]
+  v09e_qmix_noown_s1 vs base                     win   0.0% death  10.7% S 0.145  [231s]
+  v09e_qmix_noown_s1 vs base                     win   0.0% death  10.7% S 0.145  [231s]
+  v09e_qmix_noown_s1 vs v01_mappo                as red win   0.0% | v01_mappo as red wins 100.0%  [345s]
+  v09e_qmix_noown_s1 vs v01_mappo                as red win   0.0% | v01_mappo as red wins 100.0%  [345s]
+  v09e_qmix_noown_s1 vs v02_vdn                  as red win   0.0% | v02_vdn as red wins 100.0%  [419s]
+  v09e_qmix_noown_s1 vs v02_vdn                  as red win   0.0% | v02_vdn as red wins 100.0%  [419s]
+  v09e_qmix_noown_s1 vs v00a_qmix                as red win   0.0% | v00a_qmix as red wins 100.0%  [458s]
+
+v09e_qmix_noown_s1: bots S 0.000 | heuristics S 0.045 | base S 0.14525925925925928 | h2h as red {'v01_mappo': 0.0, 'v02_vdn': 0.0, 'v00a_qmix': 0.0}
+saved benchmark.json
+  v09e_qmix_noown_s1 vs v00a_qmix                as red win   0.0% | v00a_qmix as red wins 100.0%  [458s]
+
+v09e_qmix_noown_s1: bots S 0.000 | heuristics S 0.045 | base S 0.14525925925925928 | h2h as red {'v01_mappo': 0.0, 'v02_vdn': 0.0, 'v00a_qmix': 0.0}
+saved benchmark.json
+v09e_qmix_noown_s1 easy->easy vs random [easy] win  55.0% | draw  45.0% | loss   0.0% | kill   0.9% | death   0.1% | K/D 15.00 | len 500
+v09e_qmix_noown_s1 easy->easy vs random [easy] win  55.0% | draw  45.0% | loss   0.0% | kill   0.9% | death   0.1% | K/D 15.00 | len 500
+v09e_qmix_noown_s1 easy->easy vs base   [easy] win   0.0% | draw  20.0% | loss  80.0% | kill   0.0% | death  22.0% | K/D 0.00 | len 470
+v09e_qmix_noown_s1 easy->easy vs base   [easy] win   0.0% | draw  20.0% | loss  80.0% | kill   0.0% | death  22.0% | K/D 0.00 | len 470
+v09e_qmix_noown_s1 hard->hard vs random [hard] win  54.0% | draw  46.0% | loss   0.0% | kill   1.0% | death   0.0% | K/D 42.00 | len 500
+v09e_qmix_noown_s1 hard->hard vs random [hard] win  54.0% | draw  46.0% | loss   0.0% | kill   1.0% | death   0.0% | K/D 42.00 | len 500
+v09e_qmix_noown_s1 hard->hard vs base   [hard] win   0.0% | draw  42.0% | loss  58.0% | kill   0.0% | death   8.2% | K/D 0.00 | len 489
+v09e_qmix_noown_s1 hard->hard vs base   [hard] win   0.0% | draw  42.0% | loss  58.0% | kill   0.0% | death   8.2% | K/D 0.00 | len 489
+v09e_qmix_noown_s1 easy->hard vs random [hard] win  50.0% | draw  50.0% | loss   0.0% | kill   0.9% | death   0.0% | K/D 35.00 | len 500
+v09e_qmix_noown_s1 easy->hard vs random [hard] win  50.0% | draw  50.0% | loss   0.0% | kill   0.9% | death   0.0% | K/D 35.00 | len 500
+v09e_qmix_noown_s1 easy->hard vs base   [hard] win   0.0% | draw  38.0% | loss  62.0% | kill   0.0% | death  11.9% | K/D 0.00 | len 492
+v09e_qmix_noown_s1 easy->hard vs base   [hard] win   0.0% | draw  38.0% | loss  62.0% | kill   0.0% | death  11.9% | K/D 0.00 | len 492
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 232218 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 1082759 bytes to __results__.html
