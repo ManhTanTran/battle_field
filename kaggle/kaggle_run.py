@@ -60,27 +60,41 @@ def main():
     run_notebook(slug, notebook, gpu="--gpu" in flags, base="--base" in flags, kernels=kernels)
 
 
-def run_notebook(slug, notebook, gpu=False, base=False, kernels=()):
+def run_notebook(slug, notebook, gpu=False, base=False, kernels=(), collect=False):
     """Push ``notebook`` as the private Kaggle notebook ``slug``, wait for it, download its output to ket_qua/<slug>."""
     assert slug.startswith("bz-step"), "the notebook name must start with bz-step"
-    user = re.search(r"username: (\S+)", kaggle("config", "view")).group(1)
+    config = kaggle("config", "view")
+    user = re.search(r"username:\s*(\S+)", config, flags=re.IGNORECASE)
+    if user is None:
+        sys.exit("Kaggle CLI chưa xác thực được tài khoản.")
+    user = user.group(1)
     ref = f"{user}/{slug}"
-    with tempfile.TemporaryDirectory() as tmp:
-        (Path(tmp) / "nb.ipynb").write_text(json.dumps(notebook, ensure_ascii=False), encoding="utf-8")
-        (Path(tmp) / "kernel-metadata.json").write_text(json.dumps(dict(
-            id=ref, title=slug, code_file="nb.ipynb", language="python", kernel_type="notebook", is_private=True,
-            enable_gpu=gpu, enable_tpu=False, enable_internet=True,
-            dataset_sources=["kimanh2002/battle-zones"], competition_sources=[], kernel_sources=[f"{user}/{k}" for k in kernels],
-            model_sources=[BASE_MODEL] if base else [])), encoding="utf-8")
-        pushed = kaggle("kernels", "push", "-p", tmp, *(["--accelerator", "NvidiaTeslaT4"] if gpu else [])).strip()
-        print(pushed, flush=True)
-        if "successfully pushed" not in pushed:
-            sys.exit("NOT STARTED: Kaggle refused the notebook")
+    if not collect:
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "nb.ipynb").write_text(json.dumps(notebook, ensure_ascii=False), encoding="utf-8")
+            (Path(tmp) / "kernel-metadata.json").write_text(json.dumps(dict(
+                id=ref, title=slug, code_file="nb.ipynb", language="python", kernel_type="notebook", is_private=True,
+                enable_gpu=gpu, enable_tpu=False, enable_internet=True,
+                dataset_sources=["kimanh2002/battle-zones"], competition_sources=[],
+                kernel_sources=[f"{user}/{k}" for k in kernels], model_sources=[BASE_MODEL] if base else []
+            )), encoding="utf-8")
+            pushed = kaggle("kernels", "push", "-p", tmp, *(["--accelerator", "NvidiaTeslaT4"] if gpu else [])).strip()
+            print(pushed, flush=True)
+            if "successfully pushed" not in pushed:
+                sys.exit("NOT STARTED: Kaggle refused the notebook")
+    failures = 0
     while True:
-        time.sleep(20)
         status = kaggle("kernels", "status", ref).strip()
-        if not re.search("RUNNING|QUEUED", status):
-            break
+        match = re.search(r"KernelWorkerStatus\.(\w+)", status)
+        if match:
+            if match.group(1).upper() not in {"RUNNING", "QUEUED", "SUBMITTED", "PENDING"}:
+                break
+            failures = 0
+        else:
+            failures += 1
+            if failures == 5:
+                sys.exit(f"Chưa đọc được trạng thái {ref}. Có thể thu kết quả bằng --collect.")
+        time.sleep(30)
     print(status)
     out = ROOT / "experiments" / "runs" / slug
     out.mkdir(parents=True, exist_ok=True)
@@ -95,6 +109,8 @@ def run_notebook(slug, notebook, gpu=False, base=False, kernels=()):
             pass
         (out / "log.txt").write_text(text, encoding="utf-8")
         print(text[-12000:])
+    if not re.search(r"\bCOMPLETE\b", status, flags=re.IGNORECASE):
+        sys.exit(f"Kaggle chưa hoàn tất {ref}. Trạng thái: {status}")
 
 
 if __name__ == "__main__":

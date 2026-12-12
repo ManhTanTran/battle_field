@@ -1,0 +1,15 @@
+{
+  "train_seconds": 3011.9169435940003,
+  "stages": {
+    "easy": {
+      "minutes": 19.98220486523333,
+      "steps": 1349632,
+      "checkpoint": "final"
+    },
+    "hard": {
+      "minutes": 30.00235794743333,
+      "steps": 1845248,
+      "checkpoint": "final"
+    }
+  }
+}

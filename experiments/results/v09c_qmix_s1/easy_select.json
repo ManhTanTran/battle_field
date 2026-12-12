@@ -1,0 +1,10 @@
+{
+  "policy": "easy.pt",
+  "setting": "easy",
+  "matches_per_side": 20,
+  "scores": {
+    "final": 97.5,
+    "average": 75.0
+  },
+  "chosen": "final"
+}

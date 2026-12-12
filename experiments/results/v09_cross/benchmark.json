@@ -1,0 +1,193 @@
+{
+  "setting": "hard",
+  "seed": 76000000,
+  "matches_per_side": 50,
+  "pairs": [
+    {
+      "first": "v09a_vdn_rerun_s1",
+      "second": "v09b_vdn_rerun_s2",
+      "win_as_red": 0.58,
+      "ref_win_as_red": 0.68,
+      "S_as_red": 0.567925925925926,
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.58,
+        "draw": 0.0,
+        "loss": 0.42,
+        "kill_pct": 91.35802469135803,
+        "death_pct": 87.4320987654321,
+        "kd_ratio": 1.0449025698955097,
+        "mean_len": 191.86,
+        "score": 0.567925925925926
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.68,
+        "draw": 0.0,
+        "loss": 0.32,
+        "kill_pct": 94.07407407407408,
+        "death_pct": 87.38271604938272,
+        "kd_ratio": 1.0765753037581238,
+        "mean_len": 172.68,
+        "score": 0.6506913580246914
+      }
+    },
+    {
+      "first": "v09a_vdn_rerun_s1",
+      "second": "v09c_qmix_s1",
+      "win_as_red": 0.54,
+      "ref_win_as_red": 0.22,
+      "S_as_red": 0.5526913580246914,
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.54,
+        "draw": 0.04,
+        "loss": 0.42,
+        "kill_pct": 77.67901234567901,
+        "death_pct": 72.98765432098766,
+        "kd_ratio": 1.0642760487144791,
+        "mean_len": 500.0,
+        "score": 0.5526913580246914
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.22,
+        "draw": 0.06,
+        "loss": 0.72,
+        "kill_pct": 72.64197530864197,
+        "death_pct": 81.4074074074074,
+        "kd_ratio": 0.8923263572945102,
+        "mean_len": 500.0,
+        "score": 0.2912345679012346
+      }
+    },
+    {
+      "first": "v09a_vdn_rerun_s1",
+      "second": "v09d_qmix_s2",
+      "win_as_red": 0.24,
+      "ref_win_as_red": 0.44,
+      "S_as_red": 0.2797037037037037,
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.24,
+        "draw": 0.0,
+        "loss": 0.76,
+        "kill_pct": 85.01234567901234,
+        "death_pct": 97.30864197530865,
+        "kd_ratio": 0.8736361329611774,
+        "mean_len": 210.24,
+        "score": 0.2797037037037037
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.44,
+        "draw": 0.0,
+        "loss": 0.56,
+        "kill_pct": 91.28395061728395,
+        "death_pct": 91.82716049382717,
+        "kd_ratio": 0.9940844312987362,
+        "mean_len": 234.94,
+        "score": 0.45145679012345685
+      }
+    },
+    {
+      "first": "v09b_vdn_rerun_s2",
+      "second": "v09c_qmix_s1",
+      "win_as_red": 0.86,
+      "ref_win_as_red": 0.12,
+      "S_as_red": 0.8099012345679013,
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.86,
+        "draw": 0.02,
+        "loss": 0.12,
+        "kill_pct": 98.93827160493827,
+        "death_pct": 85.03703703703704,
+        "kd_ratio": 1.163472706155633,
+        "mean_len": 142.22,
+        "score": 0.8099012345679013
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.12,
+        "draw": 0.0,
+        "loss": 0.88,
+        "kill_pct": 83.53086419753086,
+        "death_pct": 99.4074074074074,
+        "kd_ratio": 0.8402881271733731,
+        "mean_len": 120.46,
+        "score": 0.18012345679012345
+      }
+    },
+    {
+      "first": "v09b_vdn_rerun_s2",
+      "second": "v09d_qmix_s2",
+      "win_as_red": 0.9,
+      "ref_win_as_red": 0.18,
+      "S_as_red": 0.8391851851851853,
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.9,
+        "draw": 0.0,
+        "loss": 0.1,
+        "kill_pct": 97.92592592592592,
+        "death_pct": 78.74074074074075,
+        "kd_ratio": 1.2436500470366887,
+        "mean_len": 151.76,
+        "score": 0.8391851851851853
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.18,
+        "draw": 0.0,
+        "loss": 0.82,
+        "kill_pct": 76.37037037037037,
+        "death_pct": 96.54320987654322,
+        "kd_ratio": 0.7910485933503836,
+        "mean_len": 132.48,
+        "score": 0.22382716049382714
+      }
+    },
+    {
+      "first": "v09c_qmix_s1",
+      "second": "v09d_qmix_s2",
+      "win_as_red": 0.42,
+      "ref_win_as_red": 0.42,
+      "S_as_red": 0.43256790123456795,
+      "red": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.42,
+        "draw": 0.0,
+        "loss": 0.58,
+        "kill_pct": 91.58024691358025,
+        "death_pct": 95.01234567901234,
+        "kd_ratio": 0.9638773388773388,
+        "mean_len": 210.4,
+        "score": 0.43256790123456795
+      },
+      "blue": {
+        "setting": "hard",
+        "episodes": 50,
+        "win": 0.42,
+        "draw": 0.0,
+        "loss": 0.58,
+        "kill_pct": 92.66666666666667,
+        "death_pct": 94.04938271604938,
+        "kd_ratio": 0.9852979784720399,
+        "mean_len": 219.48,
+        "score": 0.43461728395061733
+      }
+    }
+  ]
+}

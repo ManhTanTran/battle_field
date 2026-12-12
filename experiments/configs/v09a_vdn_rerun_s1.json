@@ -1,0 +1,23 @@
+{
+  "id": "v09a_vdn_rerun_s1",
+  "algo": "vdn",
+  "parent": "v02_vdn",
+  "summary": "VDN từ đầu, seed 1, Easy 20 → Hard 30 phút, τ=0.03",
+  "changes": [],
+  "commands": [
+    "python -m bzrl.methods.vdn easy,hard 20,30 easy.pt,hard.pt 1 temperature=0.03"
+  ],
+  "train_minutes_total": 50.11,
+  "within_60min": true,
+  "kaggle_slug": "bz-step-v09a-vdn-rerun-s1",
+  "weights": "models/v09a_vdn_rerun_s1/hard.pt",
+  "weights_easy": "models/v09a_vdn_rerun_s1/easy.pt",
+  "results_dir": "experiments/results/v09a_vdn_rerun_s1",
+  "status": "candidate",
+  "verdict": "Đã đánh giá trong ablation VDN–QMIX.",
+  "benchmark_refs": [
+    "v01_mappo",
+    "v02_vdn",
+    "v00a_qmix"
+  ]
+}

@@ -16,6 +16,7 @@ import argparse
 import json
 import sys
 import time
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -55,9 +56,30 @@ def summary(r):
     return r
 
 
+def head_to_head(me, other, n):
+    red = summary(play(me, other, "hard", n, seed=SEED))
+    blue = summary(play(other, me, "hard", n, seed=SEED))
+    return dict(win_as_red=red["win"], ref_win_as_red=blue["win"], S_as_red=red["score"], red=red, blue=blue)
+
+
+def cross(ids, n, out, cfg):
+    actors = {i: load(ROOT / cfg[i]["weights"]) for i in ids}
+    pairs = []
+    for first, second in combinations(ids, 2):
+        result = head_to_head(actors[first], actors[second], n)
+        pairs.append(dict(first=first, second=second, **result))
+        print(f"{first} và {second} | thắng khi cầm đỏ: {result['win_as_red']:.0%} / "
+              f"{result['ref_win_as_red']:.0%}", flush=True)
+    path = Path(out) if out else ROOT / "experiments/results/v09_cross/benchmark.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(dict(setting="hard", seed=SEED, matches_per_side=n, pairs=pairs), indent=2),
+                    encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("id", help="version id (experiments/configs/<id>.json, or a new id with --weights)")
+    ap.add_argument("id", nargs="?", help="version id (experiments/configs/<id>.json, or a new id with --weights)")
+    ap.add_argument("--cross", nargs="+", help="đấu chéo mỗi cặp một lần, đổi bên đỏ và xanh")
     ap.add_argument("--weights", help=".pt of the version (default: the config's weights)")
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--quick", action="store_true", help="6 matches per pair")
@@ -68,6 +90,12 @@ def main():
     a = ap.parse_args()
     n = 6 if a.quick else a.n
     cfg = configs()
+    if a.cross:
+        if a.id or len(set(a.cross)) != len(a.cross) or len(a.cross) < 2:
+            ap.error("--cross cần ít nhất hai ID khác nhau và không nhận ID riêng")
+        return cross(a.cross, n, a.out, cfg)
+    if not a.id:
+        ap.error("cần ID phiên bản hoặc --cross")
     weights = a.weights or cfg[a.id]["weights"]
     if not weights:
         sys.exit(f"{a.id}: no weights in its config, pass --weights")
@@ -87,10 +115,8 @@ def main():
               f" S {rows[name]['score']:.3f}  [{time.time() - t0:.0f}s]", flush=True)
     for ref in refs:
         other = load(ROOT / cfg[ref]["weights"])
-        red = summary(play(me, other, "hard", n, seed=SEED))
-        blue = summary(play(other, me, "hard", n, seed=SEED))
-        h2h[ref] = dict(win_as_red=red["win"], ref_win_as_red=blue["win"], S_as_red=red["score"], red=red, blue=blue)
-        print(f"  {a.id} vs {ref:24s} as red win {100 * red['win']:5.1f}% | {ref} as red wins {100 * blue['win']:5.1f}%"
+        h2h[ref] = row = head_to_head(me, other, n)
+        print(f"  {a.id} vs {ref:24s} as red win {100 * row['win_as_red']:5.1f}% | {ref} as red wins {100 * row['ref_win_as_red']:5.1f}%"
               f"  [{time.time() - t0:.0f}s]", flush=True)
 
     mean = lambda keys: float(np.mean([rows[k]["score"] for k in keys if k in rows])) if any(k in rows for k in keys) else None
